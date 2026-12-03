@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">HyperSearch</string>
+    <string name="tile_label">Buscar con HyperSearch</string>
+    <string name="shortcut_search_short">Buscar todo</string>
+    <string name="shortcut_search_long">Abrir buscador universal</string>
+    <string name="shortcut_settings_short">Opciones</string>
+    <string name="shortcut_settings_long">Buscar opciones de HyperOS</string>
+    <string name="shortcut_files_short">Archivos</string>
+    <string name="shortcut_files_long">Buscar archivos indexados</string>
+    <string name="search_placeholder">Buscar apps, contactos, archivos, ajustes…</string>
+    <string name="cd_search_icon">Icono de búsqueda</string>
+    <string name="cd_clear_search">Limpiar búsqueda</string>
+    <string name="cd_voice_search">Búsqueda por voz</string>
+    <string name="cd_settings_panel">Configurar fuentes y HyperOS</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_copy_result">Copiar resultado</string>
+    <string name="cd_remove_recent">Quitar de recientes</string>
+</resources>
