@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_label">Искать через HyperSearch</string>
+    <string name="shortcut_search_short">Искать всё</string>
+    <string name="shortcut_search_long">Открыть универсальный поиск</string>
+    <string name="shortcut_settings_short">Настройки</string>
+    <string name="shortcut_settings_long">Поиск настроек HyperOS</string>
+    <string name="shortcut_files_short">Файлы</string>
+    <string name="shortcut_files_long">Поиск проиндексированных файлов</string>
+    <string name="search_placeholder">Поиск приложений, контактов, файлов, настроек…</string>
+
+    <string name="cd_search_icon">Значок поиска</string>
+    <string name="cd_clear_search">Очистить поиск</string>
+    <string name="cd_voice_search">Голосовой поиск</string>
+    <string name="cd_settings_panel">Настроить источники и HyperOS</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_copy_result">Копировать результат</string>
+    <string name="cd_remove_recent">Удалить из недавних</string>
+    <string name="cd_close_spotlight">Закрыть поиск</string>
+    <string name="cd_refresh_index">Обновить индекс устройства</string>
+
+    <string name="cat_all">Все</string>
+    <string name="cat_apps">Приложения</string>
+    <string name="cat_contacts">Контакты</string>
+    <string name="cat_files">Файлы</string>
+    <string name="cat_system">Система</string>
+
+    <string name="search_stats_results">%1$d результатов за %2$d мс</string>
+    <string name="index_summary_counts">%1$d прилож. · %2$d контактов · %3$d файлов</string>
+    <string name="section_recent_searches">Недавние запросы</string>
+    <string name="section_hyperos_shortcuts">Быстрые ярлыки HyperOS</string>
+    <string name="section_expand_sources">Расширить локальные источники</string>
+    <string name="section_instant_calc">Мгновенный расчёт</string>
+    <string name="section_apps">Приложения</string>
+    <string name="section_system_hyperos">Параметры системы · HyperOS</string>
+    <string name="section_contacts">Контакты</string>
+    <string name="section_files">Файлы</string>
+
+    <string name="prompt_contacts_title">Поиск по контактам</string>
+    <string name="prompt_contacts_desc">Предоставьте доступ к Контактам, чтобы звонить или писать прямо из поиска.</string>
+    <string name="action_allow">Разрешить</string>
+
+    <string name="prompt_files_title">Индексация файлов и загрузок</string>
+    <string name="prompt_files_desc">Android/HyperOS блокирует выбор корня «Загрузки». Нажмите «Выбрать файлы» для Загрузок или привяжите подпапку.</string>
+    <string name="action_pick_files">Выбрать файлы</string>
+    <string name="action_subfolder">Подпапка</string>
+
+    <string name="banner_contacts_title">Доступ к контактам отключён</string>
+    <string name="banner_contacts_desc">Включите разрешение для поиска людей, звонков и отправки SMS.</string>
+    <string name="action_grant">Предоставить</string>
+
+    <string name="empty_results_title">Нет локальных результатов для «%1$s»</string>
+    <string name="empty_results_desc">Попробуйте другое слово или математическое выражение (напр. 125*4).</string>
+    <string name="action_index_folder">Выбрать папку</string>
+    <string name="action_enable_contacts">Включить контакты</string>
+
+    <string name="dial_card_subtitle">Быстрое действие телефона</string>
+    <string name="cd_send_sms_to">Написать %1$s</string>
+    <string name="cd_call_to">Позвонить %1$s</string>
+    <string name="cd_app_info">О приложении %1$s</string>
+    <string name="contact_no_phone">Номер не сохранён</string>
+    <string name="cd_send_sms_contact">Отправить SMS %1$s</string>
+    <string name="cd_call_contact">Позвонить %1$s</string>
+    <string name="file_ext_fallback">ФАЙЛ</string>
+
+    <string name="sheet_title">Источники и HyperOS</string>
+    <string name="sheet_contacts_title">Список контактов</string>
+    <string name="sheet_contacts_desc_granted">%1$d контактов доступно для звонков и SMS</string>
+    <string name="sheet_contacts_desc_denied">Требуется разрешение для поиска имён и номеров</string>
+    <string name="cd_permission_granted">Разрешение предоставлено</string>
+    <string name="action_enable">Включить</string>
+    <string name="action_open_permission_settings">Открыть настройки разрешений</string>
+
+    <string name="sheet_files_title">Проиндексированные папки и файлы</string>
+    <string name="sheet_files_desc">Android/HyperOS блокирует выбор корня «Загрузки». Используйте «Выбрать файлы» или привяжите подпапку (напр. Documents).</string>
+    <string name="sheet_folder_file_count">Проиндексировано файлов: %1$d</string>
+    <string name="cd_unlink_folder">Отвязать %1$s</string>
+
+    <string name="sheet_appearance_title">Оформление</string>
+    <string name="theme_auto">Авто</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="sheet_autofocus_title">Автооткрытие клавиатуры</string>
+    <string name="sheet_autofocus_desc">Начинайте ввод сразу при открытии HyperSearch</string>
+
+    <string name="sheet_assistant_title">Кнопка ассистента в HyperOS</string>
+    <string name="sheet_assistant_active_desc">HyperSearch уже назначен цифровым ассистентом по умолчанию.</string>
+    <string name="sheet_assistant_inactive_desc">Назначьте HyperSearch ассистентом, чтобы запускать его кнопкой питания или жестом из угла.</string>
+    <string name="action_settings">Настройки</string>
+    <string name="action_assign">Назначить</string>
+    <string name="sheet_control_center_tip">Центр управления: проведите вниз, нажмите «Изменить» и добавьте плитку «Искать через HyperSearch».</string>
+    <string name="action_clear_history">Очистить недавнюю историю (%1$d)</string>
+
+    <string name="voice_prompt">Произнесите запрос для поиска на устройстве</string>
+    <string name="toast_contacts_denied">Доступ к контактам отклонён. Его можно включить в Настройках.</string>
+    <string name="toast_files_indexed">Проиндексировано файлов для поиска: %1$d</string>
+    <string name="clip_label_result">Результат</string>
+    <string name="toast_copied">Скопировано: %1$s</string>
+    <string name="chooser_open_file">Открыть файл</string>
+    <string name="toast_no_app_for_file">Нет подходящего приложения для %1$s</string>
+    <string name="toast_cannot_open_option">Не удалось открыть этот раздел на устройстве</string>
+    <string name="picked_files_folder_title">Добавленные файлы</string>
+    <string name="picked_files_folder_subtitle">Загрузки / Добавленные</string>
+    <string name="default_file_name">Файл</string>
+    <string name="default_folder_name">Привязанная папка</string>
+    <string name="default_folder_short">Папка</string>
+
+    <string name="sys_tag_connectivity">Связь</string>
+    <string name="sys_tag_display">Экран</string>
+    <string name="sys_tag_audio">Звук</string>
+    <string name="sys_tag_personalization">Персонализация</string>
+    <string name="sys_tag_power">Питание</string>
+    <string name="sys_tag_system">Система</string>
+    <string name="sys_tag_apps">Приложения</string>
+    <string name="sys_tag_security">Безопасность</string>
+    <string name="sys_tag_privacy">Конфиденциальность</string>
+    <string name="sys_tag_accounts">Аккаунты</string>
+    <string name="sys_tag_advanced">Расширенные</string>
+
+    <string name="sys_wifi_title">Wi-Fi</string>
+    <string name="sys_wifi_sub">Беспроводные сети, Dual Wi-Fi и частный DNS</string>
+    <string name="sys_bluetooth_title">Bluetooth</string>
+    <string name="sys_bluetooth_sub">Наушники, колонки, Xiaomi Smart Hub и устройства</string>
+    <string name="sys_mobile_title">Мобильные сети и SIM-карты</string>
+    <string name="sys_mobile_sub">Мобильные данные 5G/4G, роуминг, APN и две SIM</string>
+    <string name="sys_hotspot_title">Точка доступа</string>
+    <string name="sys_hotspot_sub">Раздача Wi-Fi, USB- или Bluetooth-модем</string>
+    <string name="sys_nfc_title">NFC и бесконтактная оплата</string>
+    <string name="sys_nfc_sub">Включение NFC, кошелёк по умолчанию и передача</string>
+    <string name="sys_cast_title">Трансляция и беспроводной экран</string>
+    <string name="sys_cast_sub">Проекция на ТВ, Miracast и Взаимосвязь</string>
+    <string name="sys_display_title">Экран и яркость</string>
+    <string name="sys_display_sub">Автояркость, тёмная тема, цвета и частота 120 Гц</string>
+    <string name="sys_sound_title">Звук и вибрация</string>
+    <string name="sys_sound_sub">Громкость медиа, рингтоны, виброотклик и Dolby Atmos</string>
+    <string name="sys_notifications_title">Уведомления и Центр управления</string>
+    <string name="sys_notifications_sub">Стиль HyperOS, пузыри, значки и строка состояния</string>
+    <string name="sys_assistant_title">Цифровой ассистент по умолчанию</string>
+    <string name="sys_assistant_sub">Назначьте HyperSearch на кнопку питания или жест ассистента</string>
+    <string name="sys_battery_title">Батарея и производительность</string>
+    <string name="sys_battery_sub">Расход заряда, энергосбережение и быстрая зарядка</string>
+    <string name="sys_storage_title">Хранилище</string>
+    <string name="sys_storage_sub">Свободное место, кэш приложений и память системы</string>
+    <string name="sys_apps_title">Установленные приложения</string>
+    <string name="sys_apps_sub">Разрешения, приложения по умолчанию и удаление</string>
+    <string name="sys_security_title">Безопасность и пароли</string>
+    <string name="sys_security_sub">PIN-код, графический ключ, отпечаток и распознавание лица</string>
+    <string name="sys_biometrics_title">Отпечаток и биометрия</string>
+    <string name="sys_biometrics_sub">Добавить новый отпечаток или настроить разблокировку</string>
+    <string name="sys_privacy_title">Конфиденциальность и разрешения</string>
+    <string name="sys_privacy_sub">Панель приватности, доступ к геоданным, камере и микрофону</string>
+    <string name="sys_location_title">Местоположение (GPS)</string>
+    <string name="sys_location_sub">Службы геолокации, точность Wi-Fi и доступ для приложений</string>
+    <string name="sys_accounts_title">Аккаунты и синхронизация</string>
+    <string name="sys_accounts_sub">Аккаунт Xiaomi, Google, резервные копии и пароли</string>
+    <string name="sys_language_title">Язык и ввод</string>
+    <string name="sys_language_sub">Языки системы, Gboard, словарь и голосовой ввод</string>
+    <string name="sys_date_title">Дата и время</string>
+    <string name="sys_date_sub">Автоматический часовой пояс, 24-часовой формат и двойные часы</string>
+    <string name="sys_accessibility_title">Специальные возможности</string>
+    <string name="sys_accessibility_sub">TalkBack, размер текста, высокий контраст и жесты</string>
+    <string name="sys_developer_title">Для разработчиков</string>
+    <string name="sys_developer_sub">Отладка по USB, анимация, минимальная ширина DPI и GPU</string>
+    <string name="sys_about_title">О телефоне · HyperOS</string>
+    <string name="sys_about_sub">Версия системы, память, ОЗУ и характеристики</string>
+    <string name="sys_updater_title">Обновление системы</string>
+    <string name="sys_updater_sub">Проверка патчей безопасности и обновлений HyperOS</string>
+    <string name="sys_all_settings_title">Общие настройки системы</string>
+    <string name="sys_all_settings_sub">Открыть главный экран Настроек</string>
+</resources>

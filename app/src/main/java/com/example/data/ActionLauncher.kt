@@ -1,12 +1,12 @@
 package com.example.data
 
-import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
+import com.example.R
 import com.example.model.FileEntry
 import com.example.model.SystemSettingEntry
 
@@ -63,14 +63,17 @@ object ActionLauncher {
             context.startActivity(intent)
         } catch (_: Exception) {
             try {
-                val chooser = Intent.createChooser(intent, "Abrir archivo").apply {
+                val chooser = Intent.createChooser(
+                    intent,
+                    context.getString(R.string.chooser_open_file)
+                ).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 context.startActivity(chooser)
             } catch (_: Exception) {
                 Toast.makeText(
                     context,
-                    "No hay aplicación compatible para abrir ${file.name}",
+                    context.getString(R.string.toast_no_app_for_file, file.name),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -112,22 +115,6 @@ object ActionLauncher {
         openAppInfo(context, context.packageName)
     }
 
-    fun searchWeb(context: Context, query: String) {
-        val webSearchIntent = Intent(Intent.ACTION_WEB_SEARCH).apply {
-            putExtra(SearchManager.QUERY, query)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        if (tryStart(context, webSearchIntent)) return
-
-        val browserIntent = Intent(
-            Intent.ACTION_VIEW,
-            Uri.parse("https://www.google.com/search?q=${Uri.encode(query)}")
-        ).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        safeStartActivity(context, browserIntent)
-    }
-
     private fun tryStart(context: Context, intent: Intent): Boolean {
         return try {
             context.startActivity(intent)
@@ -143,7 +130,7 @@ object ActionLauncher {
         } catch (_: Exception) {
             Toast.makeText(
                 context,
-                "No se pudo abrir esta opción en este dispositivo",
+                context.getString(R.string.toast_cannot_open_option),
                 Toast.LENGTH_SHORT
             ).show()
         }

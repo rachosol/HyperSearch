@@ -10,6 +10,7 @@ import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.example.R
 import com.example.data.local.FolderCountTuple
 import com.example.data.local.IndexedAppEntity
 import com.example.data.local.IndexedContactEntity
@@ -262,21 +263,21 @@ class DeviceSearchRepository(private val context: Context) {
             }
             val finalName = displayName?.takeIf { it.isNotBlank() }
                 ?: uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { null }
-                ?: "Archivo"
+                ?: context.getString(R.string.default_file_name)
             val mime = resolver.getType(uri) ?: "*/*"
             entities.add(
                 IndexedFileEntity(
                     uriString = uri.toString(),
                     documentId = uri.lastPathSegment ?: finalName,
                     treeUri = MANUAL_FILES_TREE_URI,
-                    treeDisplayName = "Archivos añadidos",
+                    treeDisplayName = context.getString(R.string.picked_files_folder_title),
                     name = finalName,
                     normalizedName = SearchMatcher.normalize(finalName),
                     extensionLabel = computeExtensionLabel(finalName, mime),
                     mimeType = mime,
                     sizeBytes = sizeBytes,
                     lastModifiedMillis = now,
-                    folderName = "Descargas / Añadidos"
+                    folderName = context.getString(R.string.picked_files_folder_subtitle)
                 )
             )
         }
@@ -378,7 +379,7 @@ class DeviceSearchRepository(private val context: Context) {
                 mimeType.startsWith("video/") -> "VID"
                 mimeType.startsWith("audio/") -> "AUD"
                 mimeType == "application/pdf" -> "PDF"
-                else -> "ARCH"
+                else -> "FILE"
             }
         }
     }
@@ -401,16 +402,16 @@ class DeviceSearchRepository(private val context: Context) {
         } catch (_: Exception) {
             // Fallback below
         }
-        return rootDocId.substringAfterLast(':').ifBlank { "Carpeta vinculada" }
+        return rootDocId.substringAfterLast(':').ifBlank { context.getString(R.string.default_folder_name) }
     }
 
     fun getSystemSettingsCatalog(): List<SystemSettingEntry> = listOf(
         SystemSettingEntry(
             id = "wifi",
-            title = "Wi-Fi",
-            subtitle = "Redes inalámbricas, Wi-Fi Dual y DNS privado",
-            keywords = listOf("wifi", "red", "internet", "wlan", "inalambrica", "hyperos"),
-            categoryTag = "Conectividad",
+            title = context.getString(R.string.sys_wifi_title),
+            subtitle = context.getString(R.string.sys_wifi_sub),
+            keywords = listOf("wifi", "wi-fi", "red", "network", "wireless", "internet", "wlan", "inalambrica", "hyperos"),
+            categoryTag = context.getString(R.string.sys_tag_connectivity),
             primaryAction = Settings.ACTION_WIFI_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.WIFI,
@@ -418,10 +419,10 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "bluetooth",
-            title = "Bluetooth",
-            subtitle = "Auriculares, altavoces, Xiaomi Smart Hub y dispositivos",
-            keywords = listOf("bluetooth", "bt", "auriculares", "audifonos", "emparejar", "reloj"),
-            categoryTag = "Conectividad",
+            title = context.getString(R.string.sys_bluetooth_title),
+            subtitle = context.getString(R.string.sys_bluetooth_sub),
+            keywords = listOf("bluetooth", "bt", "auriculares", "headphones", "speakers", "audifonos", "emparejar", "pair", "reloj"),
+            categoryTag = context.getString(R.string.sys_tag_connectivity),
             primaryAction = Settings.ACTION_BLUETOOTH_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.BLUETOOTH,
@@ -429,50 +430,50 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "mobile_network",
-            title = "Redes móviles y tarjetas SIM",
-            subtitle = "Datos móviles 5G/4G, roaming, APN y SIM dual",
-            keywords = listOf("sim", "datos", "movil", "5g", "4g", "lte", "red movil", "roaming"),
-            categoryTag = "Conectividad",
+            title = context.getString(R.string.sys_mobile_title),
+            subtitle = context.getString(R.string.sys_mobile_sub),
+            keywords = listOf("sim", "datos", "data", "movil", "mobile", "cellular", "5g", "4g", "lte", "red movil", "roaming"),
+            categoryTag = context.getString(R.string.sys_tag_connectivity),
             primaryAction = Settings.ACTION_NETWORK_OPERATOR_SETTINGS,
             fallbackAction = Settings.ACTION_WIRELESS_SETTINGS,
             iconKey = SystemIconKey.CELLULAR
         ),
         SystemSettingEntry(
             id = "hotspot",
-            title = "Punto de acceso portátil",
-            subtitle = "Zona Wi-Fi, compartir internet por USB o Bluetooth",
-            keywords = listOf("hotspot", "zona wifi", "compartir internet", "anclaje", "tethering"),
-            categoryTag = "Conectividad",
+            title = context.getString(R.string.sys_hotspot_title),
+            subtitle = context.getString(R.string.sys_hotspot_sub),
+            keywords = listOf("hotspot", "zona wifi", "compartir internet", "anclaje", "tethering", "portable"),
+            categoryTag = context.getString(R.string.sys_tag_connectivity),
             primaryAction = Settings.ACTION_WIRELESS_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.HOTSPOT
         ),
         SystemSettingEntry(
             id = "nfc",
-            title = "NFC y pagos sin contacto",
-            subtitle = "Activar NFC, billetera predeterminada y transferencia",
-            keywords = listOf("nfc", "pagos", "contactless", "tarjeta", "wallet"),
-            categoryTag = "Conectividad",
+            title = context.getString(R.string.sys_nfc_title),
+            subtitle = context.getString(R.string.sys_nfc_sub),
+            keywords = listOf("nfc", "pagos", "payments", "contactless", "tarjeta", "wallet"),
+            categoryTag = context.getString(R.string.sys_tag_connectivity),
             primaryAction = Settings.ACTION_NFC_SETTINGS,
             fallbackAction = Settings.ACTION_WIRELESS_SETTINGS,
             iconKey = SystemIconKey.NFC
         ),
         SystemSettingEntry(
             id = "cast",
-            title = "Emitir y pantalla inalámbrica",
-            subtitle = "Proyectar pantalla en TV, Miracast e Interconectividad",
-            keywords = listOf("cast", "emitir", "proyectar", "tv", "smartview", "pantalla inalambrica"),
-            categoryTag = "Conectividad",
+            title = context.getString(R.string.sys_cast_title),
+            subtitle = context.getString(R.string.sys_cast_sub),
+            keywords = listOf("cast", "emitir", "proyectar", "mirror", "tv", "smartview", "wireless display", "pantalla inalambrica"),
+            categoryTag = context.getString(R.string.sys_tag_connectivity),
             primaryAction = Settings.ACTION_CAST_SETTINGS,
             fallbackAction = Settings.ACTION_WIRELESS_SETTINGS,
             iconKey = SystemIconKey.CAST
         ),
         SystemSettingEntry(
             id = "display",
-            title = "Pantalla y brillo",
-            subtitle = "Brillo automático, modo oscuro, colores y tasa de refresco 120Hz",
-            keywords = listOf("pantalla", "brillo", "modo oscuro", "hz", "refresco", "lectura", "display"),
-            categoryTag = "Pantalla",
+            title = context.getString(R.string.sys_display_title),
+            subtitle = context.getString(R.string.sys_display_sub),
+            keywords = listOf("pantalla", "display", "screen", "brillo", "brightness", "modo oscuro", "dark mode", "hz", "refresco", "refresh", "lectura"),
+            categoryTag = context.getString(R.string.sys_tag_display),
             primaryAction = Settings.ACTION_DISPLAY_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.DISPLAY,
@@ -480,40 +481,40 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "sound",
-            title = "Sonido y vibración",
-            subtitle = "Volumen multimedia, tonos, háptica y Dolby Atmos",
-            keywords = listOf("sonido", "volumen", "vibracion", "tono", "dolby", "silencio", "audio"),
-            categoryTag = "Audio",
+            title = context.getString(R.string.sys_sound_title),
+            subtitle = context.getString(R.string.sys_sound_sub),
+            keywords = listOf("sonido", "sound", "volumen", "volume", "vibracion", "vibration", "tono", "ringtone", "dolby", "silencio", "audio"),
+            categoryTag = context.getString(R.string.sys_tag_audio),
             primaryAction = Settings.ACTION_SOUND_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.SOUND
         ),
         SystemSettingEntry(
             id = "notifications",
-            title = "Notificaciones y centro de control",
-            subtitle = "Estilo HyperOS, burbujas, badges y barra de estado",
-            keywords = listOf("notificaciones", "centro de control", "barra de estado", "alertas", "iconos"),
-            categoryTag = "Personalización",
+            title = context.getString(R.string.sys_notifications_title),
+            subtitle = context.getString(R.string.sys_notifications_sub),
+            keywords = listOf("notificaciones", "notifications", "centro de control", "control center", "barra de estado", "status bar", "alertas", "iconos"),
+            categoryTag = context.getString(R.string.sys_tag_personalization),
             primaryAction = Settings.ACTION_ALL_APPS_NOTIFICATION_SETTINGS,
             fallbackAction = Settings.ACTION_NOTIFICATION_ASSISTANT_SETTINGS,
             iconKey = SystemIconKey.NOTIFICATIONS
         ),
         SystemSettingEntry(
             id = "assistant_default",
-            title = "Asistente digital predeterminado",
-            subtitle = "Asignar HyperSearch al botón de encendido o gesto de asistente",
-            keywords = listOf("asistente", "boton", "encendido", "gemini", "google", "voz", "hyperos", "gesto"),
-            categoryTag = "HyperOS",
+            title = context.getString(R.string.sys_assistant_title),
+            subtitle = context.getString(R.string.sys_assistant_sub),
+            keywords = listOf("asistente", "assistant", "boton", "button", "encendido", "power", "gemini", "google", "voz", "voice", "hyperos", "gesto"),
+            categoryTag = context.getString(R.string.sys_tag_hyperos),
             primaryAction = Settings.ACTION_VOICE_INPUT_SETTINGS,
             fallbackAction = Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS,
             iconKey = SystemIconKey.BRIGHTNESS
         ),
         SystemSettingEntry(
             id = "battery",
-            title = "Batería y rendimiento",
-            subtitle = "Consumo de energía, ahorro de batería y carga rápida",
-            keywords = listOf("bateria", "energia", "ahorro", "consumo", "rendimiento", "carga"),
-            categoryTag = "Energía",
+            title = context.getString(R.string.sys_battery_title),
+            subtitle = context.getString(R.string.sys_battery_sub),
+            keywords = listOf("bateria", "battery", "energia", "power", "ahorro", "saver", "consumo", "rendimiento", "performance", "carga"),
+            categoryTag = context.getString(R.string.sys_tag_power),
             primaryAction = Intent.ACTION_POWER_USAGE_SUMMARY,
             fallbackAction = Settings.ACTION_BATTERY_SAVER_SETTINGS,
             iconKey = SystemIconKey.BATTERY,
@@ -521,10 +522,10 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "storage",
-            title = "Almacenamiento",
-            subtitle = "Espacio libre, caché de apps y memoria del sistema",
-            keywords = listOf("almacenamiento", "memoria", "espacio", "disco", "gb", "limpiar"),
-            categoryTag = "Sistema",
+            title = context.getString(R.string.sys_storage_title),
+            subtitle = context.getString(R.string.sys_storage_sub),
+            keywords = listOf("almacenamiento", "storage", "memoria", "memory", "espacio", "space", "disco", "gb", "limpiar"),
+            categoryTag = context.getString(R.string.sys_tag_system),
             primaryAction = Settings.ACTION_INTERNAL_STORAGE_SETTINGS,
             fallbackAction = Settings.ACTION_MEMORY_CARD_SETTINGS,
             iconKey = SystemIconKey.STORAGE,
@@ -532,110 +533,110 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "apps_manage",
-            title = "Aplicaciones instaladas",
-            subtitle = "Permisos, aplicaciones predeterminadas y desinstalar",
-            keywords = listOf("aplicaciones", "apps", "permisos", "predeterminadas", "cache", "desinstalar"),
-            categoryTag = "Apps",
+            title = context.getString(R.string.sys_apps_title),
+            subtitle = context.getString(R.string.sys_apps_sub),
+            keywords = listOf("aplicaciones", "apps", "applications", "permisos", "permissions", "predeterminadas", "default", "cache", "desinstalar", "uninstall"),
+            categoryTag = context.getString(R.string.sys_tag_apps),
             primaryAction = Settings.ACTION_APPLICATION_SETTINGS,
             fallbackAction = Settings.ACTION_MANAGE_ALL_APPLICATIONS_SETTINGS,
             iconKey = SystemIconKey.APPS
         ),
         SystemSettingEntry(
             id = "security",
-            title = "Seguridad y contraseñas",
-            subtitle = "PIN, patrón, huella dactilar y desbloqueo facial",
-            keywords = listOf("seguridad", "contraseña", "pin", "patron", "bloqueo", "huella", "facial"),
-            categoryTag = "Seguridad",
+            title = context.getString(R.string.sys_security_title),
+            subtitle = context.getString(R.string.sys_security_sub),
+            keywords = listOf("seguridad", "security", "contraseña", "password", "pin", "patron", "pattern", "bloqueo", "lock", "huella", "facial"),
+            categoryTag = context.getString(R.string.sys_tag_security),
             primaryAction = Settings.ACTION_SECURITY_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.SECURITY
         ),
         SystemSettingEntry(
             id = "biometrics",
-            title = "Huella dactilar y biometría",
-            subtitle = "Registrar nueva huella o configurar desbloqueo biométrico",
-            keywords = listOf("huella", "biometria", "dedo", "desbloqueo", "face"),
-            categoryTag = "Seguridad",
+            title = context.getString(R.string.sys_biometrics_title),
+            subtitle = context.getString(R.string.sys_biometrics_sub),
+            keywords = listOf("huella", "fingerprint", "biometria", "biometrics", "dedo", "desbloqueo", "unlock", "face"),
+            categoryTag = context.getString(R.string.sys_tag_security),
             primaryAction = Settings.ACTION_BIOMETRIC_ENROLL,
             fallbackAction = Settings.ACTION_SECURITY_SETTINGS,
             iconKey = SystemIconKey.BIOMETRIC
         ),
         SystemSettingEntry(
             id = "privacy",
-            title = "Privacidad y permisos",
-            subtitle = "Panel de privacidad, acceso a ubicación, cámara y micrófono",
-            keywords = listOf("privacidad", "permisos", "camara", "microfono", "datos"),
-            categoryTag = "Seguridad",
+            title = context.getString(R.string.sys_privacy_title),
+            subtitle = context.getString(R.string.sys_privacy_sub),
+            keywords = listOf("privacidad", "privacy", "permisos", "permissions", "camara", "camera", "microfono", "mic", "datos"),
+            categoryTag = context.getString(R.string.sys_tag_security),
             primaryAction = Settings.ACTION_PRIVACY_SETTINGS,
             fallbackAction = Settings.ACTION_SECURITY_SETTINGS,
             iconKey = SystemIconKey.PRIVACY
         ),
         SystemSettingEntry(
             id = "location",
-            title = "Ubicación (GPS)",
-            subtitle = "Servicios de ubicación, precisión Wi-Fi y apps con GPS",
-            keywords = listOf("ubicacion", "gps", "mapa", "localizacion", "satelite"),
-            categoryTag = "Privacidad",
+            title = context.getString(R.string.sys_location_title),
+            subtitle = context.getString(R.string.sys_location_sub),
+            keywords = listOf("ubicacion", "location", "gps", "mapa", "map", "localizacion", "satelite"),
+            categoryTag = context.getString(R.string.sys_tag_privacy),
             primaryAction = Settings.ACTION_LOCATION_SOURCE_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.LOCATION
         ),
         SystemSettingEntry(
             id = "accounts",
-            title = "Cuentas y sincronización",
-            subtitle = "Cuenta Xiaomi, Google, copias de seguridad y contraseñas",
-            keywords = listOf("cuentas", "google", "xiaomi", "sincronizacion", "nube", "backup"),
-            categoryTag = "Cuentas",
+            title = context.getString(R.string.sys_accounts_title),
+            subtitle = context.getString(R.string.sys_accounts_sub),
+            keywords = listOf("cuentas", "accounts", "google", "xiaomi", "sincronizacion", "sync", "nube", "cloud", "backup"),
+            categoryTag = context.getString(R.string.sys_tag_accounts),
             primaryAction = Settings.ACTION_SYNC_SETTINGS,
             fallbackAction = Settings.ACTION_ADD_ACCOUNT,
             iconKey = SystemIconKey.ACCOUNTS
         ),
         SystemSettingEntry(
             id = "language",
-            title = "Idioma y teclado",
-            subtitle = "Idiomas del sistema, Gboard, diccionario y dictado por voz",
-            keywords = listOf("idioma", "teclado", "lenguaje", "español", "gboard", "escritura"),
-            categoryTag = "Sistema",
+            title = context.getString(R.string.sys_language_title),
+            subtitle = context.getString(R.string.sys_language_sub),
+            keywords = listOf("idioma", "language", "teclado", "keyboard", "lenguaje", "locale", "español", "english", "gboard", "escritura"),
+            categoryTag = context.getString(R.string.sys_tag_system),
             primaryAction = Settings.ACTION_LOCALE_SETTINGS,
             fallbackAction = Settings.ACTION_INPUT_METHOD_SETTINGS,
             iconKey = SystemIconKey.LANGUAGE
         ),
         SystemSettingEntry(
             id = "date_time",
-            title = "Fecha y hora",
-            subtitle = "Zona horaria automática, formato 24h y reloj dual",
-            keywords = listOf("fecha", "hora", "reloj", "zona horaria", "calendario"),
-            categoryTag = "Sistema",
+            title = context.getString(R.string.sys_date_title),
+            subtitle = context.getString(R.string.sys_date_sub),
+            keywords = listOf("fecha", "date", "hora", "time", "reloj", "clock", "zona horaria", "timezone", "calendario"),
+            categoryTag = context.getString(R.string.sys_tag_system),
             primaryAction = Settings.ACTION_DATE_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.DATE
         ),
         SystemSettingEntry(
             id = "accessibility",
-            title = "Accesibilidad",
-            subtitle = "TalkBack, tamaño de texto, alto contraste y gestos",
-            keywords = listOf("accesibilidad", "tamaño texto", "fuente", "talkback", "contraste", "zoom"),
-            categoryTag = "Sistema",
+            title = context.getString(R.string.sys_accessibility_title),
+            subtitle = context.getString(R.string.sys_accessibility_sub),
+            keywords = listOf("accesibilidad", "accessibility", "tamaño texto", "font size", "fuente", "talkback", "contraste", "zoom"),
+            categoryTag = context.getString(R.string.sys_tag_system),
             primaryAction = Settings.ACTION_ACCESSIBILITY_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.ACCESSIBILITY
         ),
         SystemSettingEntry(
             id = "developer",
-            title = "Opciones de desarrollador",
-            subtitle = "Depuración USB, animaciones, ancho mínimo DPI y GPU",
-            keywords = listOf("desarrollador", "adb", "usb", "depuracion", "dpi", "animacion", "developer"),
-            categoryTag = "Avanzado",
+            title = context.getString(R.string.sys_developer_title),
+            subtitle = context.getString(R.string.sys_developer_sub),
+            keywords = listOf("desarrollador", "developer", "adb", "usb", "depuracion", "debugging", "dpi", "animacion", "gpu"),
+            categoryTag = context.getString(R.string.sys_tag_advanced),
             primaryAction = Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS,
             fallbackAction = Settings.ACTION_DEVICE_INFO_SETTINGS,
             iconKey = SystemIconKey.DEVELOPER
         ),
         SystemSettingEntry(
             id = "hyperos_about",
-            title = "Acerca del teléfono · HyperOS",
-            subtitle = "Versión del sistema, almacenamiento, RAM y especificaciones",
-            keywords = listOf("acerca", "hyperos", "version", "miui", "telefono", "modelo", "ram"),
-            categoryTag = "HyperOS",
+            title = context.getString(R.string.sys_about_title),
+            subtitle = context.getString(R.string.sys_about_sub),
+            keywords = listOf("acerca", "about", "hyperos", "version", "miui", "telefono", "phone", "modelo", "ram", "specs"),
+            categoryTag = context.getString(R.string.sys_tag_hyperos),
             primaryAction = Settings.ACTION_DEVICE_INFO_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.ABOUT,
@@ -643,10 +644,10 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "hyperos_updater",
-            title = "Actualización del sistema",
-            subtitle = "Buscar parches de seguridad y actualizaciones HyperOS",
-            keywords = listOf("actualizacion", "update", "parche", "ota", "hyperos", "android"),
-            categoryTag = "HyperOS",
+            title = context.getString(R.string.sys_updater_title),
+            subtitle = context.getString(R.string.sys_updater_sub),
+            keywords = listOf("actualizacion", "update", "updater", "parche", "patch", "ota", "hyperos", "android"),
+            categoryTag = context.getString(R.string.sys_tag_hyperos),
             primaryAction = "android.settings.SYSTEM_UPDATE_SETTINGS",
             fallbackAction = Settings.ACTION_DEVICE_INFO_SETTINGS,
             componentPackage = "com.android.updater",
@@ -655,10 +656,10 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "all_settings",
-            title = "Ajustes generales del sistema",
-            subtitle = "Abrir la pantalla principal de Configuración",
-            keywords = listOf("ajustes", "configuracion", "settings", "opciones", "sistema"),
-            categoryTag = "Sistema",
+            title = context.getString(R.string.sys_all_settings_title),
+            subtitle = context.getString(R.string.sys_all_settings_sub),
+            keywords = listOf("ajustes", "configuracion", "settings", "opciones", "options", "sistema", "system"),
+            categoryTag = context.getString(R.string.sys_tag_system),
             primaryAction = Settings.ACTION_SETTINGS,
             iconKey = SystemIconKey.BRIGHTNESS
         )

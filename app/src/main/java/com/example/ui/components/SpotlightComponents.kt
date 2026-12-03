@@ -215,10 +215,11 @@ fun CategoryFilterRow(
                 SearchCategory.SYSTEM -> Icons.Rounded.Settings
             }
             val count = counts[category]
+            val categoryLabel = stringResource(category.labelRes)
             val labelText = if (!isQueryEmpty && count != null && count > 0) {
-                "${category.label} · $count"
+                "$categoryLabel · $count"
             } else {
-                category.label
+                categoryLabel
             }
 
             Surface(

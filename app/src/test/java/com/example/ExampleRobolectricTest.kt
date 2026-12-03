@@ -42,5 +42,6 @@ class ExampleRobolectricTest {
         composeRule.onNodeWithTag("clear_search_button").performClick()
         composeRule.onNodeWithTag("search_input_field").performTextInput("wifi")
         composeRule.onNodeWithTag("system_result_wifi").assertIsDisplayed()
+        composeRule.onNodeWithTag("web_search_fallback_card").assertDoesNotExist()
     }
 }

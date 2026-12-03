@@ -15,6 +15,7 @@ import android.os.UserHandle
 import android.provider.ContactsContract
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.R
 import com.example.data.AppIconCache
 import com.example.data.DeviceSearchRepository
 import com.example.data.SearchPreferencesRepository
@@ -74,7 +75,11 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
     )
 
     private val hotAppsFlow = MutableStateFlow<List<HotAppRecord>>(emptyList())
-    private val hotSystemRecords: List<HotSystemRecord> =
+    @Volatile
+    private var hotSystemRecords: List<HotSystemRecord> = emptyList()
+    private var lastLocaleTag: String = ""
+
+    private fun buildHotSystemRecords(): List<HotSystemRecord> =
         deviceRepo.getSystemSettingsCatalog().map { setting ->
             HotSystemRecord(
                 entry = setting,
@@ -152,11 +157,9 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
     )
 
     init {
+        refreshLocaleIfNeeded()
         _uiState.update {
             it.copy(
-                featuredSystemSettings = hotSystemRecords
-                    .map { r -> r.entry }
-                    .filter { s -> s.isHyperOsFeatured },
                 hasContactsPermission = deviceRepo.hasContactsPermission(),
                 isDefaultAssistant = checkIsDefaultAssistant()
             )
@@ -240,11 +243,12 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
                 prefs to folderCounts
             }.collectLatest { (prefs, folderCounts) ->
                 val countMap = folderCounts.associateBy { it.treeUri }
+                val defaultFolderLabel = getApplication<Application>().getString(R.string.default_folder_short)
                 val safFolders = prefs.folderUris.map { uriStr ->
                     val stats = countMap[uriStr]
                     IndexedFolder(
                         uriString = uriStr,
-                        displayName = stats?.treeDisplayName ?: Uri.parse(uriStr).lastPathSegment.orEmpty().ifBlank { "Carpeta" },
+                        displayName = stats?.treeDisplayName ?: Uri.parse(uriStr).lastPathSegment.orEmpty().ifBlank { defaultFolderLabel },
                         fileCount = stats?.fileCount ?: 0
                     )
                 }
@@ -561,6 +565,22 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun refreshAssistantStatus() {
         _uiState.update { it.copy(isDefaultAssistant = checkIsDefaultAssistant()) }
+    }
+
+    fun refreshLocaleIfNeeded() {
+        val currentTag = java.util.Locale.getDefault().toLanguageTag()
+        if (currentTag == lastLocaleTag && hotSystemRecords.isNotEmpty()) return
+        lastLocaleTag = currentTag
+        val records = buildHotSystemRecords()
+        hotSystemRecords = records
+        _uiState.update {
+            it.copy(
+                featuredSystemSettings = records
+                    .map { r -> r.entry }
+                    .filter { s -> s.isHyperOsFeatured }
+            )
+        }
+        indexEpochFlow.update { it + 1 }
     }
 
     private fun checkIsDefaultAssistant(): Boolean {

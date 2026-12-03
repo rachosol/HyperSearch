@@ -42,7 +42,6 @@ import androidx.compose.material.icons.rounded.Nfc
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PictureAsPdf
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
@@ -93,7 +92,6 @@ import com.example.ui.theme.AccentCalc
 import com.example.ui.theme.AccentContacts
 import com.example.ui.theme.AccentFiles
 import com.example.ui.theme.AccentSystem
-import com.example.ui.theme.AccentWeb
 import com.example.ui.theme.JetBrainsMono
 import com.example.ui.theme.frostedBorderStroke
 import com.example.ui.theme.frostedSurfaceColor
@@ -232,7 +230,7 @@ fun DialNumberCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Acción rápida de teléfono",
+                    text = stringResource(R.string.dial_card_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -243,7 +241,7 @@ fun DialNumberCard(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Message,
-                    contentDescription = "Enviar mensaje a $phoneNumber",
+                    contentDescription = stringResource(R.string.cd_send_sms_to, phoneNumber),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -258,7 +256,7 @@ fun DialNumberCard(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Call,
-                    contentDescription = "Llamar a $phoneNumber",
+                    contentDescription = stringResource(R.string.cd_call_to, phoneNumber),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -348,7 +346,7 @@ fun AppResultRow(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Info,
-                    contentDescription = "Información de ${app.label}",
+                    contentDescription = stringResource(R.string.cd_app_info, app.label),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)
                 )
@@ -423,7 +421,7 @@ fun ContactResultRow(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = contact.phoneNumber ?: "Sin número guardado",
+                    text = contact.phoneNumber ?: stringResource(R.string.contact_no_phone),
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontFamily = if (contact.phoneNumber != null) JetBrainsMono else MaterialTheme.typography.bodySmall.fontFamily
                     ),
@@ -439,7 +437,7 @@ fun ContactResultRow(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Message,
-                        contentDescription = "Enviar SMS a ${contact.displayName}",
+                        contentDescription = stringResource(R.string.cd_send_sms_contact, contact.displayName),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
@@ -454,7 +452,7 @@ fun ContactResultRow(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Call,
-                        contentDescription = "Llamar a ${contact.displayName}",
+                        contentDescription = stringResource(R.string.cd_call_contact, contact.displayName),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -540,7 +538,11 @@ fun FileResultRow(
                         color = AccentFiles.copy(alpha = 0.14f)
                     ) {
                         Text(
-                            text = file.extensionLabel,
+                            text = if (file.extensionLabel == "FILE" || file.extensionLabel == "ARCH") {
+                                stringResource(R.string.file_ext_fallback)
+                            } else {
+                                file.extensionLabel
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = AccentFiles,
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -683,67 +685,6 @@ fun HyperOsShortcutTile(
                     maxLines = 1
                 )
             }
-        }
-    }
-}
-
-@Composable
-fun WebSearchFallbackCard(
-    query: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
-            .testTag("web_search_fallback_card"),
-        shape = RoundedCornerShape(18.dp),
-        color = frostedSurfaceColor(elevated = false),
-        border = frostedBorderStroke(accent = AccentWeb)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AccentWeb.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Public,
-                    contentDescription = null,
-                    tint = AccentWeb,
-                    modifier = Modifier.size(21.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Buscar «$query» en la Web",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "Abrir navegador predeterminado",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                contentDescription = null,
-                tint = AccentWeb,
-                modifier = Modifier.size(18.dp)
-            )
         }
     }
 }

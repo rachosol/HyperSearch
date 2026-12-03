@@ -4,7 +4,7 @@
     <!-- Permiso opcional solicitado en tiempo de ejecución para buscar en contactos -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
-    <!-- Declaración Play-Policy compliant para descubrir apps instaladas, voz y enlaces web -->
+    <!-- Declaración Play-Policy compliant para descubrir apps instaladas, voz y marcador -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -12,13 +12,6 @@
         </intent>
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.WEB_SEARCH" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="https" />
         </intent>
         <intent>
             <action android:name="android.intent.action.DIAL" />
@@ -31,6 +24,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">

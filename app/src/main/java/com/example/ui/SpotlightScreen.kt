@@ -85,7 +85,6 @@ import com.example.ui.components.SectionHeader
 import com.example.ui.components.SourcesAndHyperOsSheet
 import com.example.ui.components.SpotlightSearchBar
 import com.example.ui.components.SystemSettingRow
-import com.example.ui.components.WebSearchFallbackCard
 import com.example.ui.theme.AccentApps
 import com.example.ui.theme.AccentCalc
 import com.example.ui.theme.AccentContacts
@@ -117,7 +116,6 @@ fun SpotlightScreen(
     onOpenFile: (FileEntry) -> Unit,
     onOpenSystemSetting: (SystemSettingEntry) -> Unit,
     onCopyCalcResult: (String) -> Unit,
-    onSearchWeb: (String) -> Unit,
     onRequestContactsPermission: () -> Unit,
     onOpenAppSettings: () -> Unit,
     onConfigureAssistantClick: () -> Unit,
@@ -230,9 +228,18 @@ fun SpotlightScreen(
                             color = MaterialTheme.colorScheme.onBackground
                         )
                         val subtitleText = if (!uiState.isQueryEmpty && uiState.lastSearchTimeMs != null) {
-                            "${uiState.totalMatches} resultados en ${uiState.lastSearchTimeMs} ms"
+                            stringResource(
+                                R.string.search_stats_results,
+                                uiState.totalMatches,
+                                uiState.lastSearchTimeMs
+                            )
                         } else {
-                            "${uiState.totalInstalledApps} apps · ${uiState.totalContacts} contactos · ${uiState.totalIndexedFiles} archivos"
+                            stringResource(
+                                R.string.index_summary_counts,
+                                uiState.totalInstalledApps,
+                                uiState.totalContacts,
+                                uiState.totalIndexedFiles
+                            )
                         }
                         Text(
                             text = subtitleText,
@@ -248,7 +255,7 @@ fun SpotlightScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Actualizar índice del dispositivo",
+                            contentDescription = stringResource(R.string.cd_refresh_index),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
@@ -323,7 +330,7 @@ fun SpotlightScreen(
                         if (uiState.recentQueries.isNotEmpty()) {
                             item(key = "recents_header") {
                                 SectionHeader(
-                                    title = "Búsquedas recientes",
+                                    title = stringResource(R.string.section_recent_searches),
                                     accentColor = MaterialTheme.colorScheme.primary
                                 )
                             }
@@ -386,7 +393,7 @@ fun SpotlightScreen(
                         // HyperOS Bento Shortcuts
                         item(key = "hyperos_shortcuts_header") {
                             SectionHeader(
-                                title = "Atajos rápidos HyperOS",
+                                title = stringResource(R.string.section_hyperos_shortcuts),
                                 accentColor = AccentSystem
                             )
                         }
@@ -413,7 +420,7 @@ fun SpotlightScreen(
                         if (!uiState.hasContactsPermission || uiState.indexedFolders.isEmpty()) {
                             item(key = "sources_setup_header") {
                                 SectionHeader(
-                                    title = "Ampliar fuentes locales",
+                                    title = stringResource(R.string.section_expand_sources),
                                     accentColor = AccentFiles
                                 )
                             }
@@ -423,9 +430,9 @@ fun SpotlightScreen(
                                 SourcePromptCard(
                                     icon = Icons.Rounded.Contacts,
                                     accent = AccentContacts,
-                                    title = "Buscar en tus contactos",
-                                    description = "Concede acceso a Contactos para llamar o escribir directamente desde la lupa.",
-                                    buttonLabel = "Permitir",
+                                    title = stringResource(R.string.prompt_contacts_title),
+                                    description = stringResource(R.string.prompt_contacts_desc),
+                                    buttonLabel = stringResource(R.string.action_allow),
                                     onClick = onRequestContactsPermission,
                                     testTag = "enable_contacts_card_btn"
                                 )
@@ -449,9 +456,9 @@ fun SpotlightScreen(
                                 SourcePromptCard(
                                     icon = Icons.Rounded.Contacts,
                                     accent = AccentContacts,
-                                    title = "Acceso a contactos desactivado",
-                                    description = "Activa el permiso de contactos para buscar personas, llamar o enviar SMS.",
-                                    buttonLabel = "Conceder",
+                                    title = stringResource(R.string.banner_contacts_title),
+                                    description = stringResource(R.string.banner_contacts_desc),
+                                    buttonLabel = stringResource(R.string.action_grant),
                                     onClick = onRequestContactsPermission,
                                     testTag = "contacts_tab_grant_btn"
                                 )
@@ -472,7 +479,7 @@ fun SpotlightScreen(
                         if (uiState.calcResult != null) {
                             item(key = "calc_header") {
                                 SectionHeader(
-                                    title = "Cálculo instantáneo",
+                                    title = stringResource(R.string.section_instant_calc),
                                     accentColor = AccentCalc
                                 )
                             }
@@ -497,7 +504,7 @@ fun SpotlightScreen(
                         if (uiState.appResults.isNotEmpty()) {
                             item(key = "apps_header") {
                                 SectionHeader(
-                                    title = "Aplicaciones",
+                                    title = stringResource(R.string.section_apps),
                                     accentColor = AccentApps,
                                     count = uiState.appResults.size
                                 )
@@ -518,7 +525,7 @@ fun SpotlightScreen(
                         if (uiState.systemResults.isNotEmpty()) {
                             item(key = "system_header") {
                                 SectionHeader(
-                                    title = "Opciones del sistema · HyperOS",
+                                    title = stringResource(R.string.section_system_hyperos),
                                     accentColor = AccentSystem,
                                     count = uiState.systemResults.size
                                 )
@@ -538,7 +545,7 @@ fun SpotlightScreen(
                         if (uiState.contactResults.isNotEmpty()) {
                             item(key = "contacts_header") {
                                 SectionHeader(
-                                    title = "Contactos",
+                                    title = stringResource(R.string.section_contacts),
                                     accentColor = AccentContacts,
                                     count = uiState.contactResults.size
                                 )
@@ -560,7 +567,7 @@ fun SpotlightScreen(
                         if (uiState.fileResults.isNotEmpty()) {
                             item(key = "files_header") {
                                 SectionHeader(
-                                    title = "Archivos",
+                                    title = stringResource(R.string.section_files),
                                     accentColor = AccentFiles,
                                     count = uiState.fileResults.size
                                 )
@@ -585,16 +592,6 @@ fun SpotlightScreen(
                                     hasLinkedFolders = uiState.indexedFolders.isNotEmpty(),
                                     onLinkFolder = onLinkFolderClick,
                                     onGrantContacts = onRequestContactsPermission
-                                )
-                            }
-                        }
-
-                        if (!uiState.isQueryEmpty) {
-                            item(key = "web_fallback") {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                WebSearchFallbackCard(
-                                    query = uiState.query.trim(),
-                                    onClick = { onSearchWeb(uiState.query.trim()) }
                                 )
                             }
                         }
@@ -720,12 +717,12 @@ private fun FilesSourcePromptCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Indexar archivos y descargas",
+                        text = stringResource(R.string.prompt_files_title),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Android/HyperOS bloquea elegir la raíz de «Descargas». Usa «Elegir archivos» para archivos en Descargas o vincula una subcarpeta.",
+                        text = stringResource(R.string.prompt_files_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -741,7 +738,7 @@ private fun FilesSourcePromptCard(
                         .weight(1f)
                         .testTag(testTagPrimary)
                 ) {
-                    Text("Elegir archivos")
+                    Text(stringResource(R.string.action_pick_files))
                 }
                 FilledTonalButton(
                     onClick = onLinkFolder,
@@ -749,7 +746,7 @@ private fun FilesSourcePromptCard(
                         .weight(1f)
                         .testTag(testTagSecondary)
                 ) {
-                    Text("Subcarpeta")
+                    Text(stringResource(R.string.action_subfolder))
                 }
             }
         }
@@ -786,12 +783,12 @@ private fun EmptySearchState(
                 modifier = Modifier.size(36.dp)
             )
             Text(
-                text = "Sin resultados locales para «$query»",
+                text = stringResource(R.string.empty_results_title, query),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "Prueba otra palabra clave, una operación matemática (ej. 125*4) o busca directamente en la Web.",
+                text = stringResource(R.string.empty_results_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -806,12 +803,12 @@ private fun EmptySearchState(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Indexar carpeta")
+                            Text(stringResource(R.string.action_index_folder))
                         }
                     }
                     if (!hasContactsPermission) {
                         FilledTonalButton(onClick = onGrantContacts) {
-                            Text("Activar contactos")
+                            Text(stringResource(R.string.action_enable_contacts))
                         }
                     }
                 }

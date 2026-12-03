@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_label">HyperSearch로 검색</string>
+    <string name="shortcut_search_short">전체 검색</string>
+    <string name="shortcut_search_long">통합 검색 열기</string>
+    <string name="shortcut_settings_short">설정</string>
+    <string name="shortcut_settings_long">HyperOS 설정 검색</string>
+    <string name="shortcut_files_short">파일</string>
+    <string name="shortcut_files_long">인덱싱된 파일 검색</string>
+    <string name="search_placeholder">앱, 연락처, 파일, 설정 검색…</string>
+
+    <string name="cd_search_icon">검색 아이콘</string>
+    <string name="cd_clear_search">검색 지우기</string>
+    <string name="cd_voice_search">음성 검색</string>
+    <string name="cd_settings_panel">소스 및 HyperOS 설정</string>
+    <string name="cd_back">뒤로</string>
+    <string name="cd_copy_result">결과 복사</string>
+    <string name="cd_remove_recent">최근 검색에서 제거</string>
+    <string name="cd_close_spotlight">검색 닫기</string>
+    <string name="cd_refresh_index">기기 인덱스 새로고침</string>
+
+    <string name="cat_all">전체</string>
+    <string name="cat_apps">앱</string>
+    <string name="cat_contacts">연락처</string>
+    <string name="cat_files">파일</string>
+    <string name="cat_system">시스템</string>
+
+    <string name="search_stats_results">결과 %1$d개 (%2$d ms)</string>
+    <string name="index_summary_counts">앱 %1$d · 연락처 %2$d · 파일 %3$d</string>
+    <string name="section_recent_searches">최근 검색</string>
+    <string name="section_hyperos_shortcuts">HyperOS 빠른 바로가기</string>
+    <string name="section_expand_sources">로컬 소스 확장</string>
+    <string name="section_instant_calc">즉시 계산</string>
+    <string name="section_apps">애플리케이션</string>
+    <string name="section_system_hyperos">시스템 옵션 · HyperOS</string>
+    <string name="section_contacts">연락처</string>
+    <string name="section_files">파일</string>
+
+    <string name="prompt_contacts_title">연락처 검색</string>
+    <string name="prompt_contacts_desc">검색 화면에서 바로 전화하거나 메시지를 보내려면 연락처 권한을 허용하세요.</string>
+    <string name="action_allow">허용</string>
+
+    <string name="prompt_files_title">파일 및 다운로드 인덱싱</string>
+    <string name="prompt_files_desc">Android/HyperOS에서는 «다운로드» 루트 폴더 선택이 제한됩니다. 다운로드 파일은 «파일 선택»을 사용하거나 하위 폴더를 연결하세요.</string>
+    <string name="action_pick_files">파일 선택</string>
+    <string name="action_subfolder">하위 폴더</string>
+
+    <string name="banner_contacts_title">연락처 액세스 꺼짐</string>
+    <string name="banner_contacts_desc">사람 검색, 전화 걸기 및 SMS 전송을 위해 연락처 권한을 활성화하세요.</string>
+    <string name="action_grant">권한 부여</string>
+
+    <string name="empty_results_title">«%1$s»에 대한 로컬 결과 없음</string>
+    <string name="empty_results_desc">다른 키워드나 수식(예: 125*4)을 입력해 보세요.</string>
+    <string name="action_index_folder">폴더 인덱싱</string>
+    <string name="action_enable_contacts">연락처 활성화</string>
+
+    <string name="dial_card_subtitle">빠른 전화 동작</string>
+    <string name="cd_send_sms_to">%1$s에게 메시지 보내기</string>
+    <string name="cd_call_to">%1$s에게 전화 걸기</string>
+    <string name="cd_app_info">%1$s 정보</string>
+    <string name="contact_no_phone">저장된 번호 없음</string>
+    <string name="cd_send_sms_contact">%1$s에게 SMS 보내기</string>
+    <string name="cd_call_contact">%1$s에게 전화</string>
+    <string name="file_ext_fallback">파일</string>
+
+    <string name="sheet_title">소스 및 HyperOS</string>
+    <string name="sheet_contacts_title">연락처 목록</string>
+    <string name="sheet_contacts_desc_granted">전화 및 SMS 가능한 연락처 %1$d개</string>
+    <string name="sheet_contacts_desc_denied">이름과 전화번호를 검색하려면 권한이 필요합니다</string>
+    <string name="cd_permission_granted">권한 허용됨</string>
+    <string name="action_enable">활성화</string>
+    <string name="action_open_permission_settings">권한 설정 열기</string>
+
+    <string name="sheet_files_title">인덱싱된 폴더 및 파일</string>
+    <string name="sheet_files_desc">Android/HyperOS에서는 «다운로드» 루트 폴더를 선택할 수 없습니다. «파일 선택» 또는 Documents 같은 하위 폴더를 연결하세요.</string>
+    <string name="sheet_folder_file_count">인덱싱된 파일 %1$d개</string>
+    <string name="cd_unlink_folder">%1$s 연결 해제</string>
+
+    <string name="sheet_appearance_title">화면 테마</string>
+    <string name="theme_auto">자동</string>
+    <string name="theme_dark">다크</string>
+    <string name="theme_light">라이트</string>
+    <string name="sheet_autofocus_title">키보드 자동 열기</string>
+    <string name="sheet_autofocus_desc">HyperSearch를 열자마자 바로 입력 시작</string>
+
+    <string name="sheet_assistant_title">HyperOS 어시스턴트 버튼</string>
+    <string name="sheet_assistant_active_desc">HyperSearch가 이미 기본 디지털 어시스턴트로 설정되어 있습니다.</string>
+    <string name="sheet_assistant_inactive_desc">전원 버튼이나 모서리 제스처로 열려면 HyperSearch를 어시스턴트로 지정하세요.</string>
+    <string name="action_settings">설정</string>
+    <string name="action_assign">지정</string>
+    <string name="sheet_control_center_tip">제어 센터: 아래로 쓸어내린 뒤 «편집»을 눌러 «HyperSearch로 검색» 타일을 추가하세요.</string>
+    <string name="action_clear_history">최근 기록 지우기 (%1$d)</string>
+
+    <string name="voice_prompt">기기에서 검색할 내용을 말하세요</string>
+    <string name="toast_contacts_denied">연락처 권한이 거부되었습니다. 설정에서 켤 수 있습니다.</string>
+    <string name="toast_files_indexed">검색을 위해 %1$d개 파일 인덱싱됨</string>
+    <string name="clip_label_result">결과</string>
+    <string name="toast_copied">복사됨: %1$s</string>
+    <string name="chooser_open_file">파일 열기</string>
+    <string name="toast_no_app_for_file">%1$s을(를) 열 수 있는 호환 앱이 없습니다</string>
+    <string name="toast_cannot_open_option">이 기기에서 해당 옵션을 열 수 없습니다</string>
+    <string name="picked_files_folder_title">추가된 파일</string>
+    <string name="picked_files_folder_subtitle">다운로드 / 추가됨</string>
+    <string name="default_file_name">파일</string>
+    <string name="default_folder_name">연결된 폴더</string>
+    <string name="default_folder_short">폴더</string>
+
+    <string name="sys_tag_connectivity">연결</string>
+    <string name="sys_tag_display">디스플레이</string>
+    <string name="sys_tag_audio">소리</string>
+    <string name="sys_tag_personalization">개인화</string>
+    <string name="sys_tag_power">배터리</string>
+    <string name="sys_tag_system">시스템</string>
+    <string name="sys_tag_apps">앱</string>
+    <string name="sys_tag_security">보안</string>
+    <string name="sys_tag_privacy">개인정보</string>
+    <string name="sys_tag_accounts">계정</string>
+    <string name="sys_tag_advanced">고급</string>
+
+    <string name="sys_wifi_title">Wi-Fi</string>
+    <string name="sys_wifi_sub">무선 네트워크, 듀얼 Wi-Fi 및 개인 DNS</string>
+    <string name="sys_bluetooth_title">Bluetooth</string>
+    <string name="sys_bluetooth_sub">이어폰, 스피커, Xiaomi Smart Hub 및 기기</string>
+    <string name="sys_mobile_title">모바일 네트워크 및 SIM 카드</string>
+    <string name="sys_mobile_sub">5G/4G 모바일 데이터, 로밍, APN 및 듀얼 SIM</string>
+    <string name="sys_hotspot_title">휴대용 핫스팟</string>
+    <string name="sys_hotspot_sub">Wi-Fi 핫스팟, USB 또는 블루투스 테더링</string>
+    <string name="sys_nfc_title">NFC 및 비접촉 결제</string>
+    <string name="sys_nfc_sub">NFC 사용, 기본 월렛 및 빠른 전송</string>
+    <string name="sys_cast_title">전송 및 무선 디스플레이</string>
+    <string name="sys_cast_sub">TV 화면 미러링, Miracast 및 상호 연결</string>
+    <string name="sys_display_title">디스플레이 및 밝기</string>
+    <string name="sys_display_sub">자동 밝기, 다크 모드, 색상 및 120Hz 주사율</string>
+    <string name="sys_sound_title">소리 및 진동</string>
+    <string name="sys_sound_sub">미디어 음량, 벨소리, 햅틱 피드백 및 Dolby Atmos</string>
+    <string name="sys_notifications_title">알림 및 제어 센터</string>
+    <string name="sys_notifications_sub">HyperOS 스타일, 버블, 배지 및 상태 표시줄</string>
+    <string name="sys_assistant_title">기본 디지털 어시스턴트</string>
+    <string name="sys_assistant_sub">전원 버튼 또는 어시스턴트 제스처에 HyperSearch 지정</string>
+    <string name="sys_battery_title">배터리 및 성능</string>
+    <string name="sys_battery_sub">전력 사용량, 절전 모드 및 고속 충전</string>
+    <string name="sys_storage_title">저장공간</string>
+    <string name="sys_storage_sub">여유 공간, 앱 캐시 및 시스템 메모리</string>
+    <string name="sys_apps_title">설치된 앱</string>
+    <string name="sys_apps_sub">권한, 기본 앱 및 제거</string>
+    <string name="sys_security_title">보안 및 비밀번호</string>
+    <string name="sys_security_sub">PIN, 패턴, 지문 및 얼굴 인식 잠금 해제</string>
+    <string name="sys_biometrics_title">지문 및 생체 인식</string>
+    <string name="sys_biometrics_sub">새 지문 등록 또는 생체 인식 잠금 해제 설정</string>
+    <string name="sys_privacy_title">개인정보 및 권한</string>
+    <string name="sys_privacy_sub">개인정보 대시보드, 위치, 카메라 및 마이크 접근</string>
+    <string name="sys_location_title">위치 (GPS)</string>
+    <string name="sys_location_sub">위치 서비스, Wi-Fi 정확도 및 GPS 앱</string>
+    <string name="sys_accounts_title">계정 및 동기화</string>
+    <string name="sys_accounts_sub">Xiaomi 계정, Google, 백업 및 비밀번호</string>
+    <string name="sys_language_title">언어 및 입력</string>
+    <string name="sys_language_sub">시스템 언어, Gboard, 사전 및 음성 입력</string>
+    <string name="sys_date_title">날짜 및 시간</string>
+    <string name="sys_date_sub">자동 시간대, 24시간 형식 및 듀얼 시계</string>
+    <string name="sys_accessibility_title">접근성</string>
+    <string name="sys_accessibility_sub">TalkBack, 글자 크기, 고대비 및 제스처</string>
+    <string name="sys_developer_title">개발자 옵션</string>
+    <string name="sys_developer_sub">USB 디버깅, 애니메이션, 최소 너비 DPI 및 GPU</string>
+    <string name="sys_about_title">휴대전화 정보 · HyperOS</string>
+    <string name="sys_about_sub">시스템 버전, 저장공간, RAM 및 사양</string>
+    <string name="sys_updater_title">시스템 업데이트</string>
+    <string name="sys_updater_sub">보안 패치 및 HyperOS 업데이트 확인</string>
+    <string name="sys_all_settings_title">일반 시스템 설정</string>
+    <string name="sys_all_settings_sub">기본 설정 화면 열기</string>
+</resources>

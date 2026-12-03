@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_label">Cerca con HyperSearch</string>
+    <string name="shortcut_search_short">Cerca tutto</string>
+    <string name="shortcut_search_long">Apri ricerca universale</string>
+    <string name="shortcut_settings_short">Impostazioni</string>
+    <string name="shortcut_settings_long">Cerca opzioni HyperOS</string>
+    <string name="shortcut_files_short">File</string>
+    <string name="shortcut_files_long">Cerca file indicizzati</string>
+    <string name="search_placeholder">Cerca app, contatti, file, impostazioni…</string>
+
+    <string name="cd_search_icon">Icona di ricerca</string>
+    <string name="cd_clear_search">Cancella ricerca</string>
+    <string name="cd_voice_search">Ricerca vocale</string>
+    <string name="cd_settings_panel">Configura fonti e HyperOS</string>
+    <string name="cd_back">Indietro</string>
+    <string name="cd_copy_result">Copia risultato</string>
+    <string name="cd_remove_recent">Rimuovi dai recenti</string>
+    <string name="cd_close_spotlight">Chiudi ricerca</string>
+    <string name="cd_refresh_index">Aggiorna indice dispositivo</string>
+
+    <string name="cat_all">Tutto</string>
+    <string name="cat_apps">App</string>
+    <string name="cat_contacts">Contatti</string>
+    <string name="cat_files">File</string>
+    <string name="cat_system">Sistema</string>
+
+    <string name="search_stats_results">%1$d risultati in %2$d ms</string>
+    <string name="index_summary_counts">%1$d app · %2$d contatti · %3$d file</string>
+    <string name="section_recent_searches">Ricerche recenti</string>
+    <string name="section_hyperos_shortcuts">Scorciatoie rapide HyperOS</string>
+    <string name="section_expand_sources">Espandi fonti locali</string>
+    <string name="section_instant_calc">Calcolo istantaneo</string>
+    <string name="section_apps">Applicazioni</string>
+    <string name="section_system_hyperos">Opzioni di sistema · HyperOS</string>
+    <string name="section_contacts">Contatti</string>
+    <string name="section_files">File</string>
+
+    <string name="prompt_contacts_title">Cerca nei tuoi contatti</string>
+    <string name="prompt_contacts_desc">Consenti l\'accesso ai Contatti per chiamare o inviare messaggi direttamente dalla ricerca.</string>
+    <string name="action_allow">Consenti</string>
+
+    <string name="prompt_files_title">Indicizza file e download</string>
+    <string name="prompt_files_desc">Android/HyperOS blocca la selezione della cartella principale «Download». Usa «Scegli file» per i Download o collega una sottocartella.</string>
+    <string name="action_pick_files">Scegli file</string>
+    <string name="action_subfolder">Sottocartella</string>
+
+    <string name="banner_contacts_title">Accesso ai contatti disattivato</string>
+    <string name="banner_contacts_desc">Attiva il permesso Contatti per cercare persone, chiamare o inviare SMS.</string>
+    <string name="action_grant">Concedi</string>
+
+    <string name="empty_results_title">Nessun risultato locale per «%1$s»</string>
+    <string name="empty_results_desc">Prova un\'altra parola chiave o un\'operazione matematica (es. 125*4).</string>
+    <string name="action_index_folder">Indicizza cartella</string>
+    <string name="action_enable_contacts">Attiva contatti</string>
+
+    <string name="dial_card_subtitle">Azione rapida telefono</string>
+    <string name="cd_send_sms_to">Invia messaggio a %1$s</string>
+    <string name="cd_call_to">Chiama %1$s</string>
+    <string name="cd_app_info">Info su %1$s</string>
+    <string name="contact_no_phone">Nessun numero salvato</string>
+    <string name="cd_send_sms_contact">Invia SMS a %1$s</string>
+    <string name="cd_call_contact">Chiama %1$s</string>
+    <string name="file_ext_fallback">FILE</string>
+
+    <string name="sheet_title">Fonti e HyperOS</string>
+    <string name="sheet_contacts_title">Rubrica contatti</string>
+    <string name="sheet_contacts_desc_granted">%1$d contatti disponibili per chiamate o SMS</string>
+    <string name="sheet_contacts_desc_denied">Permesso necessario per cercare nomi e numeri</string>
+    <string name="cd_permission_granted">Permesso concesso</string>
+    <string name="action_enable">Attiva</string>
+    <string name="action_open_permission_settings">Apri impostazioni permessi</string>
+
+    <string name="sheet_files_title">Cartelle e file indicizzati</string>
+    <string name="sheet_files_desc">Android/HyperOS blocca la cartella principale «Download». Usa «Scegli file» per i Download o collega una sottocartella (es. Documenti).</string>
+    <string name="sheet_folder_file_count">%1$d file indicizzati</string>
+    <string name="cd_unlink_folder">Scollega %1$s</string>
+
+    <string name="sheet_appearance_title">Aspetto</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="sheet_autofocus_title">Apri tastiera automaticamente</string>
+    <string name="sheet_autofocus_desc">Scrivi subito all\'apertura di HyperSearch</string>
+
+    <string name="sheet_assistant_title">Pulsante assistente in HyperOS</string>
+    <string name="sheet_assistant_active_desc">HyperSearch è già impostato come assistente digitale predefinito.</string>
+    <string name="sheet_assistant_inactive_desc">Imposta HyperSearch come assistente per aprirlo con il tasto accensione o il gesto dall\'angolo.</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_assign">Assegna</string>
+    <string name="sheet_control_center_tip">Centro di controllo: scorri, tocca «Modifica» e aggiungi il riquadro «Cerca con HyperSearch».</string>
+    <string name="action_clear_history">Cancella cronologia recente (%1$d)</string>
+
+    <string name="voice_prompt">Parla per cercare sul telefono</string>
+    <string name="toast_contacts_denied">Permesso contatti negato. Puoi attivarlo nelle Impostazioni.</string>
+    <string name="toast_files_indexed">%1$d file indicizzato/i per la ricerca</string>
+    <string name="clip_label_result">Risultato</string>
+    <string name="toast_copied">Copiato: %1$s</string>
+    <string name="chooser_open_file">Apri file</string>
+    <string name="toast_no_app_for_file">Nessuna app compatibile per aprire %1$s</string>
+    <string name="toast_cannot_open_option">Impossibile aprire questa opzione su questo dispositivo</string>
+    <string name="picked_files_folder_title">File aggiunti</string>
+    <string name="picked_files_folder_subtitle">Download / Aggiunti</string>
+    <string name="default_file_name">File</string>
+    <string name="default_folder_name">Cartella collegata</string>
+    <string name="default_folder_short">Cartella</string>
+
+    <string name="sys_tag_connectivity">Connettività</string>
+    <string name="sys_tag_display">Schermo</string>
+    <string name="sys_tag_audio">Audio</string>
+    <string name="sys_tag_personalization">Personalizzazione</string>
+    <string name="sys_tag_power">Batteria</string>
+    <string name="sys_tag_system">Sistema</string>
+    <string name="sys_tag_apps">App</string>
+    <string name="sys_tag_security">Sicurezza</string>
+    <string name="sys_tag_privacy">Privacy</string>
+    <string name="sys_tag_accounts">Account</string>
+    <string name="sys_tag_advanced">Avanzate</string>
+
+    <string name="sys_wifi_title">Wi-Fi</string>
+    <string name="sys_wifi_sub">Reti wireless, Dual Wi-Fi e DNS privato</string>
+    <string name="sys_bluetooth_title">Bluetooth</string>
+    <string name="sys_bluetooth_sub">Cuffie, altoparlanti, Xiaomi Smart Hub e dispositivi</string>
+    <string name="sys_mobile_title">Reti mobili e schede SIM</string>
+    <string name="sys_mobile_sub">Dati mobili 5G/4G, roaming, APN e dual SIM</string>
+    <string name="sys_hotspot_title">Hotspot portatile</string>
+    <string name="sys_hotspot_sub">Hotspot Wi-Fi, tethering USB o Bluetooth</string>
+    <string name="sys_nfc_title">NFC e pagamenti contactless</string>
+    <string name="sys_nfc_sub">Attiva NFC, portafoglio predefinito e trasferimento</string>
+    <string name="sys_cast_title">Trasmetti e schermo wireless</string>
+    <string name="sys_cast_sub">Proietta schermo su TV, Miracast e Interconnettività</string>
+    <string name="sys_display_title">Schermo e luminosità</string>
+    <string name="sys_display_sub">Luminosità auto, modalità scura, colori e 120Hz</string>
+    <string name="sys_sound_title">Suono e vibrazione</string>
+    <string name="sys_sound_sub">Volume multimedia, suonerie, aptica e Dolby Atmos</string>
+    <string name="sys_notifications_title">Notifiche e Centro di controllo</string>
+    <string name="sys_notifications_sub">Stile HyperOS, bolle, badge e barra di stato</string>
+    <string name="sys_assistant_title">Assistente digitale predefinito</string>
+    <string name="sys_assistant_sub">Assegna HyperSearch al tasto accensione o al gesto assistente</string>
+    <string name="sys_battery_title">Batteria e prestazioni</string>
+    <string name="sys_battery_sub">Consumo energetico, risparmio batteria e ricarica rapida</string>
+    <string name="sys_storage_title">Archiviazione</string>
+    <string name="sys_storage_sub">Spazio libero, cache app e memoria di sistema</string>
+    <string name="sys_apps_title">App installate</string>
+    <string name="sys_apps_sub">Permessi, app predefinite e disinstallazione</string>
+    <string name="sys_security_title">Sicurezza e password</string>
+    <string name="sys_security_sub">PIN, sequenza, impronta digitale e sblocco col volto</string>
+    <string name="sys_biometrics_title">Impronta digitale e biometria</string>
+    <string name="sys_biometrics_sub">Registra nuova impronta o configura sblocco biometrico</string>
+    <string name="sys_privacy_title">Privacy e permessi</string>
+    <string name="sys_privacy_sub">Dashboard privacy, accesso posizione, fotocamera e microfono</string>
+    <string name="sys_location_title">Posizione (GPS)</string>
+    <string name="sys_location_sub">Servizi di localizzazione, precisione Wi-Fi e app GPS</string>
+    <string name="sys_accounts_title">Account e sincronizzazione</string>
+    <string name="sys_accounts_sub">Account Xiaomi, Google, backup e password</string>
+    <string name="sys_language_title">Lingua e immissione</string>
+    <string name="sys_language_sub">Lingue di sistema, Gboard, dizionario e digitazione vocale</string>
+    <string name="sys_date_title">Data e ora</string>
+    <string name="sys_date_sub">Fuso orario automatico, formato 24h e doppio orologio</string>
+    <string name="sys_accessibility_title">Accessibilità</string>
+    <string name="sys_accessibility_sub">TalkBack, dimensione testo, contrasto elevato e gesti</string>
+    <string name="sys_developer_title">Opzioni sviluppatore</string>
+    <string name="sys_developer_sub">Debug USB, animazioni, larghezza minima DPI e GPU</string>
+    <string name="sys_about_title">Info sul telefono · HyperOS</string>
+    <string name="sys_about_sub">Versione sistema, archiviazione, RAM e specifiche</string>
+    <string name="sys_updater_title">Aggiornamento di sistema</string>
+    <string name="sys_updater_sub">Cerca patch di sicurezza e aggiornamenti HyperOS</string>
+    <string name="sys_all_settings_title">Impostazioni generali di sistema</string>
+    <string name="sys_all_settings_sub">Apri la schermata principale delle Impostazioni</string>
+</resources>

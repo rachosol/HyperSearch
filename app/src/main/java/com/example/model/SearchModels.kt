@@ -1,14 +1,15 @@
 package com.example.model
 
-import android.graphics.drawable.Drawable
 import android.net.Uri
+import androidx.annotation.StringRes
+import com.example.R
 
-enum class SearchCategory(val label: String) {
-    ALL("Todo"),
-    APPS("Apps"),
-    CONTACTS("Contactos"),
-    FILES("Archivos"),
-    SYSTEM("Sistema")
+enum class SearchCategory(@StringRes val labelRes: Int) {
+    ALL(R.string.cat_all),
+    APPS(R.string.cat_apps),
+    CONTACTS(R.string.cat_contacts),
+    FILES(R.string.cat_files),
+    SYSTEM(R.string.cat_system)
 }
 
 data class AppEntry(
@@ -48,7 +49,7 @@ data class FileEntry(
                     isVideo -> "VID"
                     isAudio -> "AUD"
                     isPdf -> "PDF"
-                    else -> "ARCH"
+                    else -> "FILE"
                 }
             }
         }

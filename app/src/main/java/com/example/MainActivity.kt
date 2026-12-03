@@ -113,7 +113,7 @@ class MainActivity : ComponentActivity() {
                         RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
                     )
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
-                    putExtra(RecognizerIntent.EXTRA_PROMPT, "Habla para buscar en tu teléfono")
+                    putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.voice_prompt))
                 }
             }
             val voiceAvailable = remember {
@@ -127,7 +127,7 @@ class MainActivity : ComponentActivity() {
                 if (!granted) {
                     Toast.makeText(
                         context,
-                        "Permiso de contactos denegado. Puedes activarlo en Ajustes.",
+                        context.getString(R.string.toast_contacts_denied),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -148,7 +148,7 @@ class MainActivity : ComponentActivity() {
                     viewModel.onMultipleFilesPicked(uris) { count ->
                         Toast.makeText(
                             context,
-                            "$count archivo(s) indexados para búsqueda",
+                            context.getString(R.string.toast_files_indexed, count),
                             Toast.LENGTH_SHORT
                         ).show()
                     }
@@ -229,12 +229,14 @@ class MainActivity : ComponentActivity() {
                     onCopyCalcResult = { value ->
                         val clipboard =
                             context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Resultado", value))
-                        Toast.makeText(context, "Copiado: $value", Toast.LENGTH_SHORT).show()
-                    },
-                    onSearchWeb = { query ->
-                        viewModel.recordSearchInteraction()
-                        ActionLauncher.searchWeb(context, query)
+                        clipboard.setPrimaryClip(
+                            ClipData.newPlainText(context.getString(R.string.clip_label_result), value)
+                        )
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.toast_copied, value),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     },
                     onRequestContactsPermission = {
                         contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
@@ -306,9 +308,6 @@ class MainActivity : ComponentActivity() {
                                     ActionLauncher.dialNumber(context, top.phoneNumber)
                                 }
                             }
-                            !current.isQueryEmpty && current.calcResult == null -> {
-                                ActionLauncher.searchWeb(context, current.query.trim())
-                            }
                         }
                     }
                 )
@@ -318,6 +317,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        viewModel.refreshLocaleIfNeeded()
         viewModel.refreshAssistantStatus()
     }
 

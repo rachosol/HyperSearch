@@ -47,9 +47,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.model.IndexedFolder
 import com.example.ui.SpotlightUiState
 import com.example.ui.theme.AccentContacts
@@ -99,11 +101,16 @@ fun SourcesAndHyperOsSheet(
                 )
                 Column {
                     Text(
-                        text = "Fuentes y HyperOS",
+                        text = stringResource(R.string.sheet_title),
                         style = MaterialTheme.typography.headlineSmall
                     )
                     Text(
-                        text = "${uiState.totalInstalledApps} apps · ${uiState.totalContacts} contactos · ${uiState.totalIndexedFiles} archivos",
+                        text = stringResource(
+                            R.string.index_summary_counts,
+                            uiState.totalInstalledApps,
+                            uiState.totalContacts,
+                            uiState.totalIndexedFiles
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -131,14 +138,14 @@ fun SourcesAndHyperOsSheet(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Agenda de contactos",
+                            text = stringResource(R.string.sheet_contacts_title),
                             style = MaterialTheme.typography.titleSmall
                         )
                         Text(
                             text = if (uiState.hasContactsPermission) {
-                                "${uiState.totalContacts} contactos disponibles para llamada o SMS"
+                                stringResource(R.string.sheet_contacts_desc_granted, uiState.totalContacts)
                             } else {
-                                "Permiso necesario para buscar nombres y teléfonos"
+                                stringResource(R.string.sheet_contacts_desc_denied)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -147,7 +154,7 @@ fun SourcesAndHyperOsSheet(
                     if (uiState.hasContactsPermission) {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = "Permiso concedido",
+                            contentDescription = stringResource(R.string.cd_permission_granted),
                             tint = AccentContacts
                         )
                     } else {
@@ -155,7 +162,7 @@ fun SourcesAndHyperOsSheet(
                             onClick = onRequestContactsPermission,
                             modifier = Modifier.testTag("sheet_grant_contacts_btn")
                         ) {
-                            Text("Activar")
+                            Text(stringResource(R.string.action_enable))
                         }
                     }
                 }
@@ -167,7 +174,7 @@ fun SourcesAndHyperOsSheet(
                         horizontalArrangement = Arrangement.End
                     ) {
                         TextButton(onClick = onOpenAppSettings) {
-                            Text("Abrir ajustes de permisos")
+                            Text(stringResource(R.string.action_open_permission_settings))
                         }
                     }
                 }
@@ -195,11 +202,11 @@ fun SourcesAndHyperOsSheet(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Carpetas y archivos indexados",
+                                text = stringResource(R.string.sheet_files_title),
                                 style = MaterialTheme.typography.titleSmall
                             )
                             Text(
-                                text = "Android/HyperOS bloquea elegir la raíz de «Descargas». Usa «Elegir archivos» para archivos en Descargas o vincula una subcarpeta (ej. Documentos).",
+                                text = stringResource(R.string.sheet_files_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -232,7 +239,7 @@ fun SourcesAndHyperOsSheet(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Elegir archivos")
+                            Text(stringResource(R.string.action_pick_files))
                         }
                         OutlinedButton(
                             onClick = onLinkFolderClick,
@@ -246,7 +253,7 @@ fun SourcesAndHyperOsSheet(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Subcarpeta")
+                            Text(stringResource(R.string.action_subfolder))
                         }
                     }
                 }
@@ -273,15 +280,15 @@ fun SourcesAndHyperOsSheet(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "Apariencia",
+                            text = stringResource(R.string.sheet_appearance_title),
                             style = MaterialTheme.typography.titleSmall
                         )
                     }
 
                     val themeOptions = listOf(
-                        ThemePreference.SYSTEM to "Auto",
-                        ThemePreference.DARK to "Oscuro",
-                        ThemePreference.LIGHT to "Claro"
+                        ThemePreference.SYSTEM to stringResource(R.string.theme_auto),
+                        ThemePreference.DARK to stringResource(R.string.theme_dark),
+                        ThemePreference.LIGHT to stringResource(R.string.theme_light)
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         themeOptions.forEachIndexed { index, (pref, label) ->
@@ -313,11 +320,11 @@ fun SourcesAndHyperOsSheet(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Abrir teclado automáticamente",
+                                text = stringResource(R.string.sheet_autofocus_title),
                                 style = MaterialTheme.typography.titleSmall
                             )
                             Text(
-                                text = "Escribe al instante al abrir HyperSearch",
+                                text = stringResource(R.string.sheet_autofocus_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -348,15 +355,15 @@ fun SourcesAndHyperOsSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Botón de asistente en HyperOS",
+                                text = stringResource(R.string.sheet_assistant_title),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                             Text(
                                 text = if (uiState.isDefaultAssistant) {
-                                    "HyperSearch ya es tu asistente digital predeterminado."
+                                    stringResource(R.string.sheet_assistant_active_desc)
                                 } else {
-                                    "Asigna HyperSearch como asistente para abrirla con el botón de encendido o el gesto de esquina."
+                                    stringResource(R.string.sheet_assistant_inactive_desc)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f)
@@ -367,14 +374,20 @@ fun SourcesAndHyperOsSheet(
                             onClick = onConfigureAssistantClick,
                             modifier = Modifier.testTag("configure_assistant_button")
                         ) {
-                            Text(if (uiState.isDefaultAssistant) "Ajustes" else "Asignar")
+                            Text(
+                                text = if (uiState.isDefaultAssistant) {
+                                    stringResource(R.string.action_settings)
+                                } else {
+                                    stringResource(R.string.action_assign)
+                                }
+                            )
                         }
                     }
 
                     HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
 
                     Text(
-                        text = "Centro de Control: desliza, toca «Editar» y añade el botón «Buscar con HyperSearch».",
+                        text = stringResource(R.string.sheet_control_center_tip),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                     )
@@ -394,7 +407,7 @@ fun SourcesAndHyperOsSheet(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Borrar historial reciente (${uiState.recentQueries.size})")
+                    Text(stringResource(R.string.action_clear_history, uiState.recentQueries.size))
                 }
             }
         }
@@ -418,7 +431,7 @@ private fun IndexedFolderRow(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "${folder.fileCount} archivos indexados",
+                text = stringResource(R.string.sheet_folder_file_count, folder.fileCount),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -429,7 +442,7 @@ private fun IndexedFolderRow(
         ) {
             Icon(
                 imageVector = Icons.Rounded.DeleteOutline,
-                contentDescription = "Desvincular ${folder.displayName}",
+                contentDescription = stringResource(R.string.cd_unlink_folder, folder.displayName),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
