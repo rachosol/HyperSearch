@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.ContactsContract
 import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.example.data.local.FolderCountTuple
@@ -25,6 +26,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 class DeviceSearchRepository(private val context: Context) {
+
+    companion object {
+        const val MANUAL_FILES_TREE_URI = "manual://picked_files"
+    }
 
     private val dao = SearchIndexDatabase.getInstance(context).searchIndexDao()
 
@@ -227,12 +232,63 @@ class DeviceSearchRepository(private val context: Context) {
         dao.deleteFilesForTree(treeUriString)
     }
 
-    suspend fun pruneUnlinkedTrees(activeTreeUris: List<String>) = withContext(Dispatchers.IO) {
-        if (activeTreeUris.isEmpty()) {
-            dao.clearAllFiles()
-        } else {
-            dao.pruneUnlinkedTrees(activeTreeUris)
+    suspend fun indexPickedFilesToDb(uris: List<Uri>): Int = withContext(Dispatchers.IO) {
+        if (uris.isEmpty()) return@withContext 0
+        val resolver = context.contentResolver
+        val now = System.currentTimeMillis()
+        val entities = mutableListOf<IndexedFileEntity>()
+
+        for (uri in uris) {
+            runCatching {
+                resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            var displayName: String? = null
+            var sizeBytes = 0L
+            runCatching {
+                resolver.query(
+                    uri,
+                    arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
+                    null,
+                    null,
+                    null
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
+                        if (nameIdx >= 0) displayName = cursor.getString(nameIdx)
+                        if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) sizeBytes = cursor.getLong(sizeIdx)
+                    }
+                }
+            }
+            val finalName = displayName?.takeIf { it.isNotBlank() }
+                ?: uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { null }
+                ?: "Archivo"
+            val mime = resolver.getType(uri) ?: "*/*"
+            entities.add(
+                IndexedFileEntity(
+                    uriString = uri.toString(),
+                    documentId = uri.lastPathSegment ?: finalName,
+                    treeUri = MANUAL_FILES_TREE_URI,
+                    treeDisplayName = "Archivos añadidos",
+                    name = finalName,
+                    normalizedName = SearchMatcher.normalize(finalName),
+                    extensionLabel = computeExtensionLabel(finalName, mime),
+                    mimeType = mime,
+                    sizeBytes = sizeBytes,
+                    lastModifiedMillis = now,
+                    folderName = "Descargas / Añadidos"
+                )
+            )
         }
+
+        if (entities.isNotEmpty()) {
+            dao.insertFiles(entities)
+        }
+        entities.size
+    }
+
+    suspend fun pruneUnlinkedTrees(activeTreeUris: List<String>) = withContext(Dispatchers.IO) {
+        dao.pruneUnlinkedTrees(activeTreeUris + MANUAL_FILES_TREE_URI)
     }
 
     suspend fun getTopContacts(): List<ContactEntry> = withContext(Dispatchers.IO) {
@@ -576,9 +632,9 @@ class DeviceSearchRepository(private val context: Context) {
         ),
         SystemSettingEntry(
             id = "hyperos_about",
-            title = "Acerca del teléfono · HyperOS 4.0.3.0",
+            title = "Acerca del teléfono · HyperOS",
             subtitle = "Versión del sistema, almacenamiento, RAM y especificaciones",
-            keywords = listOf("acerca", "hyperos", "version", "4.0.3.0", "miui", "telefono", "modelo", "ram"),
+            keywords = listOf("acerca", "hyperos", "version", "miui", "telefono", "modelo", "ram"),
             categoryTag = "HyperOS",
             primaryAction = Settings.ACTION_DEVICE_INFO_SETTINGS,
             fallbackAction = Settings.ACTION_SETTINGS,

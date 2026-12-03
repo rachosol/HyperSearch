@@ -95,6 +95,8 @@ import com.example.ui.theme.AccentFiles
 import com.example.ui.theme.AccentSystem
 import com.example.ui.theme.AccentWeb
 import com.example.ui.theme.JetBrainsMono
+import com.example.ui.theme.frostedBorderStroke
+import com.example.ui.theme.frostedSurfaceColor
 import kotlinx.coroutines.delay
 
 @Composable
@@ -121,9 +123,9 @@ fun CalculatorResultCard(
             }
             .testTag("calculator_result_card"),
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, AccentCalc.copy(alpha = 0.45f)),
-        tonalElevation = 4.dp
+        color = frostedSurfaceColor(elevated = true),
+        border = frostedBorderStroke(accent = AccentCalc),
+        tonalElevation = 0.dp
     ) {
         Row(
             modifier = Modifier
@@ -200,8 +202,8 @@ fun DialNumberCard(
             .fillMaxWidth()
             .testTag("dial_number_card"),
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, AccentContacts.copy(alpha = 0.4f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke(accent = AccentContacts)
     ) {
         Row(
             modifier = Modifier
@@ -310,8 +312,8 @@ fun AppResultRow(
             .clickable(onClick = onLaunch)
             .testTag("app_result_${app.packageName}"),
         shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke()
     ) {
         Row(
             modifier = Modifier
@@ -379,8 +381,8 @@ fun ContactResultRow(
             .clickable(onClick = onViewContact)
             .testTag("contact_result_${contact.id}"),
         shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke()
     ) {
         Row(
             modifier = Modifier
@@ -480,8 +482,8 @@ fun FileResultRow(
             .clickable(onClick = onOpenFile)
             .testTag("file_result_${file.name}"),
         shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke()
     ) {
         Row(
             modifier = Modifier
@@ -577,8 +579,8 @@ fun SystemSettingRow(
             .clickable(onClick = onClick)
             .testTag("system_result_${entry.id}"),
         shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke()
     ) {
         Row(
             modifier = Modifier
@@ -644,8 +646,8 @@ fun HyperOsShortcutTile(
             .clickable(onClick = onClick)
             .testTag("hyperos_tile_${entry.id}"),
         shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.9f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke()
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
@@ -698,8 +700,8 @@ fun WebSearchFallbackCard(
             .clickable(onClick = onClick)
             .testTag("web_search_fallback_card"),
         shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.8f),
-        border = BorderStroke(1.dp, AccentWeb.copy(alpha = 0.35f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke(accent = AccentWeb)
     ) {
         Row(
             modifier = Modifier

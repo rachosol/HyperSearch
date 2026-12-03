@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/lupaos_icon_fg_1796313398215"
+        android:drawable="@drawable/hypersearch_icon_fg_1796317291518"
         android:gravity="center" />
 </layer-list>

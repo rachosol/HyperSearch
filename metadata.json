@@ -1,6 +1,6 @@
 {
   "name": "HyperSearch",
-  "description": "Buscador universal estilo Spotlight para encontrar aplicaciones, contactos, archivos y opciones del sistema en HyperOS 4.0.3.0.",
+  "description": "Buscador universal estilo Spotlight para encontrar aplicaciones, contactos, archivos y opciones del sistema en HyperOS.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

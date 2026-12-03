@@ -15,4 +15,5 @@
     <string name="cd_back">Volver</string>
     <string name="cd_copy_result">Copiar resultado</string>
     <string name="cd_remove_recent">Quitar de recientes</string>
+    <string name="cd_close_spotlight">Cerrar buscador</string>
 </resources>

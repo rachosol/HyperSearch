@@ -32,6 +32,7 @@ class ExampleRobolectricTest {
     @Test
     fun spotlightScreen_displaysSearchAndInstantCalculator() {
         composeRule.onNodeWithTag("spotlight_search_bar").assertIsDisplayed()
+        composeRule.onNodeWithTag("close_spotlight_button").assertIsDisplayed()
         composeRule.onNodeWithTag("category_chip_system").assertIsDisplayed()
 
         composeRule.onNodeWithTag("search_input_field").performTextInput("25*4")

@@ -22,7 +22,7 @@ data class SpotlightUiState(
     val recentQueries: List<String> = emptyList(),
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
     val autoFocusKeyboard: Boolean = true,
-    val suggestedApps: List<AppEntry> = emptyList(),
+    val isPrefsLoaded: Boolean = false,
     val featuredSystemSettings: List<SystemSettingEntry> = emptyList(),
     val calcResult: CalcResult? = null,
     val dialCandidate: String? = null,

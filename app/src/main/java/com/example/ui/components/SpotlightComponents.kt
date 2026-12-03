@@ -66,6 +66,8 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.AppIconCache
 import com.example.model.SearchCategory
+import com.example.ui.theme.frostedBorderStroke
+import com.example.ui.theme.frostedSurfaceColor
 import com.example.util.SearchMatcher
 
 @Composable
@@ -85,17 +87,12 @@ fun SpotlightSearchBar(
             .fillMaxWidth()
             .testTag("spotlight_search_bar"),
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.94f),
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (query.isNotEmpty()) {
-                MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
-            } else {
-                MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)
-            }
+        color = frostedSurfaceColor(elevated = true),
+        border = frostedBorderStroke(
+            accent = if (query.isNotEmpty()) MaterialTheme.colorScheme.primary else null
         ),
-        tonalElevation = 6.dp,
-        shadowElevation = 8.dp
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
     ) {
         Row(
             modifier = Modifier
@@ -234,12 +231,9 @@ fun CategoryFilterRow(
                 color = if (selected) {
                     MaterialTheme.colorScheme.primary
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.9f)
+                    frostedSurfaceColor(elevated = false)
                 },
-                border = if (selected) null else BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant
-                )
+                border = if (selected) null else frostedBorderStroke()
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp),

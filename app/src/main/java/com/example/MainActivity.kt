@@ -2,34 +2,43 @@ package com.example
 
 import android.Manifest
 import android.app.Activity
-import android.app.role.RoleManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.speech.RecognizerIntent
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.ActionLauncher
-import com.example.model.FileEntry
 import com.example.model.SearchCategory
 import com.example.ui.SpotlightScreen
 import com.example.ui.SpotlightViewModel
 import com.example.ui.theme.LupaOsTheme
+import com.example.ui.theme.ThemePreference
 import java.util.Locale
+import java.util.function.Consumer
 
 class MainActivity : ComponentActivity() {
 
@@ -37,12 +46,65 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        )
         applyShortcutCategory(intent)
 
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val context = LocalContext.current
+            var crossWindowBlurEnabled by remember { mutableStateOf(false) }
+
+            val darkTheme = when (uiState.themePreference) {
+                ThemePreference.SYSTEM -> isSystemInDarkTheme()
+                ThemePreference.DARK -> true
+                ThemePreference.LIGHT -> false
+            }
+
+            LaunchedEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = if (darkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    },
+                    navigationBarStyle = if (darkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    }
+                )
+            }
+
+            DisposableEffect(this) {
+                var blurListener: Consumer<Boolean>? = null
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    runCatching {
+                        window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                        val blurRadiusPx = (36f * resources.displayMetrics.density).toInt()
+                        window.attributes = window.attributes.apply {
+                            blurBehindRadius = blurRadiusPx
+                        }
+                        crossWindowBlurEnabled = windowManager.isCrossWindowBlurEnabled
+                        val listener = Consumer<Boolean> { enabled ->
+                            crossWindowBlurEnabled = enabled
+                        }
+                        blurListener = listener
+                        windowManager.addCrossWindowBlurEnabledListener(listener)
+                    }
+                }
+                onDispose {
+                    val listener = blurListener
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && listener != null) {
+                        runCatching {
+                            windowManager.removeCrossWindowBlurEnabledListener(listener)
+                        }
+                    }
+                }
+            }
 
             val voiceIntent = remember {
                 Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -79,23 +141,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            val singleFileLauncher = rememberLauncherForActivityResult(
-                contract = ActivityResultContracts.OpenDocument()
-            ) { uri ->
-                if (uri != null) {
-                    val mime = context.contentResolver.getType(uri) ?: "*/*"
-                    ActionLauncher.openFile(
-                        context,
-                        FileEntry(
-                            documentId = uri.lastPathSegment ?: "file",
-                            name = uri.lastPathSegment ?: "Archivo",
-                            uri = uri,
-                            mimeType = mime,
-                            sizeBytes = 0L,
-                            lastModifiedMillis = 0L,
-                            folderName = ""
-                        )
-                    )
+            val multipleFilesLauncher = rememberLauncherForActivityResult(
+                contract = ActivityResultContracts.OpenMultipleDocuments()
+            ) { uris ->
+                if (uris.isNotEmpty()) {
+                    viewModel.onMultipleFilesPicked(uris) { count ->
+                        Toast.makeText(
+                            context,
+                            "$count archivo(s) indexados para búsqueda",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
             }
 
@@ -112,12 +168,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            val assistantRoleLauncher = rememberLauncherForActivityResult(
-                contract = ActivityResultContracts.StartActivityForResult()
-            ) {
-                viewModel.refreshAssistantStatus()
-            }
-
             BackHandler(
                 enabled = !uiState.isQueryEmpty || uiState.selectedCategory != SearchCategory.ALL
             ) {
@@ -128,7 +178,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            LupaOsTheme(themePreference = uiState.themePreference) {
+            LupaOsTheme(
+                themePreference = uiState.themePreference,
+                crossWindowBlurEnabled = crossWindowBlurEnabled
+            ) {
                 SpotlightScreen(
                     uiState = uiState,
                     voiceAvailable = voiceAvailable,
@@ -190,44 +243,39 @@ class MainActivity : ComponentActivity() {
                         ActionLauncher.openAppSettings(context)
                     },
                     onConfigureAssistantClick = {
-                        val openSettingsFallback: () -> Unit = {
-                            val voiceSettings = Intent(Settings.ACTION_VOICE_INPUT_SETTINGS).apply {
+                        viewModel.setSettingsSheetOpen(false)
+                        val voiceSettings = Intent(Settings.ACTION_VOICE_INPUT_SETTINGS).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        val opened = runCatching { context.startActivity(voiceSettings) }.isSuccess
+                        if (!opened) {
+                            val defaults = Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS).apply {
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             }
-                            runCatching { context.startActivity(voiceSettings) }
-                                .onFailure {
-                                    val defaults = Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS).apply {
-                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                    }
-                                    runCatching { context.startActivity(defaults) }
+                            runCatching { context.startActivity(defaults) }.onFailure {
+                                val fallback = Intent(Settings.ACTION_SETTINGS).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
-                        }
-
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !uiState.isDefaultAssistant) {
-                            val roleManager = context.getSystemService(RoleManager::class.java)
-                            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_ASSISTANT)) {
-                                runCatching {
-                                    val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_ASSISTANT)
-                                    assistantRoleLauncher.launch(intent)
-                                }.onFailure { openSettingsFallback() }
-                            } else {
-                                openSettingsFallback()
+                                runCatching { context.startActivity(fallback) }
                             }
-                        } else {
-                            openSettingsFallback()
                         }
                     },
                     onLinkFolderClick = {
-                        folderPickerLauncher.launch(null)
+                        val initialDocumentsUri = android.net.Uri.parse(
+                            "content://com.android.externalstorage.documents/document/primary%3ADocuments"
+                        )
+                        runCatching { folderPickerLauncher.launch(initialDocumentsUri) }
+                            .onFailure { folderPickerLauncher.launch(null) }
                     },
                     onPickSingleFileClick = {
-                        singleFileLauncher.launch(arrayOf("*/*"))
+                        multipleFilesLauncher.launch(arrayOf("*/*"))
                     },
                     onRemoveFolder = viewModel::removeSafFolder,
                     onSetSettingsSheetOpen = viewModel::setSettingsSheetOpen,
                     onThemeSelected = viewModel::setThemePreference,
                     onAutoFocusChanged = viewModel::setAutoFocusKeyboard,
                     onRefreshIndex = viewModel::refreshDeviceIndex,
+                    onDismissSpotlight = { finish() },
                     onSearchSubmit = {
                         viewModel.recordSearchInteraction()
                         val current = uiState

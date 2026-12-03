@@ -212,8 +212,7 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
                 hotAppsFlow.value = hotRecords
                 _uiState.update {
                     it.copy(
-                        totalInstalledApps = hotRecords.size,
-                        suggestedApps = hotRecords.take(12).map { r -> r.entry }
+                        totalInstalledApps = hotRecords.size
                     )
                 }
             }
@@ -241,7 +240,7 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
                 prefs to folderCounts
             }.collectLatest { (prefs, folderCounts) ->
                 val countMap = folderCounts.associateBy { it.treeUri }
-                val folders = prefs.folderUris.map { uriStr ->
+                val safFolders = prefs.folderUris.map { uriStr ->
                     val stats = countMap[uriStr]
                     IndexedFolder(
                         uriString = uriStr,
@@ -249,12 +248,23 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
                         fileCount = stats?.fileCount ?: 0
                     )
                 }
+                val manualStats = countMap[DeviceSearchRepository.MANUAL_FILES_TREE_URI]
+                val folders = if (manualStats != null && manualStats.fileCount > 0) {
+                    safFolders + IndexedFolder(
+                        uriString = DeviceSearchRepository.MANUAL_FILES_TREE_URI,
+                        displayName = manualStats.treeDisplayName,
+                        fileCount = manualStats.fileCount
+                    )
+                } else {
+                    safFolders
+                }
 
                 _uiState.update {
                     it.copy(
                         recentQueries = prefs.recentQueries,
                         themePreference = prefs.themePreference,
                         autoFocusKeyboard = prefs.autoFocusKeyboard,
+                        isPrefsLoaded = true,
                         indexedFolders = folders
                     )
                 }
@@ -463,6 +473,15 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
         }
         viewModelScope.launch {
             prefsRepo.addFolderUri(uri.toString())
+        }
+    }
+
+    fun onMultipleFilesPicked(uris: List<Uri>, onIndexed: (Int) -> Unit = {}) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch {
+            val count = deviceRepo.indexPickedFilesToDb(uris)
+            indexEpochFlow.update { it + 1 }
+            onIndexed(count)
         }
     }
 

@@ -1,11 +1,12 @@
 package com.example.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,7 +49,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +60,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -77,7 +84,6 @@ import com.example.ui.components.HyperOsShortcutTile
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.SourcesAndHyperOsSheet
 import com.example.ui.components.SpotlightSearchBar
-import com.example.ui.components.SuggestedAppTile
 import com.example.ui.components.SystemSettingRow
 import com.example.ui.components.WebSearchFallbackCard
 import com.example.ui.theme.AccentApps
@@ -85,7 +91,11 @@ import com.example.ui.theme.AccentCalc
 import com.example.ui.theme.AccentContacts
 import com.example.ui.theme.AccentFiles
 import com.example.ui.theme.AccentSystem
+import com.example.ui.theme.LocalCrossWindowBlurEnabled
+import com.example.ui.theme.LocalDarkTheme
 import com.example.ui.theme.ThemePreference
+import com.example.ui.theme.frostedBorderStroke
+import com.example.ui.theme.frostedSurfaceColor
 import androidx.compose.ui.focus.FocusRequester
 
 @Composable
@@ -118,15 +128,37 @@ fun SpotlightScreen(
     onThemeSelected: (ThemePreference) -> Unit,
     onAutoFocusChanged: (Boolean) -> Unit,
     onRefreshIndex: () -> Unit,
+    onDismissSpotlight: () -> Unit,
     onSearchSubmit: () -> Unit
 ) {
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    var hasAppliedInitialAutoFocus by remember { mutableStateOf(false) }
     val primaryGlow = MaterialTheme.colorScheme.primary
     val secondaryGlow = MaterialTheme.colorScheme.secondary
+    val blurEnabled = LocalCrossWindowBlurEnabled.current
+    val darkTheme = LocalDarkTheme.current
+    val scrimAlpha by animateFloatAsState(
+        targetValue = when {
+            blurEnabled && darkTheme -> 0.44f
+            blurEnabled -> 0.48f
+            darkTheme -> 0.78f
+            else -> 0.82f
+        },
+        label = "spotlight_scrim_alpha"
+    )
 
-    LaunchedEffect(uiState.autoFocusKeyboard) {
-        if (uiState.autoFocusKeyboard) {
-            runCatching { focusRequester.requestFocus() }
+    LaunchedEffect(uiState.isPrefsLoaded) {
+        if (uiState.isPrefsLoaded && !hasAppliedInitialAutoFocus) {
+            hasAppliedInitialAutoFocus = true
+            if (uiState.autoFocusKeyboard) {
+                runCatching { focusRequester.requestFocus() }
+                keyboardController?.show()
+            } else {
+                focusManager.clearFocus(force = true)
+                keyboardController?.hide()
+            }
         }
     }
 
@@ -147,17 +179,18 @@ fun SpotlightScreen(
     }
 
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { _ ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background.copy(alpha = scrimAlpha))
                 .drawBehind {
                     drawRect(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                primaryGlow.copy(alpha = 0.16f),
+                                primaryGlow.copy(alpha = if (blurEnabled) 0.14f else 0.16f),
                                 secondaryGlow.copy(alpha = 0.06f),
                                 Color.Transparent
                             ),
@@ -165,6 +198,9 @@ fun SpotlightScreen(
                             radius = size.maxDimension * 0.65f
                         )
                     )
+                }
+                .pointerInput(onDismissSpotlight) {
+                    detectTapGestures { onDismissSpotlight() }
                 },
             contentAlignment = Alignment.TopCenter
         ) {
@@ -172,6 +208,9 @@ fun SpotlightScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .widthIn(max = 720.dp)
+                    .pointerInput(Unit) {
+                        detectTapGestures { }
+                    }
                     .statusBarsPadding()
                     .imePadding()
             ) {
@@ -183,29 +222,13 @@ fun SpotlightScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.app_name),
-                                style = MaterialTheme.typography.headlineSmall.copy(
-                                    fontWeight = FontWeight.Bold
-                                ),
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
-                            ) {
-                                Text(
-                                    text = "HyperOS 4.0.3.0",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
-                                )
-                            }
-                        }
+                        Text(
+                            text = stringResource(R.string.app_name),
+                            style = MaterialTheme.typography.headlineSmall.copy(
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
                         val subtitleText = if (!uiState.isQueryEmpty && uiState.lastSearchTimeMs != null) {
                             "${uiState.totalMatches} resultados en ${uiState.lastSearchTimeMs} ms"
                         } else {
@@ -226,6 +249,19 @@ fun SpotlightScreen(
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
                             contentDescription = "Actualizar índice del dispositivo",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    IconButton(
+                        onClick = onDismissSpotlight,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("close_spotlight_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = stringResource(R.string.cd_close_spotlight),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
@@ -301,11 +337,8 @@ fun SpotlightScreen(
                                     uiState.recentQueries.forEach { recent ->
                                         Surface(
                                             shape = RoundedCornerShape(16.dp),
-                                            color = MaterialTheme.colorScheme.surfaceContainer,
-                                            border = BorderStroke(
-                                                1.dp,
-                                                MaterialTheme.colorScheme.outlineVariant
-                                            ),
+                                            color = frostedSurfaceColor(elevated = false),
+                                            border = frostedBorderStroke(),
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(16.dp))
                                                 .clickable { onApplyRecentQuery(recent) }
@@ -350,56 +383,10 @@ fun SpotlightScreen(
                             }
                         }
 
-                        if (uiState.suggestedApps.isNotEmpty()) {
-                            item(key = "suggested_apps_header") {
-                                SectionHeader(
-                                    title = "Aplicaciones sugeridas",
-                                    accentColor = AccentApps,
-                                    count = uiState.totalInstalledApps
-                                )
-                            }
-                            item(key = "suggested_apps_grid") {
-                                Surface(
-                                    shape = RoundedCornerShape(22.dp),
-                                    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f),
-                                    border = BorderStroke(
-                                        1.dp,
-                                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
-                                    )
-                                ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(10.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        val rows = uiState.suggestedApps.take(8).chunked(4)
-                                        rows.forEach { rowApps ->
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                            ) {
-                                                rowApps.forEach { app ->
-                                                    SuggestedAppTile(
-                                                        app = app,
-                                                        onClick = { onLaunchApp(app) },
-                                                        modifier = Modifier.weight(1f)
-                                                    )
-                                                }
-                                                repeat(4 - rowApps.size) {
-                                                    Spacer(modifier = Modifier.weight(1f))
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // HyperOS 4.0.3.0 Bento Shortcuts
+                        // HyperOS Bento Shortcuts
                         item(key = "hyperos_shortcuts_header") {
                             SectionHeader(
-                                title = "Atajos rápidos HyperOS 4.0.3.0",
+                                title = "Atajos rápidos HyperOS",
                                 accentColor = AccentSystem
                             )
                         }
@@ -446,14 +433,11 @@ fun SpotlightScreen(
                         }
                         if (uiState.indexedFolders.isEmpty()) {
                             item(key = "setup_files_card") {
-                                SourcePromptCard(
-                                    icon = Icons.Rounded.FolderOpen,
-                                    accent = AccentFiles,
-                                    title = "Indexar archivos y descargas",
-                                    description = "Elige carpetas como Descargas o Documentos para encontrar archivos al instante.",
-                                    buttonLabel = "Vincular",
-                                    onClick = onLinkFolderClick,
-                                    testTag = "link_folder_card_btn"
+                                FilesSourcePromptCard(
+                                    onPickFiles = onPickSingleFileClick,
+                                    onLinkFolder = onLinkFolderClick,
+                                    testTagPrimary = "pick_files_card_btn",
+                                    testTagSecondary = "link_folder_card_btn"
                                 )
                             }
                         }
@@ -476,14 +460,11 @@ fun SpotlightScreen(
 
                         if (uiState.selectedCategory == SearchCategory.FILES && uiState.indexedFolders.isEmpty()) {
                             item(key = "files_folder_banner") {
-                                SourcePromptCard(
-                                    icon = Icons.Rounded.FolderOpen,
-                                    accent = AccentFiles,
-                                    title = "Sin carpetas vinculadas",
-                                    description = "Vincula tu carpeta de Descargas o Documentos para indexar archivos localmente.",
-                                    buttonLabel = "Vincular carpeta",
-                                    onClick = onLinkFolderClick,
-                                    testTag = "files_tab_link_btn"
+                                FilesSourcePromptCard(
+                                    onPickFiles = onPickSingleFileClick,
+                                    onLinkFolder = onLinkFolderClick,
+                                    testTagPrimary = "files_tab_pick_btn",
+                                    testTagSecondary = "files_tab_link_btn"
                                 )
                             }
                         }
@@ -656,8 +637,8 @@ private fun SourcePromptCard(
 ) {
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.35f))
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke(accent = accent)
     ) {
         Row(
             modifier = Modifier
@@ -704,6 +685,78 @@ private fun SourcePromptCard(
 }
 
 @Composable
+private fun FilesSourcePromptCard(
+    onPickFiles: () -> Unit,
+    onLinkFolder: () -> Unit,
+    testTagPrimary: String,
+    testTagSecondary: String
+) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke(accent = AccentFiles)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(AccentFiles.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.FolderOpen,
+                        contentDescription = null,
+                        tint = AccentFiles,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Indexar archivos y descargas",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = "Android/HyperOS bloquea elegir la raíz de «Descargas». Usa «Elegir archivos» para archivos en Descargas o vincula una subcarpeta.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilledTonalButton(
+                    onClick = onPickFiles,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag(testTagPrimary)
+                ) {
+                    Text("Elegir archivos")
+                }
+                FilledTonalButton(
+                    onClick = onLinkFolder,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag(testTagSecondary)
+                ) {
+                    Text("Subcarpeta")
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun EmptySearchState(
     query: String,
     hasContactsPermission: Boolean,
@@ -716,8 +769,8 @@ private fun EmptySearchState(
             .fillMaxWidth()
             .padding(vertical = 8.dp),
         shape = RoundedCornerShape(22.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        color = frostedSurfaceColor(elevated = false),
+        border = frostedBorderStroke()
     ) {
         Column(
             modifier = Modifier

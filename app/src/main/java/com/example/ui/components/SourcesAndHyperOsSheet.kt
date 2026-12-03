@@ -76,7 +76,7 @@ fun SourcesAndHyperOsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Column(
@@ -99,7 +99,7 @@ fun SourcesAndHyperOsSheet(
                 )
                 Column {
                     Text(
-                        text = "Fuentes y HyperOS 4.0.3.0",
+                        text = "Fuentes y HyperOS",
                         style = MaterialTheme.typography.headlineSmall
                     )
                     Text(
@@ -195,11 +195,11 @@ fun SourcesAndHyperOsSheet(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Carpetas indexadas",
+                                text = "Carpetas y archivos indexados",
                                 style = MaterialTheme.typography.titleSmall
                             )
                             Text(
-                                text = "Vincula Descargas, Documentos u otras carpetas con acceso seguro",
+                                text = "Android/HyperOS bloquea elegir la raíz de «Descargas». Usa «Elegir archivos» para archivos en Descargas o vincula una subcarpeta (ej. Documentos).",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -221,6 +221,20 @@ fun SourcesAndHyperOsSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Button(
+                            onClick = onPickSingleFileClick,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("pick_single_file_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Elegir archivos")
+                        }
+                        OutlinedButton(
                             onClick = onLinkFolderClick,
                             modifier = Modifier
                                 .weight(1f)
@@ -232,19 +246,7 @@ fun SourcesAndHyperOsSheet(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Vincular carpeta")
-                        }
-                        OutlinedButton(
-                            onClick = onPickSingleFileClick,
-                            modifier = Modifier.testTag("pick_single_file_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Archivo")
+                            Text("Subcarpeta")
                         }
                     }
                 }
@@ -328,7 +330,7 @@ fun SourcesAndHyperOsSheet(
                 }
             }
 
-            // 4. Botón de asistente y Centro de Control HyperOS 4.0.3.0
+            // 4. Botón de asistente y Centro de Control HyperOS
             Surface(
                 shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
