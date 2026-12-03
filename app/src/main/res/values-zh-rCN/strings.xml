@@ -167,4 +167,5 @@
     <string name="sys_updater_sub">检查安全补丁与 HyperOS 系统更新</string>
     <string name="sys_all_settings_title">系统设置主页</string>
     <string name="sys_all_settings_sub">打开手机设置主界面</string>
+    <string name="sheet_about_author">作者：%1$s</string>
 </resources>

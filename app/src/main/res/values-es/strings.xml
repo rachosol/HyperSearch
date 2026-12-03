@@ -167,4 +167,5 @@
     <string name="sys_updater_sub">Buscar parches de seguridad y actualizaciones HyperOS</string>
     <string name="sys_all_settings_title">Ajustes generales del sistema</string>
     <string name="sys_all_settings_sub">Abrir la pantalla principal de Configuración</string>
+    <string name="sheet_about_author">Creado por %1$s</string>
 </resources>

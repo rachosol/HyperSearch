@@ -167,4 +167,5 @@
     <string name="sys_updater_sub">Cerca patch di sicurezza e aggiornamenti HyperOS</string>
     <string name="sys_all_settings_title">Impostazioni generali di sistema</string>
     <string name="sys_all_settings_sub">Apri la schermata principale delle Impostazioni</string>
+    <string name="sheet_about_author">Creato da %1$s</string>
 </resources>

@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/shortcut_search_long">
         <intent
             android:action="com.example.action.OPEN_SPOTLIGHT"
-            android:targetPackage="com.aistudio.lupaos.qkzmvr"
+            android:targetPackage="com.rachosol.hypersearch"
             android:targetClass="com.example.MainActivity">
             <extra android:name="initial_category" android:value="ALL" />
         </intent>
@@ -21,7 +21,7 @@
         android:shortcutLongLabel="@string/shortcut_settings_long">
         <intent
             android:action="com.example.action.OPEN_SPOTLIGHT"
-            android:targetPackage="com.aistudio.lupaos.qkzmvr"
+            android:targetPackage="com.rachosol.hypersearch"
             android:targetClass="com.example.MainActivity">
             <extra android:name="initial_category" android:value="SYSTEM" />
         </intent>
@@ -34,7 +34,7 @@
         android:shortcutLongLabel="@string/shortcut_files_long">
         <intent
             android:action="com.example.action.OPEN_SPOTLIGHT"
-            android:targetPackage="com.aistudio.lupaos.qkzmvr"
+            android:targetPackage="com.rachosol.hypersearch"
             android:targetClass="com.example.MainActivity">
             <extra android:name="initial_category" android:value="FILES" />
         </intent>

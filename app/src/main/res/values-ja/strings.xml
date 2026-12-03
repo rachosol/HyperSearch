@@ -167,4 +167,5 @@
     <string name="sys_updater_sub">セキュリティパッチとHyperOSアップデートを確認</string>
     <string name="sys_all_settings_title">一般システム設定</string>
     <string name="sys_all_settings_sub">設定のメイン画面を開く</string>
+    <string name="sheet_about_author">作成者: %1$s</string>
 </resources>

@@ -169,4 +169,9 @@
     <string name="sys_updater_sub">Check for security patches and HyperOS updates</string>
     <string name="sys_all_settings_title">General system settings</string>
     <string name="sys_all_settings_sub">Open the main Settings screen</string>
+
+    <string name="author_name" translatable="false">Ramiro Choperena</string>
+    <string name="author_email" translatable="false">ramiro.choperena@gmail.com</string>
+    <string name="sheet_about_version" translatable="false">%1$s · v%2$s</string>
+    <string name="sheet_about_author">Created by %1$s</string>
 </resources>

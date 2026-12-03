@@ -167,4 +167,5 @@
     <string name="sys_updater_sub">Rechercher les correctifs et mises à jour HyperOS</string>
     <string name="sys_all_settings_title">Paramètres généraux du système</string>
     <string name="sys_all_settings_sub">Ouvrir l\'écran principal des Paramètres</string>
+    <string name="sheet_about_author">Créé par %1$s</string>
 </resources>
