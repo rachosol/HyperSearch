@@ -35,6 +35,11 @@ class ExampleRobolectricTest {
         composeRule.onNodeWithTag("close_spotlight_button").assertIsDisplayed()
         composeRule.onNodeWithTag("category_chip_system").assertIsDisplayed()
 
+        // Cambio 1: HyperOS Quick Shortcuts grid must be removed from the initial empty screen
+        composeRule.onNodeWithTag("hyperos_shortcuts_header").assertDoesNotExist()
+        composeRule.onNodeWithTag("hyperos_tile_wifi").assertDoesNotExist()
+        composeRule.onNodeWithTag("hyperos_tile_battery").assertDoesNotExist()
+
         composeRule.onNodeWithTag("search_input_field").performTextInput("25*4")
         composeRule.onNodeWithTag("calculator_result_card").assertIsDisplayed()
         composeRule.onNodeWithText("= 100").assertIsDisplayed()
@@ -43,5 +48,14 @@ class ExampleRobolectricTest {
         composeRule.onNodeWithTag("search_input_field").performTextInput("wifi")
         composeRule.onNodeWithTag("system_result_wifi").assertIsDisplayed()
         composeRule.onNodeWithTag("web_search_fallback_card").assertDoesNotExist()
+
+        // Cambio 2: Deep HyperOS settings such as Default apps must be searchable in English and Spanish
+        composeRule.onNodeWithTag("clear_search_button").performClick()
+        composeRule.onNodeWithTag("search_input_field").performTextInput("Default apps")
+        composeRule.onNodeWithTag("system_result_apps_default").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("clear_search_button").performClick()
+        composeRule.onNodeWithTag("search_input_field").performTextInput("Aplicaciones predeterminadas")
+        composeRule.onNodeWithTag("system_result_apps_default").assertIsDisplayed()
     }
 }

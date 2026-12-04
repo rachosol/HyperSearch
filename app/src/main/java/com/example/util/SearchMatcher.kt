@@ -56,6 +56,10 @@ object SearchMatcher {
         if (words.any { it.startsWith(normalizedQuery) }) return 80
         if (normalizedPrimary.contains(normalizedQuery)) return 68
 
+        for (sec in normalizedSecondaries) {
+            if (sec == normalizedQuery) return 66
+        }
+
         if (queryTokens.size > 1) {
             val allMatch = queryTokens.all { tok ->
                 normalizedPrimary.contains(tok) || normalizedSecondaries.any { it.contains(tok) }

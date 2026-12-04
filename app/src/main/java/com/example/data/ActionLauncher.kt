@@ -3,6 +3,7 @@ package com.example.data
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
@@ -80,31 +81,59 @@ object ActionLauncher {
         }
     }
 
+    /**
+     * Launches a HyperOS/MIUI or standard Android system setting with strict anti-crash fallbacks:
+     * 1. HyperOS/MIUI explicit ComponentName routes (verified resolvable & exported before launch)
+     * 2. HyperOS/MIUI custom Intent actions
+     * 3. Standard Android Settings.ACTION_* primary action
+     * 4. Secondary fallback Settings.ACTION_*
+     * 5. Ultimate fallback to Settings.ACTION_SETTINGS
+     */
     fun openSystemSetting(context: Context, entry: SystemSettingEntry) {
-        // 1. Try HyperOS-specific component if provided
-        if (!entry.componentPackage.isNullOrBlank() && !entry.componentClass.isNullOrBlank()) {
+        // 1. Try HyperOS / MIUI specific deep Activity components in priority order
+        for ((pkg, cls) in entry.hyperOsComponents) {
+            if (pkg.isBlank() || cls.isBlank()) continue
             val compIntent = Intent().apply {
-                component = ComponentName(entry.componentPackage, entry.componentClass)
+                component = ComponentName(pkg, cls)
+                entry.extras.forEach { (k, v) -> putExtra(k, v) }
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            if (tryStart(context, compIntent)) return
+            if (isResolvableAndExported(context, compIntent) && tryStart(context, compIntent)) {
+                return
+            }
         }
 
-        // 2. Try primary Android Settings action
+        // 2. Try HyperOS / MIUI custom Intent actions
+        for (hyperAction in entry.hyperOsActions) {
+            if (hyperAction.isBlank()) continue
+            val actionIntent = Intent(hyperAction).apply {
+                entry.extras.forEach { (k, v) -> putExtra(k, v) }
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            if (isResolvableAndExported(context, actionIntent) && tryStart(context, actionIntent)) {
+                return
+            }
+        }
+
+        // 3. Try primary standard Android Settings action
         val primaryIntent = Intent(entry.primaryAction).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        if (tryStart(context, primaryIntent)) return
+        if (isResolvable(context, primaryIntent) && tryStart(context, primaryIntent)) {
+            return
+        }
 
-        // 3. Try fallback action
+        // 4. Try secondary fallback action
         if (!entry.fallbackAction.isNullOrBlank()) {
             val fallbackIntent = Intent(entry.fallbackAction).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            if (tryStart(context, fallbackIntent)) return
+            if (isResolvable(context, fallbackIntent) && tryStart(context, fallbackIntent)) {
+                return
+            }
         }
 
-        // 4. Ultimate fallback: main Settings
+        // 5. Ultimate fallback: main Settings screen (never throws ActivityNotFoundException)
         val settingsIntent = Intent(Settings.ACTION_SETTINGS).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
@@ -115,11 +144,28 @@ object ActionLauncher {
         openAppInfo(context, context.packageName)
     }
 
+    private fun isResolvable(context: Context, intent: Intent): Boolean {
+        return runCatching {
+            context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY) != null
+        }.getOrDefault(false)
+    }
+
+    private fun isResolvableAndExported(context: Context, intent: Intent): Boolean {
+        return runCatching {
+            val resolveInfo = context.packageManager.resolveActivity(
+                intent,
+                PackageManager.MATCH_DEFAULT_ONLY
+            ) ?: return false
+            val activityInfo = resolveInfo.activityInfo ?: return false
+            activityInfo.exported && activityInfo.permission == null
+        }.getOrDefault(false)
+    }
+
     private fun tryStart(context: Context, intent: Intent): Boolean {
         return try {
             context.startActivity(intent)
             true
-        } catch (_: Exception) {
+        } catch (_: Throwable) {
             false
         }
     }
@@ -127,7 +173,7 @@ object ActionLauncher {
     private fun safeStartActivity(context: Context, intent: Intent) {
         try {
             context.startActivity(intent)
-        } catch (_: Exception) {
+        } catch (_: Throwable) {
             Toast.makeText(
                 context,
                 context.getString(R.string.toast_cannot_open_option),

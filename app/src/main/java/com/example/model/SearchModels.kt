@@ -56,10 +56,17 @@ data class FileEntry(
 }
 
 enum class SystemIconKey {
-    WIFI, BLUETOOTH, CELLULAR, HOTSPOT, DISPLAY, BRIGHTNESS,
-    SOUND, BATTERY, STORAGE, APPS, NOTIFICATIONS, SECURITY,
-    BIOMETRIC, LOCATION, LANGUAGE, DATE, ACCESSIBILITY,
-    DEVELOPER, ABOUT, NFC, CAST, UPDATE, PRIVACY, ACCOUNTS
+    WIFI, BLUETOOTH, CELLULAR, HOTSPOT, VPN, DNS, PRINT, DATA_USAGE, AIRPLANE, ANDROID_AUTO,
+    DISPLAY, DARK_MODE, REFRESH_RATE, COLOR_SCHEME, READING_MODE, AOD, TEXT_SIZE, ROTATE, BRIGHTNESS,
+    SOUND, DND, HAPTICS, RINGTONE,
+    NOTIFICATIONS, STATUS_BAR,
+    HOME, NAVIGATION, WALLPAPER, LOCK_SCREEN,
+    APPS, DEFAULT_APPS, DUAL_APPS, PERMISSIONS, AUTOSTART, APP_LOCK,
+    BATTERY, BATTERY_SAVER, PERFORMANCE,
+    STORAGE, CLEANER, RAM, BACKUP, RESET,
+    SECURITY, BIOMETRIC, FACE_UNLOCK, PRIVACY, LOCATION, ACCOUNTS,
+    LANGUAGE, KEYBOARD, REGION, DATE, ACCESSIBILITY, ONE_HAND, FLOATING,
+    DEVELOPER, ABOUT, NFC, CAST, UPDATE
 }
 
 data class SystemSettingEntry(
@@ -70,10 +77,10 @@ data class SystemSettingEntry(
     val categoryTag: String,
     val primaryAction: String,
     val fallbackAction: String? = null,
-    val componentPackage: String? = null,
-    val componentClass: String? = null,
-    val iconKey: SystemIconKey,
-    val isHyperOsFeatured: Boolean = false
+    val hyperOsComponents: List<Pair<String, String>> = emptyList(),
+    val hyperOsActions: List<String> = emptyList(),
+    val extras: Map<String, String> = emptyMap(),
+    val iconKey: SystemIconKey
 )
 
 data class CalcResult(

@@ -21,35 +21,70 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.Message
 import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.AirplanemodeActive
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AudioFile
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.BatteryChargingFull
+import androidx.compose.material.icons.rounded.BatterySaver
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Face
+import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.FormatSize
+import androidx.compose.material.icons.rounded.Gesture
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Nfc
 import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.PhonelinkLock
 import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Print
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.ScreenLockPortrait
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SignalCellularAlt
+import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.VpnKey
+import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.FilledTonalIconButton
@@ -636,82 +671,66 @@ fun SystemSettingRow(
     }
 }
 
-@Composable
-fun HyperOsShortcutTile(
-    entry: SystemSettingEntry,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
-            .testTag("hyperos_tile_${entry.id}"),
-        shape = RoundedCornerShape(18.dp),
-        color = frostedSurfaceColor(elevated = false),
-        border = frostedBorderStroke()
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(AccentSystem.copy(alpha = 0.16f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = systemIconFor(entry.iconKey),
-                    contentDescription = null,
-                    tint = AccentSystem,
-                    modifier = Modifier.size(19.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = entry.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = entry.categoryTag,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1
-                )
-            }
-        }
-    }
-}
-
 fun systemIconFor(key: SystemIconKey): ImageVector = when (key) {
     SystemIconKey.WIFI -> Icons.Rounded.Wifi
     SystemIconKey.BLUETOOTH -> Icons.Rounded.Bluetooth
     SystemIconKey.CELLULAR -> Icons.Rounded.SignalCellularAlt
     SystemIconKey.HOTSPOT -> Icons.Rounded.WifiTethering
+    SystemIconKey.VPN -> Icons.Rounded.VpnKey
+    SystemIconKey.DNS -> Icons.Rounded.Dns
+    SystemIconKey.PRINT -> Icons.Rounded.Print
+    SystemIconKey.DATA_USAGE -> Icons.Rounded.DataUsage
+    SystemIconKey.AIRPLANE -> Icons.Rounded.AirplanemodeActive
+    SystemIconKey.ANDROID_AUTO -> Icons.Rounded.DirectionsCar
     SystemIconKey.DISPLAY -> Icons.Rounded.LightMode
+    SystemIconKey.DARK_MODE -> Icons.Rounded.DarkMode
+    SystemIconKey.REFRESH_RATE -> Icons.Rounded.Speed
+    SystemIconKey.COLOR_SCHEME -> Icons.Rounded.Palette
+    SystemIconKey.READING_MODE -> Icons.Rounded.AutoStories
+    SystemIconKey.AOD -> Icons.Rounded.AutoAwesome
+    SystemIconKey.TEXT_SIZE -> Icons.Rounded.FormatSize
+    SystemIconKey.ROTATE -> Icons.Rounded.ScreenRotation
     SystemIconKey.BRIGHTNESS -> Icons.Rounded.Settings
     SystemIconKey.SOUND -> Icons.Rounded.VolumeUp
-    SystemIconKey.BATTERY -> Icons.Rounded.BatteryChargingFull
-    SystemIconKey.STORAGE -> Icons.Rounded.Storage
-    SystemIconKey.APPS -> Icons.Rounded.Apps
+    SystemIconKey.DND -> Icons.Rounded.DoNotDisturbOn
+    SystemIconKey.HAPTICS -> Icons.Rounded.Vibration
+    SystemIconKey.RINGTONE -> Icons.Rounded.MusicNote
     SystemIconKey.NOTIFICATIONS -> Icons.Rounded.NotificationsActive
+    SystemIconKey.STATUS_BAR -> Icons.Rounded.Tune
+    SystemIconKey.HOME -> Icons.Rounded.Home
+    SystemIconKey.NAVIGATION -> Icons.Rounded.Gesture
+    SystemIconKey.WALLPAPER -> Icons.Rounded.Wallpaper
+    SystemIconKey.LOCK_SCREEN -> Icons.Rounded.ScreenLockPortrait
+    SystemIconKey.APPS -> Icons.Rounded.Apps
+    SystemIconKey.DEFAULT_APPS -> Icons.Rounded.Apps
+    SystemIconKey.DUAL_APPS -> Icons.Rounded.FileCopy
+    SystemIconKey.PERMISSIONS -> Icons.Rounded.AdminPanelSettings
+    SystemIconKey.AUTOSTART -> Icons.Rounded.PowerSettingsNew
+    SystemIconKey.APP_LOCK -> Icons.Rounded.PhonelinkLock
+    SystemIconKey.BATTERY -> Icons.Rounded.BatteryChargingFull
+    SystemIconKey.BATTERY_SAVER -> Icons.Rounded.BatterySaver
+    SystemIconKey.PERFORMANCE -> Icons.Rounded.Speed
+    SystemIconKey.STORAGE -> Icons.Rounded.Storage
+    SystemIconKey.CLEANER -> Icons.Rounded.CleaningServices
+    SystemIconKey.RAM -> Icons.Rounded.Memory
+    SystemIconKey.BACKUP -> Icons.Rounded.Backup
+    SystemIconKey.RESET -> Icons.Rounded.RestartAlt
     SystemIconKey.SECURITY -> Icons.Rounded.Security
     SystemIconKey.BIOMETRIC -> Icons.Rounded.Fingerprint
+    SystemIconKey.FACE_UNLOCK -> Icons.Rounded.Face
+    SystemIconKey.PRIVACY -> Icons.Rounded.Lock
     SystemIconKey.LOCATION -> Icons.Rounded.LocationOn
+    SystemIconKey.ACCOUNTS -> Icons.Rounded.AccountCircle
     SystemIconKey.LANGUAGE -> Icons.Rounded.Language
+    SystemIconKey.KEYBOARD -> Icons.Rounded.Keyboard
+    SystemIconKey.REGION -> Icons.Rounded.Public
     SystemIconKey.DATE -> Icons.Rounded.Schedule
     SystemIconKey.ACCESSIBILITY -> Icons.Rounded.AccessibilityNew
+    SystemIconKey.ONE_HAND -> Icons.Rounded.TouchApp
+    SystemIconKey.FLOATING -> Icons.Rounded.PictureInPictureAlt
     SystemIconKey.DEVELOPER -> Icons.Rounded.Code
     SystemIconKey.ABOUT -> Icons.Rounded.PhoneAndroid
     SystemIconKey.NFC -> Icons.Rounded.Nfc
     SystemIconKey.CAST -> Icons.Rounded.Cast
     SystemIconKey.UPDATE -> Icons.Rounded.SystemUpdate
-    SystemIconKey.PRIVACY -> Icons.Rounded.Lock
-    SystemIconKey.ACCOUNTS -> Icons.Rounded.AccountCircle
 }

@@ -23,7 +23,6 @@ data class SpotlightUiState(
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
     val autoFocusKeyboard: Boolean = true,
     val isPrefsLoaded: Boolean = false,
-    val featuredSystemSettings: List<SystemSettingEntry> = emptyList(),
     val calcResult: CalcResult? = null,
     val dialCandidate: String? = null,
     val appResults: List<ScoredResult<AppEntry>> = emptyList(),

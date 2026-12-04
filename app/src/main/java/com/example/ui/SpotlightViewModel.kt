@@ -362,7 +362,7 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
                                         normalizedSecondaries = rec.normalizedSecondaries
                                     )
                                     if (score > 0) ScoredResult(rec.entry, score) else null
-                                }.sortedByDescending { it.score }.take(25)
+                                }.sortedByDescending { it.score }.take(30)
                             } else emptyList()
                         }
 
@@ -571,15 +571,7 @@ class SpotlightViewModel(application: Application) : AndroidViewModel(applicatio
         val currentTag = java.util.Locale.getDefault().toLanguageTag()
         if (currentTag == lastLocaleTag && hotSystemRecords.isNotEmpty()) return
         lastLocaleTag = currentTag
-        val records = buildHotSystemRecords()
-        hotSystemRecords = records
-        _uiState.update {
-            it.copy(
-                featuredSystemSettings = records
-                    .map { r -> r.entry }
-                    .filter { s -> s.isHyperOsFeatured }
-            )
-        }
+        hotSystemRecords = buildHotSystemRecords()
         indexEpochFlow.update { it + 1 }
     }
 

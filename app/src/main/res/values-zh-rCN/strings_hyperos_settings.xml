@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_tag_connectivity">连接与共享</string>
+    <string name="sys_tag_display">显示</string>
+    <string name="sys_tag_audio">声音</string>
+    <string name="sys_tag_notifications">通知</string>
+    <string name="sys_tag_home">桌面</string>
+    <string name="sys_tag_power">电池</string>
+    <string name="sys_tag_system">系统</string>
+    <string name="sys_tag_apps">应用</string>
+    <string name="sys_tag_security">安全</string>
+    <string name="sys_tag_privacy">隐私</string>
+    <string name="sys_tag_accounts">账号</string>
+    <string name="sys_tag_advanced">更多设置</string>
+
+    <!-- Apps -->
+    <string name="sys_apps_hub_title">应用设置</string>
+    <string name="sys_apps_hub_sub">应用管理、权限、默认应用与应用双开</string>
+    <string name="sys_apps_hub_kw">应用, 应用设置, 软件, 程序</string>
+
+    <string name="sys_apps_title">应用管理</string>
+    <string name="sys_apps_sub">已安装应用、清除缓存、强行停止与卸载</string>
+    <string name="sys_apps_kw">应用管理, 已安装应用, 清除缓存, 强行停止, 卸载</string>
+
+    <string name="sys_apps_default_title">默认应用</string>
+    <string name="sys_apps_default_sub">选择默认浏览器、桌面、电话、短信、相册和语音助手</string>
+    <string name="sys_apps_default_kw">默认应用, 默认程序, 首选应用, 设为默认, 打开链接</string>
+
+    <string name="sys_apps_default_browser_title">默认浏览器</string>
+    <string name="sys_apps_default_browser_sub">选择用于打开网页链接的默认浏览器</string>
+    <string name="sys_apps_default_browser_kw">默认浏览器, 浏览器, 网页链接</string>
+
+    <string name="sys_apps_default_launcher_title">默认桌面</string>
+    <string name="sys_apps_default_launcher_sub">选择默认的系统主屏幕启动器</string>
+    <string name="sys_apps_default_launcher_kw">默认桌面, 默认启动器, 主屏幕应用, 系统桌面</string>
+
+    <string name="sys_apps_default_phone_title">默认电话应用</string>
+    <string name="sys_apps_default_phone_sub">选择默认的拨号和来电显示应用</string>
+    <string name="sys_apps_default_phone_kw">默认电话, 拨号应用, 通话应用</string>
+
+    <string name="sys_apps_default_sms_title">默认短信应用</string>
+    <string name="sys_apps_default_sms_sub">选择默认收发短信和彩信的应用</string>
+    <string name="sys_apps_default_sms_kw">默认短信, 信息应用, 短信, 彩信</string>
+
+    <string name="sys_apps_default_gallery_title">默认相册</string>
+    <string name="sys_apps_default_gallery_sub">选择查看照片和图片的默认应用</string>
+    <string name="sys_apps_default_gallery_kw">默认相册, 照片应用, 图库, 图片查看</string>
+
+    <string name="sys_apps_default_music_title">默认音乐应用</string>
+    <string name="sys_apps_default_music_sub">选择默认的音频和音乐播放器</string>
+    <string name="sys_apps_default_music_kw">默认音乐, 音乐播放器, 音频播放器</string>
+
+    <string name="sys_apps_default_email_title">默认电子邮件</string>
+    <string name="sys_apps_default_email_sub">选择默认的邮箱客户端应用</string>
+    <string name="sys_apps_default_email_kw">默认邮箱, 电子邮件, 邮件应用</string>
+
+    <string name="sys_assistant_title">默认数字助理</string>
+    <string name="sys_assistant_sub">将 HyperSearch 设为默认语音助手或电源键快捷启动</string>
+    <string name="sys_assistant_kw">数字助理, 语音助手, 默认助手, 电源键</string>
+
+    <string name="sys_apps_open_links_title">打开链接</string>
+    <string name="sys_apps_open_links_sub">管理已验证网址如何在对应应用中直接打开</string>
+    <string name="sys_apps_open_links_kw">打开链接, 默认打开, 应用链接, 网址跳转</string>
+
+    <string name="sys_apps_dual_title">应用双开</string>
+    <string name="sys_apps_dual_sub">同时登录两个微信、WhatsApp 或社交应用账号</string>
+    <string name="sys_apps_dual_kw">应用双开, 双开, 分身, 克隆应用, 第二个账号</string>
+
+    <string name="sys_apps_permissions_title">授权管理</string>
+    <string name="sys_apps_permissions_sub">管理 HyperOS 权限、自启动与后台运行权限</string>
+    <string name="sys_apps_permissions_kw">权限, 授权管理, 访问控制, 后台权限</string>
+
+    <string name="sys_apps_app_permissions_title">应用权限管理</string>
+    <string name="sys_apps_app_permissions_sub">查看相机、麦克风、位置、联系人和文件访问权限</string>
+    <string name="sys_apps_app_permissions_kw">应用权限, 相机权限, 麦克风权限, 定位权限, 通讯录权限</string>
+
+    <string name="sys_apps_autostart_title">后台自启动管理</string>
+    <string name="sys_apps_autostart_sub">允许或禁止应用在后台自动启动</string>
+    <string name="sys_apps_autostart_kw">自启动, 后台自启动, 开机自启, 后台启动</string>
+
+    <string name="sys_apps_lock_title">应用锁</string>
+    <string name="sys_apps_lock_sub">使用指纹、人脸或图案锁定隐私应用</string>
+    <string name="sys_apps_lock_kw">应用锁, 锁定应用, 隐藏应用, 隐私应用</string>
+
+    <string name="sys_apps_uninstall_system_title">卸载系统应用</string>
+    <string name="sys_apps_uninstall_system_sub">卸载或恢复可移除的预装系统应用</string>
+    <string name="sys_apps_uninstall_system_kw">卸载系统应用, 预装应用, 恢复系统应用</string>
+
+    <string name="sys_apps_special_access_title">特殊应用权限</string>
+    <string name="sys_apps_special_access_sub">悬浮窗、使用情况访问权限和安装未知应用</string>
+    <string name="sys_apps_special_access_kw">特殊权限, 显示在其他应用上层, 使用情况访问, 未知来源</string>
+
+    <!-- Connectivity -->
+    <string name="sys_wifi_title">WLAN (Wi-Fi)</string>
+    <string name="sys_wifi_sub">连接无线网络并管理已保存的 WLAN</string>
+    <string name="sys_wifi_kw">无线网络, wlan, wi-fi, 上网, 网络</string>
+
+    <string name="sys_wifi_additional_title">WLAN 高级设置</string>
+    <string name="sys_wifi_additional_sub">已保存网络、MAC 地址、IP 配置和安装证书</string>
+    <string name="sys_wifi_additional_kw">wlan高级设置, 已保存网络, mac地址, ip设置, 证书</string>
+
+    <string name="sys_wifi_assistant_title">WLAN 助理</string>
+    <string name="sys_wifi_assistant_sub">智能选网、双 WLAN 加速和流量模式</string>
+    <string name="sys_wifi_assistant_kw">wlan助理, 双wifi加速, 网络加速, 智能选网</string>
+
+    <string name="sys_bluetooth_title">蓝牙</string>
+    <string name="sys_bluetooth_sub">配对耳机、音箱、小米妙享与穿戴设备</string>
+    <string name="sys_bluetooth_kw">蓝牙, 耳机, 音箱, 配对设备</string>
+
+    <string name="sys_mobile_title">双卡与移动网络</string>
+    <string name="sys_mobile_sub">5G/4G 流量、漫游、接入点 APN 与首选网络类型</string>
+    <string name="sys_mobile_kw">移动网络, sim卡, 蜂窝数据, 5g, 漫游, 接入点</string>
+
+    <string name="sys_dual_sim_title">双卡设置</string>
+    <string name="sys_dual_sim_sub">默认通话卡、默认上网卡、VoLTE 与 eSIM</string>
+    <string name="sys_dual_sim_kw">双卡, esim, 默认上网卡, volte, 高清通话</string>
+
+    <string name="sys_hotspot_title">个人热点</string>
+    <string name="sys_hotspot_sub">便携式 WLAN 热点、USB 网络共享和蓝牙共享</string>
+    <string name="sys_hotspot_kw">个人热点, 移动热点, 网络共享, 热点分享</string>
+
+    <string name="sys_vpn_title">VPN</string>
+    <string name="sys_vpn_sub">配置 VPN 配置文件与始终开启的加密连接</string>
+    <string name="sys_vpn_kw">vpn, 虚拟专用网络, 加密通道, 代理</string>
+
+    <string name="sys_private_dns_title">私人 DNS</string>
+    <string name="sys_private_dns_sub">配置加密 DNS 主机名（如 AdGuard 或 Cloudflare）</string>
+    <string name="sys_private_dns_kw">私人dns, 加密dns, dns主机名</string>
+
+    <string name="sys_nfc_title">NFC</string>
+    <string name="sys_nfc_sub">开启 NFC 芯片以支持刷卡、标签与碰一碰传输</string>
+    <string name="sys_nfc_kw">nfc, 近场通信, 门禁卡, 公交卡</string>
+
+    <string name="sys_nfc_payment_title">非接触式付款</string>
+    <string name="sys_nfc_payment_sub">选择默认的 NFC 钱包与刷卡付款应用</string>
+    <string name="sys_nfc_payment_kw">非接触付款, 钱包, 刷卡支付, nfc支付</string>
+
+    <string name="sys_cast_title">投屏与无线显示</string>
+    <string name="sys_cast_sub">无线投屏至电视、Miracast 与澎湃互联</string>
+    <string name="sys_cast_kw">投屏, 无线显示, 屏幕镜像, 电视投屏, 澎湃互联</string>
+
+    <string name="sys_android_auto_title">Android Auto 车载连接</string>
+    <string name="sys_android_auto_sub">将手机连接至兼容的车载中控屏幕</string>
+    <string name="sys_android_auto_kw">车载, 车机互联, 驾驶模式, android auto</string>
+
+    <string name="sys_printing_title">打印</string>
+    <string name="sys_printing_sub">管理无线打印服务与已连接的打印机</string>
+    <string name="sys_printing_kw">打印, 打印机, 无线打印, 打印服务</string>
+
+    <string name="sys_data_usage_title">流量使用情况</string>
+    <string name="sys_data_usage_sub">查看移动与 WLAN 流量统计、套餐限额与联网控制</string>
+    <string name="sys_data_usage_kw">流量, 流量统计, 流量限额, 联网控制</string>
+
+    <string name="sys_airplane_mode_title">飞行模式</string>
+    <string name="sys_airplane_mode_sub">关闭移动网络、WLAN 与无线电信号</string>
+    <string name="sys_airplane_mode_kw">飞行模式, 离线模式</string>
+
+    <!-- Display -->
+    <string name="sys_display_title">显示与亮度</string>
+    <string name="sys_display_sub">亮度、深色模式、色彩风格、刷新率与息屏时间</string>
+    <string name="sys_display_kw">显示, 屏幕, 亮度, 画面</string>
+
+    <string name="sys_auto_brightness_title">自动亮度</string>
+    <string name="sys_auto_brightness_sub">自适应亮度调节与阳光模式</string>
+    <string name="sys_auto_brightness_kw">自动亮度, 自适应亮度, 阳光屏</string>
+
+    <string name="sys_dark_mode_title">深色模式</string>
+    <string name="sys_dark_mode_sub">将系统界面与支持的应用切换为深色外观</string>
+    <string name="sys_dark_mode_kw">深色模式, 暗黑模式, 夜间模式, 深色主题</string>
+
+    <string name="sys_dark_mode_schedule_title">定时开启深色模式</string>
+    <string name="sys_dark_mode_schedule_sub">从日落到日出自动切换深色模式</string>
+    <string name="sys_dark_mode_schedule_kw">定时深色模式, 自动深色模式, 日落日出</string>
+
+    <string name="sys_refresh_rate_title">屏幕刷新率 (60Hz / 120Hz)</string>
+    <string name="sys_refresh_rate_sub">选择高刷新率流畅显示或 60Hz 省电模式</string>
+    <string name="sys_refresh_rate_kw">刷新率, 高刷, 屏幕帧率, 120hz, 60hz</string>
+
+    <string name="sys_color_scheme_title">色彩风格与色温</string>
+    <string name="sys_color_scheme_sub">生动、鲜艳、专业原色与冷暖色温调节</string>
+    <string name="sys_color_scheme_kw">色彩风格, 色温, 屏幕色彩, 专业原色</string>
+
+    <string name="sys_reading_mode_title">护眼模式</string>
+    <string name="sys_reading_mode_sub">减少蓝光辐射并启用纸质护眼纹理</string>
+    <string name="sys_reading_mode_kw">护眼模式, 阅读模式, 过滤蓝光, 纸质护眼</string>
+
+    <string name="sys_aod_title">息屏显示 (AOD)</string>
+    <string name="sys_aod_sub">自定义锁屏息屏时钟样式、签名与显示信息</string>
+    <string name="sys_aod_kw">息屏显示, 万象息屏, 锁屏时钟, aod</string>
+
+    <string name="sys_aod_notif_effect_title">息屏来通知光效</string>
+    <string name="sys_aod_notif_effect_sub">收到通知时的屏幕边缘流光动画与亮屏提醒</string>
+    <string name="sys_aod_notif_effect_kw">通知光效, 息屏光效, 亮屏提醒, 边缘呼吸灯</string>
+
+    <string name="sys_text_size_title">字体大小与字重</string>
+    <string name="sys_text_size_sub">调整系统字体大小、粗细与显示缩放比例</string>
+    <string name="sys_text_size_kw">字体大小, 字号, 字体粗细, 显示大小</string>
+
+    <string name="sys_auto_rotate_title">自动旋转屏幕</string>
+    <string name="sys_auto_rotate_sub">根据握持方向在竖屏与横屏之间自动旋转</string>
+    <string name="sys_auto_rotate_kw">自动旋转, 屏幕旋转, 横屏, 竖屏</string>
+
+    <!-- Sound -->
+    <string name="sys_sound_title">声音与触感</string>
+    <string name="sys_sound_sub">音量滑块、静音模式、触感反馈与音质音效</string>
+    <string name="sys_sound_kw">声音, 振动, 触感, 音频</string>
+
+    <string name="sys_volume_title">音量</string>
+    <string name="sys_volume_sub">分别调节媒体、铃声、闹钟与通话音量</string>
+    <string name="sys_volume_kw">音量, 媒体音量, 闹钟音量, 铃声音量</string>
+
+    <string name="sys_dnd_silent_title">静音与勿扰模式</string>
+    <string name="sys_dnd_silent_sub">静音来电与通知、设置勿扰定时及例外联系人</string>
+    <string name="sys_dnd_silent_kw">勿扰模式, 静音模式, 免打扰, 定时静音</string>
+
+    <string name="sys_sound_effects_title">音质音效与杜比全景声</string>
+    <string name="sys_sound_effects_sub">杜比全景声、均衡器与耳机音效预设</string>
+    <string name="sys_sound_effects_kw">音质音效, 杜比全景声, 均衡器, 耳机音效</string>
+
+    <string name="sys_haptics_title">触感反馈与振动</string>
+    <string name="sys_haptics_sub">调节线性马达触感强度与触摸振动反馈</string>
+    <string name="sys_haptics_kw">触感反馈, 触觉振动, 马达强度, 触摸振动</string>
+
+    <string name="sys_ringtones_title">电话铃声与通知提示音</string>
+    <string name="sys_ringtones_sub">自定义来电铃声、闹钟声音与通知提示音</string>
+    <string name="sys_ringtones_kw">铃声, 提示音, 闹钟铃声, 来电铃声</string>
+
+    <string name="sys_sound_assistant_title">声音助手</string>
+    <string name="sys_sound_assistant_sub">分应用音量调节与多应用声音同时播放</string>
+    <string name="sys_sound_assistant_kw">声音助手, 分应用音量, 多音频播放</string>
+
+    <!-- Notifications -->
+    <string name="sys_notifications_title">通知与状态栏</string>
+    <string name="sys_notifications_sub">应用通知、悬浮通知、桌面角标与控制中心</string>
+    <string name="sys_notifications_kw">通知, 控制中心, 状态栏, 桌面角标, 悬浮通知</string>
+
+    <string name="sys_app_notifications_title">应用通知管理</string>
+    <string name="sys_app_notifications_sub">按应用开启或屏蔽通知类别</string>
+    <string name="sys_app_notifications_kw">应用通知, 关闭通知, 通知频道</string>
+
+    <string name="sys_control_center_style_title">控制中心样式</string>
+    <string name="sys_control_center_style_sub">自定义 HyperOS 控制中心布局与智能家居卡片</string>
+    <string name="sys_control_center_style_kw">控制中心样式, 快捷开关, 智能家居卡片</string>
+
+    <string name="sys_lock_screen_notif_title">锁屏通知</string>
+    <string name="sys_lock_screen_notif_sub">选择锁屏时显示或隐藏敏感通知内容</string>
+    <string name="sys_lock_screen_notif_kw">锁屏通知, 隐藏敏感内容, 锁屏隐私</string>
+
+    <string name="sys_status_bar_title">状态栏</string>
+    <string name="sys_status_bar_sub">显示实时网速、电量百分比、通知图标与隐藏刘海</string>
+    <string name="sys_status_bar_kw">状态栏, 实时网速, 电量百分比, 隐藏刘海</string>
+
+    <string name="sys_notif_history_title">通知历史记录</string>
+    <string name="sys_notif_history_sub">查看最近清除或延后的通知记录</string>
+    <string name="sys_notif_history_kw">通知历史, 通知记录, 已清除通知</string>
+
+    <!-- Home screen -->
+    <string name="sys_home_screen_title">桌面</string>
+    <string name="sys_home_screen_sub">经典模式或抽屉模式、动画速率与桌面设置</string>
+    <string name="sys_home_screen_kw">桌面, 主屏幕, 抽屉模式, 桌面设置</string>
+
+    <string name="sys_home_app_vault_title">负一屏与智能助理</string>
+    <string name="sys_home_app_vault_sub">在智能助理、Google Discover 或关闭之间切换</string>
+    <string name="sys_home_app_vault_kw">负一屏, 智能助理, 信息助手, 小部件</string>
+
+    <string name="sys_home_icon_size_title">图标大小</string>
+    <string name="sys_home_icon_size_sub">调整桌面应用图标大小与背景配色</string>
+    <string name="sys_home_icon_size_kw">图标大小, 应用图标, 图标样式</string>
+
+    <string name="sys_home_layout_grid_title">桌面布局网格</string>
+    <string name="sys_home_layout_grid_sub">调整桌面行列数 (4x6、5x6) 并锁定桌面布局</string>
+    <string name="sys_home_layout_grid_kw">桌面布局, 网格, 锁定桌面, 图标排列</string>
+
+    <string name="sys_system_navigation_title">系统导航方式</string>
+    <string name="sys_system_navigation_sub">在全面屏手势与经典三键导航之间切换</string>
+    <string name="sys_system_navigation_kw">系统导航, 全面屏手势, 导航键, 虚拟按键</string>
+
+    <string name="sys_wallpaper_title">壁纸与个性化</string>
+    <string name="sys_wallpaper_sub">锁屏与桌面壁纸、息屏样式和个性主题</string>
+    <string name="sys_wallpaper_kw">壁纸, 个性化, 主题, 锁屏样式</string>
+
+    <string name="sys_lock_screen_title">锁屏</string>
+    <string name="sys_lock_screen_sub">自动息屏时间、双击亮屏与抬起唤醒</string>
+    <string name="sys_lock_screen_kw">锁屏, 自动息屏, 双击亮屏, 抬起唤醒</string>
+
+    <!-- Security & Privacy -->
+    <string name="sys_security_title">指纹、人脸数据与屏幕锁定</string>
+    <string name="sys_security_sub">锁屏密码、指纹、人脸解锁与设备安全保护</string>
+    <string name="sys_security_kw">密码, 安全, 锁屏保护, 解锁</string>
+
+    <string name="sys_screen_lock_title">锁屏密码 (PIN / 图案)</string>
+    <string name="sys_screen_lock_sub">设置或更改数字密码、图案或混合密码</string>
+    <string name="sys_screen_lock_kw">锁屏密码, pin码, 图案解锁, 密码设置</string>
+
+    <string name="sys_biometrics_title">指纹解锁</string>
+    <string name="sys_biometrics_sub">录入指纹、解锁光效动画与生物认证</string>
+    <string name="sys_biometrics_kw">指纹, 指纹解锁, 生物识别, 录入指纹</string>
+
+    <string name="sys_face_unlock_title">人脸解锁</string>
+    <string name="sys_face_unlock_sub">录入人脸数据用于快速解锁屏幕和应用</string>
+    <string name="sys_face_unlock_kw">人脸解锁, 人脸数据, 面部识别</string>
+
+    <string name="sys_bluetooth_unlock_title">蓝牙设备解锁</string>
+    <string name="sys_bluetooth_unlock_sub">靠近受信任的小米手环或手表时保持解锁</string>
+    <string name="sys_bluetooth_unlock_kw">蓝牙解锁, 小米手环, 智能手表, 信任设备</string>
+
+    <string name="sys_privacy_title">隐私保护</string>
+    <string name="sys_privacy_sub">隐私保护看板、相机/麦克风开关与广告服务</string>
+    <string name="sys_privacy_kw">隐私, 隐私保护, 权限使用记录, 广告服务</string>
+
+    <string name="sys_location_title">位置信息 (GPS)</string>
+    <string name="sys_location_sub">GPS 定位开关、WLAN/蓝牙扫描与应用位置权限</string>
+    <string name="sys_location_kw">位置信息, 定位服务, gps, 地图定位</string>
+
+    <string name="sys_encryption_creds_title">加密与凭据</string>
+    <string name="sys_encryption_creds_sub">受信任的 CA 证书、用户凭据与存储加密</string>
+    <string name="sys_encryption_creds_kw">加密, 凭据, 证书, ca证书</string>
+
+    <string name="sys_trust_agents_title">信任代理</string>
+    <string name="sys_trust_agents_sub">管理智能解锁与受信任的安全代理</string>
+    <string name="sys_trust_agents_kw">信任代理, 智能解锁, smart lock</string>
+
+    <string name="sys_emergency_sos_title">安全与紧急求助 SOS</string>
+    <string name="sys_emergency_sos_sub">紧急联系人、SOS 呼叫触发与医疗急救卡</string>
+    <string name="sys_emergency_sos_kw">紧急求助, sos, 医疗信息, 地震预警</string>
+
+    <string name="sys_find_device_title">查找设备</string>
+    <string name="sys_find_device_sub">远程定位、锁定或擦除丢失的手机</string>
+    <string name="sys_find_device_kw">查找设备, 查找手机, 丢失锁定</string>
+
+    <!-- Battery -->
+    <string name="sys_battery_title">电池与性能</string>
+    <string name="sys_battery_sub">电池健康、耗电曲线与电源设置</string>
+    <string name="sys_battery_kw">电池, 电量, 功耗, 续航</string>
+
+    <string name="sys_battery_saver_title">省电模式</string>
+    <string name="sys_battery_saver_sub">限制后台活动与视觉效果以延长续航</string>
+    <string name="sys_battery_saver_kw">省电模式, 低电量模式, 节能</string>
+
+    <string name="sys_ultra_battery_saver_title">超级省电</string>
+    <string name="sys_ultra_battery_saver_sub">仅保留核心功能与少量应用以获得最长待机时间</string>
+    <string name="sys_ultra_battery_saver_kw">超级省电, 极限省电, 超长待机</string>
+
+    <string name="sys_performance_mode_title">性能模式</string>
+    <string name="sys_performance_mode_sub">在均衡模式、性能模式与省电模式间切换</string>
+    <string name="sys_performance_mode_kw">性能模式, 均衡模式, 高性能, 性能调度</string>
+
+    <string name="sys_battery_app_usage_title">应用智能省电与耗电排行</string>
+    <string name="sys_battery_app_usage_sub">控制单个应用的后台省电策略与无限制运行</string>
+    <string name="sys_battery_app_usage_kw">应用省电, 耗电排行, 电池优化, 无限制</string>
+
+    <string name="sys_optimized_charging_title">电池保护与优化充电</string>
+    <string name="sys_optimized_charging_sub">夜间优化充电、80% 充电上限与有线快充加速</string>
+    <string name="sys_optimized_charging_kw">优化充电, 电池保护, 快充加速, 80%充电保护</string>
+
+    <!-- Additional Settings & System -->
+    <string name="sys_additional_settings_title">更多设置</string>
+    <string name="sys_additional_settings_sub">日期、语言、地区、快捷手势、内存扩展等</string>
+    <string name="sys_additional_settings_kw">更多设置, 高级设置, 系统工具</string>
+
+    <string name="sys_date_title">日期与时间</string>
+    <string name="sys_date_sub">自动设置时区、24 小时制与双时钟</string>
+    <string name="sys_date_kw">日期, 时间, 时区, 24小时制, 双时钟</string>
+
+    <string name="sys_language_title">语言与输入法</string>
+    <string name="sys_language_sub">系统语言、分应用语言与文字转语音</string>
+    <string name="sys_language_kw">语言, 系统语言, 区域语言, 语音合成</string>
+
+    <string name="sys_keyboard_input_title">键盘与输入方式</string>
+    <string name="sys_keyboard_input_sub">管理当前输入法、屏幕键盘、自动填充与拼写检查</string>
+    <string name="sys_keyboard_input_kw">键盘, 输入法, 自动填充, 拼写检查</string>
+
+    <string name="sys_region_title">地区</string>
+    <string name="sys_region_sub">选择国家或地区以适配 HyperOS 服务</string>
+    <string name="sys_region_kw">地区, 国家, 区域</string>
+
+    <string name="sys_accessibility_title">无障碍</string>
+    <string name="sys_accessibility_sub">视觉、听觉、肢体辅助与 TalkBack 屏幕朗读</string>
+    <string name="sys_accessibility_kw">无障碍, 辅助功能, 屏幕朗读, 放大手势</string>
+
+    <string name="sys_accessibility_vision_title">无障碍 · 视觉</string>
+    <string name="sys_accessibility_vision_sub">TalkBack、放大功能、色彩校正与高对比度文字</string>
+    <string name="sys_accessibility_vision_kw">视觉无障碍, 颜色反转, 屏幕放大, 色彩校正</string>
+
+    <string name="sys_accessibility_hearing_title">无障碍 · 听觉</string>
+    <string name="sys_accessibility_hearing_sub">实时字幕、单声道音频、左右声道平衡与助听器</string>
+    <string name="sys_accessibility_hearing_kw">听觉无障碍, 实时字幕, 单声道音频, 助听器</string>
+
+    <string name="sys_accessibility_physical_title">无障碍 · 肢体交互</string>
+    <string name="sys_accessibility_physical_sub">开关控制、长按延迟与按电源键结束通话</string>
+    <string name="sys_accessibility_physical_kw">肢体无障碍, 开关控制, 长按延迟</string>
+
+    <string name="sys_one_handed_mode_title">单手模式</string>
+    <string name="sys_one_handed_mode_sub">下拉或缩小屏幕以便单手轻松操控</string>
+    <string name="sys_one_handed_mode_kw">单手模式, 小屏模式, 单手操作</string>
+
+    <string name="sys_quick_ball_title">悬浮球</string>
+    <string name="sys_quick_ball_sub">可自定义快捷操作的屏幕悬浮菜单</string>
+    <string name="sys_quick_ball_kw">悬浮球, 快捷悬浮球, 辅助触控</string>
+
+    <string name="sys_floating_windows_title">自由窗口与侧边栏</string>
+    <string name="sys_floating_windows_sub">智能侧边栏、小窗应用与视频/游戏工具箱</string>
+    <string name="sys_floating_windows_kw">自由窗口, 悬浮窗, 侧边栏, 小窗, 分屏</string>
+
+    <string name="sys_memory_extension_title">内存扩展 (虚拟运存)</string>
+    <string name="sys_memory_extension_sub">划出部分存储空间扩展系统运行内存</string>
+    <string name="sys_memory_extension_kw">内存扩展, 虚拟内存, 运存扩展, 扩展ram</string>
+
+    <string name="sys_storage_title">存储空间</string>
+    <string name="sys_storage_sub">可用容量、应用、照片、系统数据与文件分类</string>
+    <string name="sys_storage_kw">存储空间, 内部存储, 可用空间, 容量</string>
+
+    <string name="sys_cleaner_title">垃圾清理</string>
+    <string name="sys_cleaner_sub">清理缓存文件、无用安装包与残留垃圾</string>
+    <string name="sys_cleaner_kw">垃圾清理, 清理缓存, 深度清理, 优化存储</string>
+
+    <string name="sys_backup_restore_title">备份与恢复</string>
+    <string name="sys_backup_restore_sub">本地备份、小米云服务与数据迁移</string>
+    <string name="sys_backup_restore_kw">备份, 恢复, 云备份, 换机迁移</string>
+
+    <string name="sys_factory_reset_title">恢复出厂设置</string>
+    <string name="sys_factory_reset_sub">清除所有数据并将设备恢复至初始状态</string>
+    <string name="sys_factory_reset_kw">恢复出厂设置, 清除所有数据, 格式化手机, 重置</string>
+
+    <string name="sys_developer_title">开发者选项</string>
+    <string name="sys_developer_sub">USB 调试、窗口动画缩放、最小宽度 DPI 与 GPU 渲染</string>
+    <string name="sys_developer_kw">开发者选项, usb调试, adb, dpi, 动画缩放</string>
+
+    <string name="sys_about_title">我的设备</string>
+    <string name="sys_about_sub">HyperOS 版本、设备名称、全部参数与存储规格</string>
+    <string name="sys_about_kw">我的设备, 关于手机, 全部参数, 系统版本, imei</string>
+
+    <string name="sys_updater_title">系统更新</string>
+    <string name="sys_updater_sub">检查 HyperOS 新版本与 Android 安全更新</string>
+    <string name="sys_updater_kw">系统更新, 软件更新, 固件升级, 安全补丁</string>
+
+    <string name="sys_security_status_title">安全状态与 Google Play</string>
+    <string name="sys_security_status_sub">Play 保护机制、Google Play 系统更新与安全补丁日期</string>
+    <string name="sys_security_status_kw">安全状态, play保护机制, play系统更新</string>
+
+    <string name="sys_accounts_title">账号与同步</string>
+    <string name="sys_accounts_sub">小米账号、Google 账号、云同步与自动填充</string>
+    <string name="sys_accounts_kw">账号, 同步, 小米账号, 云同步</string>
+
+    <string name="sys_all_settings_title">系统设置主页</string>
+    <string name="sys_all_settings_sub">打开系统主设置页面</string>
+    <string name="sys_all_settings_kw">设置, 系统设置, 首选项</string>
+</resources>

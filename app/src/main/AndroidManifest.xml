@@ -16,6 +16,18 @@
         <intent>
             <action android:name="android.intent.action.DIAL" />
         </intent>
+        <package android:name="com.android.settings" />
+        <package android:name="com.miui.securitycenter" />
+        <package android:name="com.miui.permcenter" />
+        <package android:name="com.miui.powerkeeper" />
+        <package android:name="com.miui.home" />
+        <package android:name="com.miui.aod" />
+        <package android:name="com.android.updater" />
+        <package android:name="com.miui.misound" />
+        <package android:name="com.miui.touchassistant" />
+        <package android:name="com.miui.cleanmaster" />
+        <package android:name="com.miui.cloudbackup" />
+        <package android:name="com.miui.notification" />
     </queries>
 
     <application

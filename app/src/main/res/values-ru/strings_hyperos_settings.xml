@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_tag_connectivity">Подключение</string>
+    <string name="sys_tag_display">Экран</string>
+    <string name="sys_tag_audio">Звук</string>
+    <string name="sys_tag_notifications">Уведомления</string>
+    <string name="sys_tag_home">Рабочий стол</string>
+    <string name="sys_tag_power">Батарея</string>
+    <string name="sys_tag_system">Система</string>
+    <string name="sys_tag_apps">Приложения</string>
+    <string name="sys_tag_security">Безопасность</string>
+    <string name="sys_tag_privacy">Конфиденциальность</string>
+    <string name="sys_tag_accounts">Аккаунты</string>
+    <string name="sys_tag_advanced">Расширенные</string>
+
+    <!-- Apps -->
+    <string name="sys_apps_hub_title">Приложения</string>
+    <string name="sys_apps_hub_sub">Настройки приложений, разрешения, по умолчанию и клонирование</string>
+    <string name="sys_apps_hub_kw">приложения, программы, софт</string>
+
+    <string name="sys_apps_title">Все приложения</string>
+    <string name="sys_apps_sub">Установленные приложения, кэш, принудительная остановка и удаление</string>
+    <string name="sys_apps_kw">все приложения, управление приложениями, очистить кэш, удалить</string>
+
+    <string name="sys_apps_default_title">Приложения по умолчанию</string>
+    <string name="sys_apps_default_sub">Браузер, рабочий стол, телефон, SMS, галерея и ассистент по умолчанию</string>
+    <string name="sys_apps_default_kw">приложения по умолчанию, программы по умолчанию, выбор по умолчанию, открытие ссылок</string>
+
+    <string name="sys_apps_default_browser_title">Браузер по умолчанию</string>
+    <string name="sys_apps_default_browser_sub">Выбор браузера для открытия веб-ссылок</string>
+    <string name="sys_apps_default_browser_kw">браузер по умолчанию, веб-браузер, интернет</string>
+
+    <string name="sys_apps_default_launcher_title">Рабочий стол по умолчанию</string>
+    <string name="sys_apps_default_launcher_sub">Выбор лаунчера главного экрана по умолчанию</string>
+    <string name="sys_apps_default_launcher_kw">лаунчер по умолчанию, рабочий стол, главный экран</string>
+
+    <string name="sys_apps_default_phone_title">Телефон по умолчанию</string>
+    <string name="sys_apps_default_phone_sub">Выбор приложения для звонков и определителя номера</string>
+    <string name="sys_apps_default_phone_kw">телефон по умолчанию, звонилка, вызовы</string>
+
+    <string name="sys_apps_default_sms_title">SMS по умолчанию</string>
+    <string name="sys_apps_default_sms_sub">Выбор приложения для текстовых сообщений</string>
+    <string name="sys_apps_default_sms_kw">смс по умолчанию, сообщения, текстовые сообщения</string>
+
+    <string name="sys_apps_default_gallery_title">Галерея по умолчанию</string>
+    <string name="sys_apps_default_gallery_sub">Выбор приложения для просмотра фото и изображений</string>
+    <string name="sys_apps_default_gallery_kw">галерея по умолчанию, фото, просмотр изображений</string>
+
+    <string name="sys_apps_default_music_title">Музыка по умолчанию</string>
+    <string name="sys_apps_default_music_sub">Выбор аудиоплеера и музыкального приложения</string>
+    <string name="sys_apps_default_music_kw">музыка по умолчанию, аудиоплеер, музыкальный плеер</string>
+
+    <string name="sys_apps_default_email_title">Почта по умолчанию</string>
+    <string name="sys_apps_default_email_sub">Выбор почтового клиента по умолчанию</string>
+    <string name="sys_apps_default_email_kw">почта по умолчанию, электронная почта, email</string>
+
+    <string name="sys_assistant_title">Цифровой помощник по умолчанию</string>
+    <string name="sys_assistant_sub">Назначьте HyperSearch на кнопку питания или жест ассистента</string>
+    <string name="sys_assistant_kw">цифровой помощник, голосовой ассистент, кнопка питания</string>
+
+    <string name="sys_apps_open_links_title">Открытие ссылок</string>
+    <string name="sys_apps_open_links_sub">Настройка открытия поддерживаемых веб-ссылок в приложениях</string>
+    <string name="sys_apps_open_links_kw">открытие ссылок, открывать по умолчанию, ссылки приложений</string>
+
+    <string name="sys_apps_dual_title">Клонирование приложений</string>
+    <string name="sys_apps_dual_sub">Запуск двух аккаунтов WhatsApp, Telegram и других соцсетей</string>
+    <string name="sys_apps_dual_kw">клонирование приложений, двойные приложения, второй аккаунт</string>
+
+    <string name="sys_apps_permissions_title">Разрешения</string>
+    <string name="sys_apps_permissions_sub">Управление разрешениями HyperOS, автозапуском и фоновым доступом</string>
+    <string name="sys_apps_permissions_kw">разрешения, права доступа, фоновый доступ</string>
+
+    <string name="sys_apps_app_permissions_title">Разрешения приложений</string>
+    <string name="sys_apps_app_permissions_sub">Доступ к камере, микрофону, геолокации, контактам и файлам</string>
+    <string name="sys_apps_app_permissions_kw">разрешения приложений, доступ к камере, микрофону, контактам</string>
+
+    <string name="sys_apps_autostart_title">Автозапуск в фоне</string>
+    <string name="sys_apps_autostart_sub">Разрешить приложениям автоматически запускаться в фоне</string>
+    <string name="sys_apps_autostart_kw">автозапуск, фоновый запуск, автостарт</string>
+
+    <string name="sys_apps_lock_title">Защита приложений</string>
+    <string name="sys_apps_lock_sub">Блокировка отдельных приложений отпечатком, лицом или ключом</string>
+    <string name="sys_apps_lock_kw">защита приложений, блокировка приложений, скрытые приложения</string>
+
+    <string name="sys_apps_uninstall_system_title">Удаление системных приложений</string>
+    <string name="sys_apps_uninstall_system_sub">Удаление или восстановление предустановленных системных приложений</string>
+    <string name="sys_apps_uninstall_system_kw">удаление системных приложений, предустановленные, восстановить</string>
+
+    <string name="sys_apps_special_access_title">Специальный доступ</string>
+    <string name="sys_apps_special_access_sub">Поверх других окон, доступ к статистике и неизвестные источники</string>
+    <string name="sys_apps_special_access_kw">специальный доступ, поверх других окон, неизвестные источники</string>
+
+    <!-- Connectivity -->
+    <string name="sys_wifi_title">Wi-Fi</string>
+    <string name="sys_wifi_sub">Подключение к беспроводным сетям и сохранённые сети</string>
+    <string name="sys_wifi_kw">вайфай, беспроводная сеть, интернет, сеть</string>
+
+    <string name="sys_wifi_additional_title">Дополнительные настройки Wi-Fi</string>
+    <string name="sys_wifi_additional_sub">Сохранённые сети, MAC-адрес, IP-настройки и сертификаты</string>
+    <string name="sys_wifi_additional_kw">дополнительный wifi, сохранённые сети, mac адрес, сертификаты</string>
+
+    <string name="sys_wifi_assistant_title">Помощник Wi-Fi</string>
+    <string name="sys_wifi_assistant_sub">Автовыбор лучшей сети, ускорение Dual Wi-Fi и режим трафика</string>
+    <string name="sys_wifi_assistant_kw">помощник wifi, ускорение сети, режим трафика</string>
+
+    <string name="sys_bluetooth_title">Bluetooth</string>
+    <string name="sys_bluetooth_sub">Подключение наушников, колонок, Xiaomi Smart Hub и часов</string>
+    <string name="sys_bluetooth_kw">блютуз, наушники, колонки, сопряжение</string>
+
+    <string name="sys_mobile_title">Мобильные сети и SIM-карты</string>
+    <string name="sys_mobile_sub">Мобильный интернет 5G/4G, роуминг, APN и настройки SIM</string>
+    <string name="sys_mobile_kw">мобильные сети, сим карты, сотовые данные, 5g, роуминг, apn</string>
+
+    <string name="sys_dual_sim_title">Настройки Dual SIM</string>
+    <string name="sys_dual_sim_sub">SIM по умолчанию для звонков и интернета, VoLTE и eSIM</string>
+    <string name="sys_dual_sim_kw">две сим карты, esim, сим по умолчанию, volte</string>
+
+    <string name="sys_hotspot_title">Точка доступа Wi-Fi</string>
+    <string name="sys_hotspot_sub">Раздача Wi-Fi, USB-модем и Bluetooth-модем</string>
+    <string name="sys_hotspot_kw">точка доступа, раздача интернета, модем, тетеринг</string>
+
+    <string name="sys_vpn_title">VPN</string>
+    <string name="sys_vpn_sub">Настройка профилей VPN и постоянных шифрованных подключений</string>
+    <string name="sys_vpn_kw">впн, vpn, виртуальная частная сеть, прокси</string>
+
+    <string name="sys_private_dns_title">Частный DNS-сервер</string>
+    <string name="sys_private_dns_sub">Шифрованный DNS over TLS (например, AdGuard или Cloudflare)</string>
+    <string name="sys_private_dns_kw">частный dns, персональный dns, блокировка рекламы dns</string>
+
+    <string name="sys_nfc_title">NFC</string>
+    <string name="sys_nfc_sub">Включить NFC для чтения меток и передачи касанием</string>
+    <string name="sys_nfc_kw">нфс, nfc, метки, бесконтактная передача</string>
+
+    <string name="sys_nfc_payment_title">Бесконтактная оплата</string>
+    <string name="sys_nfc_payment_sub">Выбор платёжного приложения по умолчанию для оплаты касанием</string>
+    <string name="sys_nfc_payment_kw">бесконтактная оплата, оплата телефоном, кошелёк, nfc оплата</string>
+
+    <string name="sys_cast_title">Трансляция и беспроводной дисплей</string>
+    <string name="sys_cast_sub">Проекция экрана на ТВ, Miracast и HyperOS Interconnectivity</string>
+    <string name="sys_cast_kw">трансляция, беспроводной дисплей, дублирование экрана, тв</string>
+
+    <string name="sys_android_auto_title">Android Auto</string>
+    <string name="sys_android_auto_sub">Подключение смартфона к совместимому дисплею автомобиля</string>
+    <string name="sys_android_auto_kw">андроид авто, автомобиль, экран авто</string>
+
+    <string name="sys_printing_title">Печать</string>
+    <string name="sys_printing_sub">Службы беспроводной печати и подключённые принтеры</string>
+    <string name="sys_printing_kw">печать, принтер, беспроводная печать</string>
+
+    <string name="sys_data_usage_title">Передача данных и трафик</string>
+    <string name="sys_data_usage_sub">Статистика мобильного и Wi-Fi трафика, лимиты и фоновые данные</string>
+    <string name="sys_data_usage_kw">трафик, передача данных, лимит трафика, расход данных</string>
+
+    <string name="sys_airplane_mode_title">Режим полёта</string>
+    <string name="sys_airplane_mode_sub">Отключение сотовой связи, Wi-Fi и беспроводных модулей</string>
+    <string name="sys_airplane_mode_kw">режим полёта, авиарежим, офлайн</string>
+
+    <!-- Display -->
+    <string name="sys_display_title">Экран и яркость</string>
+    <string name="sys_display_sub">Яркость, тёмный режим, цвета, частота обновления и спящий режим</string>
+    <string name="sys_display_kw">экран, дисплей, яркость</string>
+
+    <string name="sys_auto_brightness_title">Автояркость</string>
+    <string name="sys_auto_brightness_sub">Адаптивная яркость и дневной режим на солнце</string>
+    <string name="sys_auto_brightness_kw">автояркость, адаптивная яркость, дневной режим</string>
+
+    <string name="sys_dark_mode_title">Тёмный режим</string>
+    <string name="sys_dark_mode_sub">Переключение системы и приложений на тёмную тему</string>
+    <string name="sys_dark_mode_kw">тёмный режим, тёмная тема, ночной режим</string>
+
+    <string name="sys_dark_mode_schedule_title">Расписание тёмного режима</string>
+    <string name="sys_dark_mode_schedule_sub">Автоматическое включение от заката до рассвета</string>
+    <string name="sys_dark_mode_schedule_kw">расписание тёмного режима, закат, рассвет</string>
+
+    <string name="sys_refresh_rate_title">Частота обновления (60 Гц / 120 Гц)</string>
+    <string name="sys_refresh_rate_sub">Плавная высокая частота или экономичный режим 60 Гц</string>
+    <string name="sys_refresh_rate_kw">частота обновления, герцовка, 120 гц, 60 гц, плавность</string>
+
+    <string name="sys_color_scheme_title">Цветовая схема и температура</string>
+    <string name="sys_color_scheme_sub">Яркий, Насыщенный, Исходные цвета Pro и баланс тёплых/холодных тонов</string>
+    <string name="sys_color_scheme_kw">цветовая схема, цветовая температура, цвета экрана</string>
+
+    <string name="sys_reading_mode_title">Режим чтения</string>
+    <string name="sys_reading_mode_sub">Снижение синего света и бумажная текстура для защиты глаз</string>
+    <string name="sys_reading_mode_kw">режим чтения, фильтр синего, защита глаз</string>
+
+    <string name="sys_aod_title">Активный экран (Always-On Display)</string>
+    <string name="sys_aod_sub">Стили часов, подписи и уведомления на выключенном экране</string>
+    <string name="sys_aod_kw">активный экран, always on display, aod, часы на экране</string>
+
+    <string name="sys_aod_notif_effect_title">Эффект уведомлений</string>
+    <string name="sys_aod_notif_effect_sub">Подсветка краёв экрана и пробуждение при уведомлениях</string>
+    <string name="sys_aod_notif_effect_kw">эффект уведомлений, подсветка краёв, пробуждение экрана</string>
+
+    <string name="sys_text_size_title">Размер текста и шрифт</string>
+    <string name="sys_text_size_sub">Настройка размера шрифта, толщины и масштаба интерфейса</string>
+    <string name="sys_text_size_kw">размер текста, шрифт, масштаб экрана</string>
+
+    <string name="sys_auto_rotate_title">Автоповорот экрана</string>
+    <string name="sys_auto_rotate_sub">Автоматический поворот между вертикальным и горизонтальным режимом</string>
+    <string name="sys_auto_rotate_kw">автоповорот, поворот экрана, ориентация</string>
+
+    <!-- Sound -->
+    <string name="sys_sound_title">Звук и вибрация</string>
+    <string name="sys_sound_sub">Громкость, беззвучный режим, тактильный отклик и аудиоэффекты</string>
+    <string name="sys_sound_kw">звук, вибрация, аудио</string>
+
+    <string name="sys_volume_title">Громкость</string>
+    <string name="sys_volume_sub">Регулировка громкости мультимедиа, звонка, будильника и вызова</string>
+    <string name="sys_volume_kw">громкость, мультимедиа, громкость будильника, громкость звонка</string>
+
+    <string name="sys_dnd_silent_title">Без звука и Не беспокоить</string>
+    <string name="sys_dnd_silent_sub">Отключение звука вызовов, расписание тишины и исключения</string>
+    <string name="sys_dnd_silent_kw">не беспокоить, без звука, тихий режим, беззвучный</string>
+
+    <string name="sys_sound_effects_title">Звуковые эффекты и Dolby Atmos</string>
+    <string name="sys_sound_effects_sub">Dolby Atmos, графический эквалайзер и профили наушников</string>
+    <string name="sys_sound_effects_kw">звуковые эффекты, dolby atmos, эквалайзер, наушники</string>
+
+    <string name="sys_haptics_title">Тактильный отклик и вибрация</string>
+    <string name="sys_haptics_sub">Интенсивность тактильной отдачи и виброотклик при касании</string>
+    <string name="sys_haptics_kw">тактильный отклик, виброотклик, вибрация при нажатии</string>
+
+    <string name="sys_ringtones_title">Мелодии звонка и уведомлений</string>
+    <string name="sys_ringtones_sub">Настройка рингтона, звука будильника и оповещений</string>
+    <string name="sys_ringtones_kw">мелодия, рингтон, звук уведомлений, будильник</string>
+
+    <string name="sys_sound_assistant_title">Помощник по звуку</string>
+    <string name="sys_sound_assistant_sub">Отдельная громкость для приложений и несколько источников звука</string>
+    <string name="sys_sound_assistant_kw">помощник по звуку, громкость приложений, мультизвук</string>
+
+    <!-- Notifications -->
+    <string name="sys_notifications_title">Уведомления и Центр управления</string>
+    <string name="sys_notifications_sub">Уведомления приложений, всплывающие окна, значки и шторка</string>
+    <string name="sys_notifications_kw">уведомления, центр управления, шторка, значки</string>
+
+    <string name="sys_app_notifications_title">Уведомления приложений</string>
+    <string name="sys_app_notifications_sub">Включение и отключение категорий уведомлений для каждого приложения</string>
+    <string name="sys_app_notifications_kw">уведомления приложений, отключить уведомления, каналы</string>
+
+    <string name="sys_control_center_style_title">Стиль Центра управления</string>
+    <string name="sys_control_center_style_sub">Настройка вида Центра управления и карточек умного дома</string>
+    <string name="sys_control_center_style_kw">стиль центра управления, шторка, умный дом</string>
+
+    <string name="sys_lock_screen_notif_title">Уведомления на экране блокировки</string>
+    <string name="sys_lock_screen_notif_sub">Показывать или скрывать личное содержимое уведомлений</string>
+    <string name="sys_lock_screen_notif_kw">уведомления на экране блокировки, скрыть содержимое</string>
+
+    <string name="sys_status_bar_title">Строка состояния</string>
+    <string name="sys_status_bar_sub">Скорость сети, процент заряда батареи, значки и скрытие выреза</string>
+    <string name="sys_status_bar_kw">строка состояния, скорость сети, процент батареи, скрыть вырез</string>
+
+    <string name="sys_notif_history_title">История уведомлений</string>
+    <string name="sys_notif_history_sub">Просмотр недавно скрытых и отложенных уведомлений</string>
+    <string name="sys_notif_history_kw">история уведомлений, журнал уведомлений</string>
+
+    <!-- Home screen -->
+    <string name="sys_home_screen_title">Рабочий стол</string>
+    <string name="sys_home_screen_sub">Классический режим или меню приложений, анимации и сетка</string>
+    <string name="sys_home_screen_kw">рабочий стол, меню приложений, настройки лаунчера</string>
+
+    <string name="sys_home_app_vault_title">Лента виджетов (-1 экран)</string>
+    <string name="sys_home_app_vault_sub">Переключение между Лентой виджетов, Google Discover или Откл.</string>
+    <string name="sys_home_app_vault_kw">лента виджетов, app vault, google discover, экран минус один</string>
+
+    <string name="sys_home_icon_size_title">Размер значков</string>
+    <string name="sys_home_icon_size_sub">Изменение размера иконок на рабочем столе и фона</string>
+    <string name="sys_home_icon_size_kw">размер значков, иконки приложений, стиль значков</string>
+
+    <string name="sys_home_layout_grid_title">Сетка рабочего стола</string>
+    <string name="sys_home_layout_grid_sub">Выбор числа строк/столбцов (4x6, 5x6) и защита от изменений</string>
+    <string name="sys_home_layout_grid_kw">сетка рабочего стола, расположение значков, заблокировать рабочий стол</string>
+
+    <string name="sys_system_navigation_title">Способ навигации</string>
+    <string name="sys_system_navigation_sub">Переключение между жестами и навигационными кнопками</string>
+    <string name="sys_system_navigation_kw">навигация, жесты, кнопки навигации, безрамочный режим</string>
+
+    <string name="sys_wallpaper_title">Обои и персонализация</string>
+    <string name="sys_wallpaper_sub">Обои рабочего стола и экрана блокировки, темы</string>
+    <string name="sys_wallpaper_kw">обои, темы, персонализация</string>
+
+    <string name="sys_lock_screen_title">Блокировка экрана</string>
+    <string name="sys_lock_screen_sub">Спящий режим, пробуждение двойным касанием и при поднятии</string>
+    <string name="sys_lock_screen_kw">экран блокировки, спящий режим, двойное касание, пробуждение</string>
+
+    <!-- Security & Privacy -->
+    <string name="sys_security_title">Пароли и безопасность</string>
+    <string name="sys_security_sub">Блокировка экрана, отпечаток, распознавание лица и защита</string>
+    <string name="sys_security_kw">пароли, безопасность, защита, разблокировка</string>
+
+    <string name="sys_screen_lock_title">Блокировка экрана (ПИН / Графический ключ)</string>
+    <string name="sys_screen_lock_sub">Установка или изменение ПИН-кода, графического ключа или пароля</string>
+    <string name="sys_screen_lock_kw">блокировка экрана, пин-код, графический ключ, пароль</string>
+
+    <string name="sys_biometrics_title">Разблокировка отпечатком пальца</string>
+    <string name="sys_biometrics_sub">Добавление отпечатков, анимация и биометрическая проверка</string>
+    <string name="sys_biometrics_kw">отпечаток пальца, биометрия, сканер отпечатков</string>
+
+    <string name="sys_face_unlock_title">Разблокировка по лицу</string>
+    <string name="sys_face_unlock_sub">Добавление данных лица для быстрой разблокировки</string>
+    <string name="sys_face_unlock_kw">разблокировка по лицу, данные лица, распознавание лица</string>
+
+    <string name="sys_bluetooth_unlock_title">Разблокировка с Bluetooth-устройством</string>
+    <string name="sys_bluetooth_unlock_sub">Разблокировка рядом с доверенным браслетом Xiaomi Band или часами</string>
+    <string name="sys_bluetooth_unlock_kw">разблокировка bluetooth, фитнес браслет, умные часы</string>
+
+    <string name="sys_privacy_title">Конфиденциальность</string>
+    <string name="sys_privacy_sub">Панель конфиденциальности, переключатели камеры/микрофона и реклама</string>
+    <string name="sys_privacy_kw">конфиденциальность, приватность, реклама, телеметрия</string>
+
+    <string name="sys_location_title">Местоположение (GPS)</string>
+    <string name="sys_location_sub">Переключатель GPS, поиск сетей и доступ приложений к геолокации</string>
+    <string name="sys_location_kw">местоположение, геолокация, gps, навигация</string>
+
+    <string name="sys_encryption_creds_title">Шифрование и учётные данные</string>
+    <string name="sys_encryption_creds_sub">Доверенные сертификаты CA, пользовательские сертификаты и шифрование</string>
+    <string name="sys_encryption_creds_kw">шифрование, учётные данные, сертификаты</string>
+
+    <string name="sys_trust_agents_title">Агенты доверия</string>
+    <string name="sys_trust_agents_sub">Управление Smart Lock и доверенными агентами безопасности</string>
+    <string name="sys_trust_agents_kw">агенты доверия, smart lock, доверенные агенты</string>
+
+    <string name="sys_emergency_sos_title">Безопасность и экстренные случаи SOS</string>
+    <string name="sys_emergency_sos_sub">Экстренные контакты, вызов SOS и медицинская информация</string>
+    <string name="sys_emergency_sos_kw">экстренный вызов, sos, медицинская карта, безопасность</string>
+
+    <string name="sys_find_device_title">Поиск устройства</string>
+    <string name="sys_find_device_sub">Удалённый поиск, блокировка или сброс потерянного телефона</string>
+    <string name="sys_find_device_kw">поиск устройства, найти телефон, утеря</string>
+
+    <!-- Battery -->
+    <string name="sys_battery_title">Батарея и производительность</string>
+    <string name="sys_battery_sub">Состояние батареи, график расхода и параметры питания</string>
+    <string name="sys_battery_kw">батарея, аккумулятор, питание, заряд</string>
+
+    <string name="sys_battery_saver_title">Экономия энергии</string>
+    <string name="sys_battery_saver_sub">Ограничение фоновой активности и эффектов для продления работы</string>
+    <string name="sys_battery_saver_kw">экономия энергии, энергосбережение, экономия батареи</string>
+
+    <string name="sys_ultra_battery_saver_title">Ультра экономия энергии</string>
+    <string name="sys_ultra_battery_saver_sub">Максимальное время ожидания с ограничением функций и приложений</string>
+    <string name="sys_ultra_battery_saver_kw">ультра экономия, максимальное энергосбережение</string>
+
+    <string name="sys_performance_mode_title">Режимы производительности</string>
+    <string name="sys_performance_mode_sub">Сбалансированный, Производительный и Энергосберегающий режимы</string>
+    <string name="sys_performance_mode_kw">режим производительности, сбалансированный, высокая производительность</string>
+
+    <string name="sys_battery_app_usage_title">Контроль активности приложений</string>
+    <string name="sys_battery_app_usage_sub">Настройка фоновых ограничений и оптимизации батареи по приложениям</string>
+    <string name="sys_battery_app_usage_kw">контроль активности, расход батареи, оптимизация батареи, без ограничений</string>
+
+    <string name="sys_optimized_charging_title">Оптимизированная зарядка</string>
+    <string name="sys_optimized_charging_sub">Защита батареи, лимит 80% и ускорение проводной зарядки</string>
+    <string name="sys_optimized_charging_kw">оптимизированная зарядка, защита батареи, быстрая зарядка</string>
+
+    <!-- Additional Settings & System -->
+    <string name="sys_additional_settings_title">Расширенные настройки</string>
+    <string name="sys_additional_settings_sub">Дата, языки, регион, жесты, расширение памяти и другое</string>
+    <string name="sys_additional_settings_kw">расширенные настройки, дополнительные настройки</string>
+
+    <string name="sys_date_title">Дата и время</string>
+    <string name="sys_date_sub">Автоматический часовой пояс, 24-часовой формат и двойные часы</string>
+    <string name="sys_date_kw">дата, время, часовой пояс, двойные часы</string>
+
+    <string name="sys_language_title">Язык и ввод</string>
+    <string name="sys_language_sub">Язык системы, языки приложений и синтез речи</string>
+    <string name="sys_language_kw">язык, языки, язык системы, синтез речи</string>
+
+    <string name="sys_keyboard_input_title">Клавиатура и способы ввода</string>
+    <string name="sys_keyboard_input_sub">Gboard, экранные клавиатуры, автозаполнение и проверка правописания</string>
+    <string name="sys_keyboard_input_kw">клавиатура, способы ввода, gboard, автозаполнение</string>
+
+    <string name="sys_region_title">Регион</string>
+    <string name="sys_region_sub">Выбор страны или региона для сервисов HyperOS</string>
+    <string name="sys_region_kw">регион, страна</string>
+
+    <string name="sys_accessibility_title">Специальные возможности</string>
+    <string name="sys_accessibility_sub">Зрение, слух, физическое взаимодействие и TalkBack</string>
+    <string name="sys_accessibility_kw">специальные возможности, talkback, увеличение</string>
+
+    <string name="sys_accessibility_vision_title">Спец. возможности · Зрение</string>
+    <string name="sys_accessibility_vision_sub">TalkBack, увеличение, коррекция цвета и высокий контраст</string>
+    <string name="sys_accessibility_vision_kw">зрение, talkback, инверсия цветов, увеличение экрана</string>
+
+    <string name="sys_accessibility_hearing_title">Спец. возможности · Слух</string>
+    <string name="sys_accessibility_hearing_sub">Субтитры в реальном времени, монозвук, баланс и слуховые аппараты</string>
+    <string name="sys_accessibility_hearing_kw">слух, субтитры, монозвук, слуховые аппараты</string>
+
+    <string name="sys_accessibility_physical_title">Спец. возможности · Управление</string>
+    <string name="sys_accessibility_physical_sub">Switch Access, задержка нажатия и завершение вызова кнопкой питания</string>
+    <string name="sys_accessibility_physical_kw">управление, задержка касания, switch access</string>
+
+    <string name="sys_one_handed_mode_title">Управление одной рукой</string>
+    <string name="sys_one_handed_mode_sub">Опустите экран вниз для удобного управления одной рукой</string>
+    <string name="sys_one_handed_mode_kw">одной рукой, режим одной руки, компактный экран</string>
+
+    <string name="sys_quick_ball_title">Сенсорный помощник</string>
+    <string name="sys_quick_ball_sub">Плавающее меню быстрого доступа с настраиваемыми действиями</string>
+    <string name="sys_quick_ball_kw">сенсорный помощник, плавающая кнопка, quick ball</string>
+
+    <string name="sys_floating_windows_title">Плавающие окна и Боковая панель</string>
+    <string name="sys_floating_windows_sub">Боковая панель, мини-окна и панель инструментов видео/игр</string>
+    <string name="sys_floating_windows_kw">плавающие окна, боковая панель, разделение экрана</string>
+
+    <string name="sys_memory_extension_title">Расширение памяти (Виртуальная ОЗУ)</string>
+    <string name="sys_memory_extension_sub">Использовать часть хранилища для увеличения оперативной памяти</string>
+    <string name="sys_memory_extension_kw">расширение памяти, виртуальная озу, добавить озу, ram</string>
+
+    <string name="sys_storage_title">Хранилище</string>
+    <string name="sys_storage_sub">Свободное место, приложения, фото, системные данные и память</string>
+    <string name="sys_storage_kw">хранилище, внутренняя память, свободное место</string>
+
+    <string name="sys_cleaner_title">Очистка</string>
+    <string name="sys_cleaner_sub">Удаление кэша, устаревших APK и остаточных файлов</string>
+    <string name="sys_cleaner_kw">очистка, очистить кэш, мусор, оптимизация памяти</string>
+
+    <string name="sys_backup_restore_title">Резервирование и восстановление</string>
+    <string name="sys_backup_restore_sub">Локальные копии, Xiaomi Cloud и резервное копирование Google One</string>
+    <string name="sys_backup_restore_kw">резервная копия, восстановление, бэкап, перенос данных</string>
+
+    <string name="sys_factory_reset_title">Сброс настроек</string>
+    <string name="sys_factory_reset_sub">Удалить все данные и вернуть телефон к заводским настройкам</string>
+    <string name="sys_factory_reset_kw">сброс настроек, сброс до заводских, стереть все данные, форматирование</string>
+
+    <string name="sys_developer_title">Для разработчиков</string>
+    <string name="sys_developer_sub">Отладка по USB, масштаб анимации, минимальная ширина DPI и GPU</string>
+    <string name="sys_developer_kw">для разработчиков, отладка usb, adb, dpi, анимация</string>
+
+    <string name="sys_about_title">О телефоне</string>
+    <string name="sys_about_sub">Версия HyperOS, имя устройства, память, ОЗУ и характеристики</string>
+    <string name="sys_about_kw">о телефоне, информация об устройстве, характеристики, версия, imei</string>
+
+    <string name="sys_updater_title">Обновление системы</string>
+    <string name="sys_updater_sub">Проверка обновлений HyperOS и патчей безопасности Android</string>
+    <string name="sys_updater_kw">обновление системы, обновление по, прошивка, патч безопасности</string>
+
+    <string name="sys_security_status_title">Статус безопасности и Google Play</string>
+    <string name="sys_security_status_sub">Google Play Защита, обновление системы Play и дата патча</string>
+    <string name="sys_security_status_kw">статус безопасности, play защита, обновление системы play</string>
+
+    <string name="sys_accounts_title">Аккаунты и синхронизация</string>
+    <string name="sys_accounts_sub">Xiaomi Аккаунт, аккаунты Google, облачная синхронизация</string>
+    <string name="sys_accounts_kw">аккаунты, синхронизация, xiaomi аккаунт, google аккаунт</string>
+
+    <string name="sys_all_settings_title">Общие настройки системы</string>
+    <string name="sys_all_settings_sub">Открыть главный экран системных настроек</string>
+    <string name="sys_all_settings_kw">настройки, параметры, конфигурация системы</string>
+</resources>

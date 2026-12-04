@@ -80,7 +80,6 @@ import com.example.ui.components.CategoryFilterRow
 import com.example.ui.components.ContactResultRow
 import com.example.ui.components.DialNumberCard
 import com.example.ui.components.FileResultRow
-import com.example.ui.components.HyperOsShortcutTile
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.SourcesAndHyperOsSheet
 import com.example.ui.components.SpotlightSearchBar
@@ -326,7 +325,8 @@ fun SpotlightScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (uiState.isQueryEmpty && uiState.selectedCategory == SearchCategory.ALL) {
-                        // ZERO-QUERY HUB ("Centro de Acceso Rápido")
+                        // Clean Spotlight zero-query state: show only recent searches if present,
+                        // leaving the blurred wallpaper uncluttered underneath.
                         if (uiState.recentQueries.isNotEmpty()) {
                             item(key = "recents_header") {
                                 SectionHeader(
@@ -387,65 +387,6 @@ fun SpotlightScreen(
                                         }
                                     }
                                 }
-                            }
-                        }
-
-                        // HyperOS Bento Shortcuts
-                        item(key = "hyperos_shortcuts_header") {
-                            SectionHeader(
-                                title = stringResource(R.string.section_hyperos_shortcuts),
-                                accentColor = AccentSystem
-                            )
-                        }
-                        val shortcutPairs = uiState.featuredSystemSettings.chunked(2)
-                        items(shortcutPairs, key = { pair -> pair.joinToString("_") { it.id } }) { pair ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                pair.forEach { setting ->
-                                    HyperOsShortcutTile(
-                                        entry = setting,
-                                        onClick = { onOpenSystemSetting(setting) },
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
-                                if (pair.size == 1) {
-                                    Spacer(modifier = Modifier.weight(1f))
-                                }
-                            }
-                        }
-
-                        // Sources Onboarding Cards when Contacts or Folders are not yet linked
-                        if (!uiState.hasContactsPermission || uiState.indexedFolders.isEmpty()) {
-                            item(key = "sources_setup_header") {
-                                SectionHeader(
-                                    title = stringResource(R.string.section_expand_sources),
-                                    accentColor = AccentFiles
-                                )
-                            }
-                        }
-                        if (!uiState.hasContactsPermission) {
-                            item(key = "setup_contacts_card") {
-                                SourcePromptCard(
-                                    icon = Icons.Rounded.Contacts,
-                                    accent = AccentContacts,
-                                    title = stringResource(R.string.prompt_contacts_title),
-                                    description = stringResource(R.string.prompt_contacts_desc),
-                                    buttonLabel = stringResource(R.string.action_allow),
-                                    onClick = onRequestContactsPermission,
-                                    testTag = "enable_contacts_card_btn"
-                                )
-                            }
-                        }
-                        if (uiState.indexedFolders.isEmpty()) {
-                            item(key = "setup_files_card") {
-                                FilesSourcePromptCard(
-                                    onPickFiles = onPickSingleFileClick,
-                                    onLinkFolder = onLinkFolderClick,
-                                    testTagPrimary = "pick_files_card_btn",
-                                    testTagSecondary = "link_folder_card_btn"
-                                )
                             }
                         }
                     } else {

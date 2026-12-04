@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_tag_connectivity">接続</string>
+    <string name="sys_tag_display">ディスプレイ</string>
+    <string name="sys_tag_audio">サウンド</string>
+    <string name="sys_tag_notifications">通知</string>
+    <string name="sys_tag_home">ホーム画面</string>
+    <string name="sys_tag_power">バッテリー</string>
+    <string name="sys_tag_system">システム</string>
+    <string name="sys_tag_apps">アプリ</string>
+    <string name="sys_tag_security">セキュリティ</string>
+    <string name="sys_tag_privacy">プライバシー</string>
+    <string name="sys_tag_accounts">アカウント</string>
+    <string name="sys_tag_advanced">追加設定</string>
+
+    <!-- Apps -->
+    <string name="sys_apps_hub_title">アプリ</string>
+    <string name="sys_apps_hub_sub">アプリ設定、権限、デフォルトアプリ、デュアルアプリ</string>
+    <string name="sys_apps_hub_kw">アプリ, アプリケーション, ソフトウェア</string>
+
+    <string name="sys_apps_title">アプリを管理</string>
+    <string name="sys_apps_sub">インストール済みアプリ、キャッシュ削除、強制停止、アンインストール</string>
+    <string name="sys_apps_kw">アプリ管理, インストール済み, キャッシュ削除, 強制停止, アンインストール</string>
+
+    <string name="sys_apps_default_title">デフォルトアプリ</string>
+    <string name="sys_apps_default_sub">ブラウザ、ランチャー、電話、SMS、ギャラリー、アシスタントの既定設定</string>
+    <string name="sys_apps_default_kw">デフォルトアプリ, 既定のアプリ, 標準アプリ, リンクを開く</string>
+
+    <string name="sys_apps_default_browser_title">デフォルトのブラウザ</string>
+    <string name="sys_apps_default_browser_sub">Web リンクを開く標準ブラウザを選択</string>
+    <string name="sys_apps_default_browser_kw">デフォルトブラウザ, ブラウザアプリ, ウェブ</string>
+
+    <string name="sys_apps_default_launcher_title">デフォルトのランチャー</string>
+    <string name="sys_apps_default_launcher_sub">標準のホーム画面ランチャーを選択</string>
+    <string name="sys_apps_default_launcher_kw">デフォルトランチャー, ホームアプリ, システムランチャー</string>
+
+    <string name="sys_apps_default_phone_title">デフォルトの電話アプリ</string>
+    <string name="sys_apps_default_phone_sub">通話や発信者番号表示に使う標準アプリを選択</string>
+    <string name="sys_apps_default_phone_kw">デフォルト電話, 通話アプリ, ダイヤラー</string>
+
+    <string name="sys_apps_default_sms_title">デフォルトの SMS アプリ</string>
+    <string name="sys_apps_default_sms_sub">テキストメッセージ送受信の標準アプリを選択</string>
+    <string name="sys_apps_default_sms_kw">デフォルトsms, メッセージアプリ, ショートメッセージ</string>
+
+    <string name="sys_apps_default_gallery_title">デフォルトのギャラリー</string>
+    <string name="sys_apps_default_gallery_sub">写真や画像を開く標準アプリを選択</string>
+    <string name="sys_apps_default_gallery_kw">デフォルトギャラリー, 写真アプリ, 画像ビューアー</string>
+
+    <string name="sys_apps_default_music_title">デフォルトの音楽アプリ</string>
+    <string name="sys_apps_default_music_sub">標準のオーディオ・音楽プレーヤーを選択</string>
+    <string name="sys_apps_default_music_kw">デフォルト音楽, 音楽プレーヤー, オーディオ</string>
+
+    <string name="sys_apps_default_email_title">デフォルトのメールアプリ</string>
+    <string name="sys_apps_default_email_sub">メールリンクに使う標準メールクライアントを選択</string>
+    <string name="sys_apps_default_email_kw">デフォルトメール, メールアプリ, 受信トレイ</string>
+
+    <string name="sys_assistant_title">デフォルトのデジタルアシスタント</string>
+    <string name="sys_assistant_sub">HyperSearch を電源ボタンやアシスタントジェスチャーに割り当て</string>
+    <string name="sys_assistant_kw">デジタルアシスタント, 音声アシスタント, 電源ボタン</string>
+
+    <string name="sys_apps_open_links_title">リンクを開く</string>
+    <string name="sys_apps_open_links_sub">対応する Web URL をアプリ内で開く設定</string>
+    <string name="sys_apps_open_links_kw">リンクを開く, デフォルトで開く, アプリリンク</string>
+
+    <string name="sys_apps_dual_title">デュアルアプリ</string>
+    <string name="sys_apps_dual_sub">LINE や WhatsApp などの SNS を 2 アカウント同時利用</string>
+    <string name="sys_apps_dual_kw">デュアルアプリ, アプリ複製, クローンアプリ, 別アカウント</string>
+
+    <string name="sys_apps_permissions_title">権限</string>
+    <string name="sys_apps_permissions_sub">HyperOS 権限、自動起動、バックグラウンドアクセスを管理</string>
+    <string name="sys_apps_permissions_kw">権限, アクセス許可, バックグラウンド</string>
+
+    <string name="sys_apps_app_permissions_title">アプリの権限</string>
+    <string name="sys_apps_app_permissions_sub">カメラ、マイク、位置情報、連絡先、ファイルへのアクセスを確認</string>
+    <string name="sys_apps_app_permissions_kw">アプリ権限, カメラ権限, マイク権限, 位置情報権限</string>
+
+    <string name="sys_apps_autostart_title">バックグラウンド自動起動</string>
+    <string name="sys_apps_autostart_sub">アプリのバックグラウンド自動起動を許可または制限</string>
+    <string name="sys_apps_autostart_kw">自動起動, バックグラウンド起動, スタートアップ</string>
+
+    <string name="sys_apps_lock_title">アプリロック</string>
+    <string name="sys_apps_lock_sub">指紋、顔認証、パターンで個別アプリを保護</string>
+    <string name="sys_apps_lock_kw">アプリロック, アプリをロック, 非表示アプリ</string>
+
+    <string name="sys_apps_uninstall_system_title">システムアプリのアンインストール</string>
+    <string name="sys_apps_uninstall_system_sub">削除可能なプリインストールアプリを削除・復元</string>
+    <string name="sys_apps_uninstall_system_kw">システムアプリ削除, プリインストール削除, 復元</string>
+
+    <string name="sys_apps_special_access_title">特別なアプリアクセス</string>
+    <string name="sys_apps_special_access_sub">他のアプリの上に重ねて表示、使用状況アクセス、不明なアプリ</string>
+    <string name="sys_apps_special_access_kw">特別なアクセス, 重ねて表示, 使用状況へのアクセス, 不明なソース</string>
+
+    <!-- Connectivity -->
+    <string name="sys_wifi_title">Wi-Fi</string>
+    <string name="sys_wifi_sub">ワイヤレスネットワークへの接続と保存済み Wi-Fi の管理</string>
+    <string name="sys_wifi_kw">ワイファイ, 無線lan, インターネット, ネットワーク</string>
+
+    <string name="sys_wifi_additional_title">Wi-Fi 追加設定</string>
+    <string name="sys_wifi_additional_sub">保存済みネットワーク、MAC アドレス、IP 設定、証明書</string>
+    <string name="sys_wifi_additional_kw">wifi追加設定, 保存済みネットワーク, macアドレス, 証明書</string>
+
+    <string name="sys_wifi_assistant_title">Wi-Fi アシスタント</string>
+    <string name="sys_wifi_assistant_sub">最適ネットワーク自動選択、デュアル Wi-Fi 高速化、トラフィックモード</string>
+    <string name="sys_wifi_assistant_kw">wifiアシスタント, デュアルwifi, 通信高速化</string>
+
+    <string name="sys_bluetooth_title">Bluetooth</string>
+    <string name="sys_bluetooth_sub">イヤホン、スピーカー、Xiaomi Smart Hub、ウェアラブルをペアリング</string>
+    <string name="sys_bluetooth_kw">ブルートゥース, イヤホン, スピーカー, ペアリング</string>
+
+    <string name="sys_mobile_title">モバイルネットワークと SIM カード</string>
+    <string name="sys_mobile_sub">5G/4G 通信、ローミング、APN、優先ネットワーク設定</string>
+    <string name="sys_mobile_kw">モバイルネットワーク, simカード, モバイルデータ, 5g, ローミング, apn</string>
+
+    <string name="sys_dual_sim_title">デュアル SIM 設定</string>
+    <string name="sys_dual_sim_sub">通話・データ用の既定 SIM、VoLTE、eSIM</string>
+    <string name="sys_dual_sim_kw">デュアルsim, esim, 優先sim, volte</string>
+
+    <string name="sys_hotspot_title">ポータブルホットスポット</string>
+    <string name="sys_hotspot_sub">Wi-Fi テザリング、USB テザリング、Bluetooth テザリング</string>
+    <string name="sys_hotspot_kw">ホットスポット, テザリング, インターネット共有</string>
+
+    <string name="sys_vpn_title">VPN</string>
+    <string name="sys_vpn_sub">VPN プロファイルと常時暗号化接続を設定</string>
+    <string name="sys_vpn_kw">vpn, 仮想プライベートネットワーク, プロキシ</string>
+
+    <string name="sys_private_dns_title">プライベート DNS</string>
+    <string name="sys_private_dns_sub">DNS over TLS ホスト名（AdGuard や Cloudflare など）</string>
+    <string name="sys_private_dns_kw">プライベートdns, 暗号化dns, dnsホスト名</string>
+
+    <string name="sys_nfc_title">NFC</string>
+    <string name="sys_nfc_sub">NFC チップを有効にしてタグ読み取りやタッチ共有を利用</string>
+    <string name="sys_nfc_kw">nfc, おサイフ, タグ読み取り</string>
+
+    <string name="sys_nfc_payment_title">非接触型決済</string>
+    <string name="sys_nfc_payment_sub">タッチ決済に使う標準ウォレットアプリを選択</string>
+    <string name="sys_nfc_payment_kw">非接触決済, タッチ決済, ウォレット, nfc決済</string>
+
+    <string name="sys_cast_title">キャストとワイヤレスディスプレイ</string>
+    <string name="sys_cast_sub">テレビへの画面投影、Miracast、HyperOS 相互接続</string>
+    <string name="sys_cast_kw">キャスト, 画面ミラーリング, ワイヤレスディスプレイ, テレビ投影</string>
+
+    <string name="sys_android_auto_title">Android Auto</string>
+    <string name="sys_android_auto_sub">対応する車載ディスプレイにスマートフォンを接続</string>
+    <string name="sys_android_auto_kw">android auto, 車載ディスプレイ, ドライブ</string>
+
+    <string name="sys_printing_title">印刷</string>
+    <string name="sys_printing_sub">ワイヤレス印刷サービスと接続済みプリンターを管理</string>
+    <string name="sys_printing_kw">印刷, プリンター, プリントサービス</string>
+
+    <string name="sys_data_usage_title">データ使用量</string>
+    <string name="sys_data_usage_sub">モバイル・Wi-Fi 通信量、上限設定、バックグラウンド通信を管理</string>
+    <string name="sys_data_usage_kw">データ使用量, 通信量, データ上限, ギガ</string>
+
+    <string name="sys_airplane_mode_title">機内モード</string>
+    <string name="sys_airplane_mode_sub">モバイル通信、Wi-Fi、無線機能をオフにする</string>
+    <string name="sys_airplane_mode_kw">機内モード, オフライン</string>
+
+    <!-- Display -->
+    <string name="sys_display_title">ディスプレイと明るさ</string>
+    <string name="sys_display_sub">明るさ、ダークモード、配色、リフレッシュレート、スリープ</string>
+    <string name="sys_display_kw">ディスプレイ, 画面, 明るさ</string>
+
+    <string name="sys_auto_brightness_title">明るさの自動調整</string>
+    <string name="sys_auto_brightness_sub">自動輝度調整とサンライトモード</string>
+    <string name="sys_auto_brightness_kw">自動明るさ, 輝度自動調整, サンライトモード</string>
+
+    <string name="sys_dark_mode_title">ダークモード</string>
+    <string name="sys_dark_mode_sub">システム画面と対応アプリをダークテーマに切り替え</string>
+    <string name="sys_dark_mode_kw">ダークモード, ダークテーマ, ナイトモード</string>
+
+    <string name="sys_dark_mode_schedule_title">ダークモードのスケジュール</string>
+    <string name="sys_dark_mode_schedule_sub">日没から日の出まで自動でダークモードを有効化</string>
+    <string name="sys_dark_mode_schedule_kw">ダークモードスケジュール, 自動ダークモード, 日没, 日の出</string>
+
+    <string name="sys_refresh_rate_title">リフレッシュレート (60Hz / 120Hz)</string>
+    <string name="sys_refresh_rate_sub">滑らかな高リフレッシュレートまたは省電力 60Hz を選択</string>
+    <string name="sys_refresh_rate_kw">リフレッシュレート, 画面hz, フレームレート, 滑らか</string>
+
+    <string name="sys_color_scheme_title">色彩と色温度</string>
+    <string name="sys_color_scheme_sub">鮮やか、彩度、オリジナルカラー Pro、色温度バランス</string>
+    <string name="sys_color_scheme_kw">色彩, 色温度, 画面カラー</string>
+
+    <string name="sys_reading_mode_title">読書モード</string>
+    <string name="sys_reading_mode_sub">ブルーライトを軽減し目に優しい紙質感モードを適用</string>
+    <string name="sys_reading_mode_kw">読書モード, ブルーライトカット, 夜間モード, 目の保護</string>
+
+    <string name="sys_aod_title">常時オンディスプレイ (AOD)</string>
+    <string name="sys_aod_sub">スリープ画面に表示する時計スタイルや署名を設定</string>
+    <string name="sys_aod_kw">常時オンディスプレイ, 常時点灯, aod, 時計表示</string>
+
+    <string name="sys_aod_notif_effect_title">通知エフェクト</string>
+    <string name="sys_aod_notif_effect_sub">通知受信時のエッジライトアニメーションと画面点灯</string>
+    <string name="sys_aod_notif_effect_kw">通知エフェクト, エッジライト, 画面点灯</string>
+
+    <string name="sys_text_size_title">文字サイズとフォント</string>
+    <string name="sys_text_size_sub">システムフォントのサイズ、太さ、表示倍率を調整</string>
+    <string name="sys_text_size_kw">文字サイズ, フォントサイズ, 表示サイズ</string>
+
+    <string name="sys_auto_rotate_title">画面の自動回転</string>
+    <string name="sys_auto_rotate_sub">縦向きと横向きを自動で切り替え</string>
+    <string name="sys_auto_rotate_kw">自動回転, 画面回転, 横画面, 縦画面</string>
+
+    <!-- Sound -->
+    <string name="sys_sound_title">サウンドとバイブレーション</string>
+    <string name="sys_sound_sub">音量、サイレントモード、触覚フィードバック、サウンド効果</string>
+    <string name="sys_sound_kw">サウンド, 音, バイブレーション, 振動</string>
+
+    <string name="sys_volume_title">音量</string>
+    <string name="sys_volume_sub">メディア、着信音、アラーム、通話の音量を調整</string>
+    <string name="sys_volume_kw">音量, メディア音量, アラーム音量, 着信音量</string>
+
+    <string name="sys_dnd_silent_title">サイレント・DND (おやすみモード)</string>
+    <string name="sys_dnd_silent_sub">着信と通知を消音し、スケジュールや例外を設定</string>
+    <string name="sys_dnd_silent_kw">サイレントモード, ミュート, 通知オフ, マナーモード, dnd</string>
+
+    <string name="sys_sound_effects_title">サウンド効果と Dolby Atmos</string>
+    <string name="sys_sound_effects_sub">Dolby Atmos、グラフィックイコライザー、イヤホン最適化</string>
+    <string name="sys_sound_effects_kw">サウンド効果, ドルビーアトモス, イコライザー, 低音</string>
+
+    <string name="sys_haptics_title">触覚フィードバックと振動</string>
+    <string name="sys_haptics_sub">タップ時の振動と触覚フィードバックの強度を調整</string>
+    <string name="sys_haptics_kw">触覚フィードバック, タッチ振動, バイブ強度</string>
+
+    <string name="sys_ringtones_title">着信音と通知音</string>
+    <string name="sys_ringtones_sub">着信音、アラーム音、通知サウンドをカスタマイズ</string>
+    <string name="sys_ringtones_kw">着信音, 通知音, アラーム音</string>
+
+    <string name="sys_sound_assistant_title">サウンドアシスタント</string>
+    <string name="sys_sound_assistant_sub">アプリごとの音量調整と複数オーディオの同時再生</string>
+    <string name="sys_sound_assistant_kw">サウンドアシスタント, アプリ別音量, マルチオーディオ</string>
+
+    <!-- Notifications -->
+    <string name="sys_notifications_title">通知とコントロールセンター</string>
+    <string name="sys_notifications_sub">アプリ通知、フローティング通知、バッジ、コントロールセンター</string>
+    <string name="sys_notifications_kw">通知, コントロールセンター, バッジ, フローティング通知</string>
+
+    <string name="sys_app_notifications_title">アプリ通知</string>
+    <string name="sys_app_notifications_sub">アプリごとの通知チャンネルをオンまたはミュート</string>
+    <string name="sys_app_notifications_kw">アプリ通知, 通知ミュート, 通知設定</string>
+
+    <string name="sys_control_center_style_title">コントロールセンタースタイル</string>
+    <string name="sys_control_center_style_sub">コントロールセンターのレイアウトとスマートホームカード</string>
+    <string name="sys_control_center_style_kw">コントロールセンタースタイル, クイック設定, スマートホーム</string>
+
+    <string name="sys_lock_screen_notif_title">ロック画面の通知</string>
+    <string name="sys_lock_screen_notif_sub">プライベートな通知内容の表示または非表示を設定</string>
+    <string name="sys_lock_screen_notif_kw">ロック画面通知, 内容非表示, プライバシー通知</string>
+
+    <string name="sys_status_bar_title">ステータスバー</string>
+    <string name="sys_status_bar_sub">通信速度、バッテリー残量％、通知アイコン、ノッチ非表示</string>
+    <string name="sys_status_bar_kw">ステータスバー, 通信速度, バッテリー残量, ノッチ非表示</string>
+
+    <string name="sys_notif_history_title">通知履歴</string>
+    <string name="sys_notif_history_sub">最近消去またはスヌーズした通知を確認</string>
+    <string name="sys_notif_history_kw">通知履歴, 過去の通知, 通知ログ</string>
+
+    <!-- Home screen -->
+    <string name="sys_home_screen_title">ホーム画面</string>
+    <string name="sys_home_screen_sub">クラシック・アプリドロワー切替、アニメーション、レイアウト</string>
+    <string name="sys_home_screen_kw">ホーム画面, アプリドロワー, ランチャー設定</string>
+
+    <string name="sys_home_app_vault_title">App Vault と -1 画面</string>
+    <string name="sys_home_app_vault_sub">Xiaomi App Vault、Google Discover、オフを切り替え</string>
+    <string name="sys_home_app_vault_kw">app vault, google discover, マイナス1画面, ウィジェット</string>
+
+    <string name="sys_home_icon_size_title">アイコンサイズ</string>
+    <string name="sys_home_icon_size_sub">ホーム画面アイコンのサイズと背景色を調整</string>
+    <string name="sys_home_icon_size_kw">アイコンサイズ, アプリアイコン, アイコンスタイル</string>
+
+    <string name="sys_home_layout_grid_title">ホーム画面のレイアウト</string>
+    <string name="sys_home_layout_grid_sub">アイコンの行列数 (4x6、5x6) やレイアウト固定を設定</string>
+    <string name="sys_home_layout_grid_kw">ホーム画面レイアウト, グリッド, レイアウト固定</string>
+
+    <string name="sys_system_navigation_title">システムナビゲーション</string>
+    <string name="sys_system_navigation_sub">フルスクリーンジェスチャーとナビゲーションボタンを切り替え</string>
+    <string name="sys_system_navigation_kw">システムナビゲーション, ジェスチャー操作, ナビゲーションボタン</string>
+
+    <string name="sys_wallpaper_title">壁紙とパーソナライズ</string>
+    <string name="sys_wallpaper_sub">ロック画面・ホーム画面の壁紙とテーマ</string>
+    <string name="sys_wallpaper_kw">壁紙, テーマ, パーソナライズ</string>
+
+    <string name="sys_lock_screen_title">ロック画面</string>
+    <string name="sys_lock_screen_sub">スリープ時間、ダブルタップで起動、持ち上げてスリープ解除</string>
+    <string name="sys_lock_screen_kw">ロック画面, スリープ時間, ダブルタップ, 持ち上げて起動</string>
+
+    <!-- Security & Privacy -->
+    <string name="sys_security_title">パスワードとセキュリティ</string>
+    <string name="sys_security_sub">画面ロック、指紋、顔認証、デバイス保護</string>
+    <string name="sys_security_kw">パスワード, セキュリティ, 画面ロック</string>
+
+    <string name="sys_screen_lock_title">画面ロック (PIN / パターン)</string>
+    <string name="sys_screen_lock_sub">PIN、パターン、英数字パスワードの設定・変更</string>
+    <string name="sys_screen_lock_kw">画面ロック, pin, パターン, パスワード</string>
+
+    <string name="sys_biometrics_title">指紋認証</string>
+    <string name="sys_biometrics_sub">指紋の登録、ロック解除アニメーション、生体認証</string>
+    <string name="sys_biometrics_kw">指紋認証, 生体認証, 指紋登録</string>
+
+    <string name="sys_face_unlock_title">顔認証</string>
+    <string name="sys_face_unlock_sub">顔データを登録して素早く画面とアプリを解除</string>
+    <string name="sys_face_unlock_kw">顔認証, 顔データ, フェイスアンロック</string>
+
+    <string name="sys_bluetooth_unlock_title">Bluetooth デバイスでロック解除</string>
+    <string name="sys_bluetooth_unlock_sub">信頼できる Xiaomi Band やスマートウォッチの近くで解除</string>
+    <string name="sys_bluetooth_unlock_kw">bluetoothロック解除, スマートバンド, スマートウォッチ</string>
+
+    <string name="sys_privacy_title">プライバシー</string>
+    <string name="sys_privacy_sub">プライバシーダッシュボード、カメラ/マイク切替、広告設定</string>
+    <string name="sys_privacy_kw">プライバシー, ダッシュボード, 広告設定</string>
+
+    <string name="sys_location_title">位置情報 (GPS)</string>
+    <string name="sys_location_sub">GPS オン/オフ、Wi-Fi/Bluetooth スキャン、アプリの位置情報権限</string>
+    <string name="sys_location_kw">位置情報, gps, マップ</string>
+
+    <string name="sys_encryption_creds_title">暗号化と認証情報</string>
+    <string name="sys_encryption_creds_sub">信頼できる CA 証明書、ユーザー認証情報、ストレージ暗号化</string>
+    <string name="sys_encryption_creds_kw">暗号化, 認証情報, 証明書, ca証明書</string>
+
+    <string name="sys_trust_agents_title">信頼エージェント</string>
+    <string name="sys_trust_agents_sub">Extend Unlock と信頼できるセキュリティエージェントを管理</string>
+    <string name="sys_trust_agents_kw">信頼エージェント, スマートロック, extend unlock</string>
+
+    <string name="sys_emergency_sos_title">安全性と緊急情報 SOS</string>
+    <string name="sys_emergency_sos_sub">緊急連絡先、緊急 SOS 発信、医療情報</string>
+    <string name="sys_emergency_sos_kw">緊急sos, 安全性, 医療情報, 緊急速報</string>
+
+    <string name="sys_find_device_title">デバイスを探す</string>
+    <string name="sys_find_device_sub">紛失した端末をリモートで検索・ロック・消去</string>
+    <string name="sys_find_device_kw">デバイスを探す, スマホを探す, 紛失ロック</string>
+
+    <!-- Battery -->
+    <string name="sys_battery_title">バッテリーとパフォーマンス</string>
+    <string name="sys_battery_sub">バッテリーの状態、消費グラフ、電源設定</string>
+    <string name="sys_battery_kw">バッテリー, 電池, 充電, 消費電力</string>
+
+    <string name="sys_battery_saver_title">バッテリーセーバー</string>
+    <string name="sys_battery_saver_sub">バックグラウンド動作を抑えてバッテリー持続時間を延長</string>
+    <string name="sys_battery_saver_kw">バッテリーセーバー, 省電力モード, 節電</string>
+
+    <string name="sys_ultra_battery_saver_title">ウルトラバッテリーセーバー</string>
+    <string name="sys_ultra_battery_saver_sub">最小限の機能とアプリのみに制限し待機時間を最大化</string>
+    <string name="sys_ultra_battery_saver_kw">ウルトラバッテリーセーバー, 超省電力, 極限節電</string>
+
+    <string name="sys_performance_mode_title">パフォーマンスモード</string>
+    <string name="sys_performance_mode_sub">バランス、パフォーマンス、省電力モードを切り替え</string>
+    <string name="sys_performance_mode_kw">パフォーマンスモード, バランスモード, 高性能</string>
+
+    <string name="sys_battery_app_usage_title">アプリ別のバッテリー使用量</string>
+    <string name="sys_battery_app_usage_sub">アプリごとのバックグラウンド制限と最適化を管理</string>
+    <string name="sys_battery_app_usage_kw">アプリ別バッテリー, バッテリー最適化, 制限なし</string>
+
+    <string name="sys_optimized_charging_title">最適化された充電</string>
+    <string name="sys_optimized_charging_sub">バッテリー保護、80% 充電上限、有線急速充電</string>
+    <string name="sys_optimized_charging_kw">最適化充電, バッテリー保護, 急速充電</string>
+
+    <!-- Additional Settings & System -->
+    <string name="sys_additional_settings_title">追加設定</string>
+    <string name="sys_additional_settings_sub">日付、言語、地域、ジェスチャー、メモリ増設など</string>
+    <string name="sys_additional_settings_kw">追加設定, 拡張設定, システムツール</string>
+
+    <string name="sys_date_title">日付と時刻</string>
+    <string name="sys_date_sub">自動タイムゾーン、24 時間表示、デュアルクロック</string>
+    <string name="sys_date_kw">日付, 時刻, タイムゾーン, 24時間表示, デュアルクロック</string>
+
+    <string name="sys_language_title">言語と入力</string>
+    <string name="sys_language_sub">システム言語、アプリごとの言語、テキスト読み上げ</string>
+    <string name="sys_language_kw">言語, システム言語, テキスト読み上げ</string>
+
+    <string name="sys_keyboard_input_title">キーボードと入力方式</string>
+    <string name="sys_keyboard_input_sub">Gboard、画面キーボード、自動入力、スペルチェックを管理</string>
+    <string name="sys_keyboard_input_kw">キーボード, 入力方式, gboard, 自動入力</string>
+
+    <string name="sys_region_title">地域</string>
+    <string name="sys_region_sub">HyperOS サービスに適用する国・地域を選択</string>
+    <string name="sys_region_kw">地域, 国設定</string>
+
+    <string name="sys_accessibility_title">ユーザー補助</string>
+    <string name="sys_accessibility_sub">視覚、聴覚、操作補助、TalkBack</string>
+    <string name="sys_accessibility_kw">ユーザー補助, アクセシビリティ, talkback, 拡大</string>
+
+    <string name="sys_accessibility_vision_title">ユーザー補助 · 視覚</string>
+    <string name="sys_accessibility_vision_sub">TalkBack、拡大鏡、色補正、高コントラスト文字</string>
+    <string name="sys_accessibility_vision_kw">視覚補助, 色反転, 拡大鏡, 色補正</string>
+
+    <string name="sys_accessibility_hearing_title">ユーザー補助 · 聴覚</string>
+    <string name="sys_accessibility_hearing_sub">自動字幕起こし、モノラル音声、音量バランス、補聴器</string>
+    <string name="sys_accessibility_hearing_kw">聴覚補助, 字幕, モノラル音声, 補聴器</string>
+
+    <string name="sys_accessibility_physical_title">ユーザー補助 · 操作</string>
+    <string name="sys_accessibility_physical_sub">スイッチアクセス、押し続ける時間、電源ボタンで通話終了</string>
+    <string name="sys_accessibility_physical_kw">操作補助, スイッチアクセス, 長押し遅延</string>
+
+    <string name="sys_one_handed_mode_title">片手モード</string>
+    <string name="sys_one_handed_mode_sub">画面を下に引き下げて片手で届きやすく操作</string>
+    <string name="sys_one_handed_mode_kw">片手モード, 片手操作, コンパクト画面</string>
+
+    <string name="sys_quick_ball_title">クイックボール</string>
+    <string name="sys_quick_ball_sub">カスタマイズ可能なフローティングショートカットメニュー</string>
+    <string name="sys_quick_ball_kw">クイックボール, フローティングボール, 補助メニュー</string>
+
+    <string name="sys_floating_windows_title">フローティングウィンドウとサイドバー</string>
+    <string name="sys_floating_windows_sub">サイドバー、小窓アプリ、動画・ゲームツールボックス</string>
+    <string name="sys_floating_windows_kw">フローティングウィンドウ, サイドバー, 分割画面, マルチウィンドウ</string>
+
+    <string name="sys_memory_extension_title">メモリ増設 (仮想 RAM)</string>
+    <string name="sys_memory_extension_sub">ストレージ領域を割り当てて仮想 RAM を拡張</string>
+    <string name="sys_memory_extension_kw">メモリ増設, 仮想ram, メモリ拡張</string>
+
+    <string name="sys_storage_title">ストレージ</string>
+    <string name="sys_storage_sub">空き容量、アプリ、写真、システムデータ、メモリ使用量</string>
+    <string name="sys_storage_kw">ストレージ, 内部ストレージ, 空き容量, 容量確認</string>
+
+    <string name="sys_cleaner_title">クリーナー</string>
+    <string name="sys_cleaner_sub">キャッシュファイル、不要な APK、残留データを削除</string>
+    <string name="sys_cleaner_kw">クリーナー, キャッシュ削除, ジャンク削除, 掃除</string>
+
+    <string name="sys_backup_restore_title">バックアップと復元</string>
+    <string name="sys_backup_restore_sub">ローカルバックアップ、Xiaomi Cloud、Google One バックアップ</string>
+    <string name="sys_backup_restore_kw">バックアップ, 復元, クラウドバックアップ, データ移行</string>
+
+    <string name="sys_factory_reset_title">データの初期化 (ファクトリーリセット)</string>
+    <string name="sys_factory_reset_sub">すべてのデータを消去し工場出荷状態に戻す</string>
+    <string name="sys_factory_reset_kw">初期化, ファクトリーリセット, 全データ消去</string>
+
+    <string name="sys_developer_title">開発者向けオプション</string>
+    <string name="sys_developer_sub">USB デバッグ、アニメーション倍率、最小幅 DPI、GPU</string>
+    <string name="sys_developer_kw">開発者オプション, usbデバッグ, adb, dpi, アニメーション</string>
+
+    <string name="sys_about_title">デバイス情報</string>
+    <string name="sys_about_sub">HyperOS バージョン、デバイス名、ストレージ、RAM、詳細仕様</string>
+    <string name="sys_about_kw">デバイス情報, 端末情報, スペック, バージョン, imei</string>
+
+    <string name="sys_updater_title">システムアップデート</string>
+    <string name="sys_updater_sub">HyperOS アップデートと Android セキュリティパッチを確認</string>
+    <string name="sys_updater_kw">システムアップデート, ソフトウェア更新, ota, セキュリティパッチ</string>
+
+    <string name="sys_security_status_title">セキュリティステータスと Google Play</string>
+    <string name="sys_security_status_sub">Google Play プロテクト、Play システムアップデート、パッチ日付</string>
+    <string name="sys_security_status_kw">セキュリティステータス, playプロテクト, playシステムアップデート</string>
+
+    <string name="sys_accounts_title">アカウントと同期</string>
+    <string name="sys_accounts_sub">Xiaomi アカウント、Google アカウント、クラウド同期、自動入力</string>
+    <string name="sys_accounts_kw">アカウント, 同期, xiaomiアカウント, googleアカウント</string>
+
+    <string name="sys_all_settings_title">システム設定トップ</string>
+    <string name="sys_all_settings_sub">設定アプリのメイン画面を開く</string>
+    <string name="sys_all_settings_kw">設定, システム設定, 環境設定</string>
+</resources>

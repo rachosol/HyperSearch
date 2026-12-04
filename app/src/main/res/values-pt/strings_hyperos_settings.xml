@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_tag_connectivity">Conectividade</string>
+    <string name="sys_tag_display">Tela</string>
+    <string name="sys_tag_audio">Áudio</string>
+    <string name="sys_tag_notifications">Notificações</string>
+    <string name="sys_tag_home">Início</string>
+    <string name="sys_tag_power">Bateria</string>
+    <string name="sys_tag_system">Sistema</string>
+    <string name="sys_tag_apps">Apps</string>
+    <string name="sys_tag_security">Segurança</string>
+    <string name="sys_tag_privacy">Privacidade</string>
+    <string name="sys_tag_accounts">Contas</string>
+    <string name="sys_tag_advanced">Avançado</string>
+
+    <!-- Apps -->
+    <string name="sys_apps_hub_title">Aplicativos</string>
+    <string name="sys_apps_hub_sub">Configurações de apps, permissões, apps padrão e apps duplos</string>
+    <string name="sys_apps_hub_kw">aplicativos, apps, programas</string>
+
+    <string name="sys_apps_title">Gerenciar aplicativos</string>
+    <string name="sys_apps_sub">Apps instalados, cache, forçar parada e desinstalação</string>
+    <string name="sys_apps_kw">gerenciar aplicativos, apps instalados, limpar cache, desinstalar</string>
+
+    <string name="sys_apps_default_title">Aplicativos padrão</string>
+    <string name="sys_apps_default_sub">Navegador, launcher, telefone, SMS, galeria, música e assistente</string>
+    <string name="sys_apps_default_kw">aplicativos padrao, apps padrao, apps predefinidos, escolher padrao</string>
+
+    <string name="sys_apps_default_browser_title">Navegador padrão</string>
+    <string name="sys_apps_default_browser_sub">Escolher o navegador para abrir links da web</string>
+    <string name="sys_apps_default_browser_kw">navegador padrao, browser padrao, internet</string>
+
+    <string name="sys_apps_default_launcher_title">Launcher padrão</string>
+    <string name="sys_apps_default_launcher_sub">Selecionar o iniciador da tela inicial padrão</string>
+    <string name="sys_apps_default_launcher_kw">launcher padrao, iniciador padrao, tela inicial</string>
+
+    <string name="sys_apps_default_phone_title">App de telefone padrão</string>
+    <string name="sys_apps_default_phone_sub">Escolher discador e identificador de chamadas padrão</string>
+    <string name="sys_apps_default_phone_kw">telefone padrao, discador padrao, chamadas</string>
+
+    <string name="sys_apps_default_sms_title">App de SMS padrão</string>
+    <string name="sys_apps_default_sms_sub">Escolher aplicativo principal de mensagens de texto</string>
+    <string name="sys_apps_default_sms_kw">sms padrao, mensagens padrao, texto</string>
+
+    <string name="sys_apps_default_gallery_title">Galeria padrão</string>
+    <string name="sys_apps_default_gallery_sub">Escolher aplicativo padrão para fotos e imagens</string>
+    <string name="sys_apps_default_gallery_kw">galeria padrao, fotos padrao, imagens</string>
+
+    <string name="sys_apps_default_music_title">Música padrão</string>
+    <string name="sys_apps_default_music_sub">Escolher reprodutor de música e áudio padrão</string>
+    <string name="sys_apps_default_music_kw">musica padrao, reprodutor audio, player</string>
+
+    <string name="sys_apps_default_email_title">E-mail padrão</string>
+    <string name="sys_apps_default_email_sub">Selecionar cliente de e-mail padrão</string>
+    <string name="sys_apps_default_email_kw">email padrao, correio padrao</string>
+
+    <string name="sys_assistant_title">Assistente digital padrão</string>
+    <string name="sys_assistant_sub">Atribuir o HyperSearch ao botão ligar ou gesto de assistente</string>
+    <string name="sys_assistant_kw">assistente digital, assistente padrao, botao ligar</string>
+
+    <string name="sys_apps_open_links_title">Abertura de links</string>
+    <string name="sys_apps_open_links_sub">Definir quais apps abrem links compatíveis automaticamente</string>
+    <string name="sys_apps_open_links_kw">abertura de links, abrir links, urls</string>
+
+    <string name="sys_apps_dual_title">Apps duplos</string>
+    <string name="sys_apps_dual_sub">Clonar WhatsApp, Telegram e redes sociais para duas contas</string>
+    <string name="sys_apps_dual_kw">apps duplos, aplicativos duplos, clonar apps, duas contas</string>
+
+    <string name="sys_apps_permissions_title">Permissões</string>
+    <string name="sys_apps_permissions_sub">Gerenciar permissões do HyperOS e inicialização automática</string>
+    <string name="sys_apps_permissions_kw">permissoes, controle de acesso</string>
+
+    <string name="sys_apps_app_permissions_title">Permissões de aplicativos</string>
+    <string name="sys_apps_app_permissions_sub">Controlar acesso a câmera, microfone, local e contatos</string>
+    <string name="sys_apps_app_permissions_kw">permissoes de aplicativos, camera, microfone, contatos</string>
+
+    <string name="sys_apps_autostart_title">Início automático em segundo plano</string>
+    <string name="sys_apps_autostart_sub">Permitir que apps iniciem automaticamente em segundo plano</string>
+    <string name="sys_apps_autostart_kw">inicio automatico, inicializacao automatica, segundo plano</string>
+
+    <string name="sys_apps_lock_title">Bloqueio de aplicativos</string>
+    <string name="sys_apps_lock_sub">Proteger aplicativos com digital, rosto ou padrão</string>
+    <string name="sys_apps_lock_kw">bloqueio de aplicativos, bloquear apps, ocultar apps</string>
+
+    <string name="sys_apps_uninstall_system_title">Desinstalar apps do sistema</string>
+    <string name="sys_apps_uninstall_system_sub">Remover ou restaurar aplicativos pré-instalados</string>
+    <string name="sys_apps_uninstall_system_kw">desinstalar apps do sistema, remover pre instalados</string>
+
+    <string name="sys_apps_special_access_title">Acesso especial de apps</string>
+    <string name="sys_apps_special_access_sub">Sobrepor outros apps, acesso de uso e fontes desconhecidas</string>
+    <string name="sys_apps_special_access_kw">acesso especial, sobreposicao, fontes desconhecidas</string>
+
+    <!-- Conectividade -->
+    <string name="sys_wifi_title">Wi-Fi</string>
+    <string name="sys_wifi_sub">Conectar a redes sem fio e gerenciar redes salvas</string>
+    <string name="sys_wifi_kw">wifi, redes sem fio, internet</string>
+
+    <string name="sys_wifi_additional_title">Configurações adicionais de Wi-Fi</string>
+    <string name="sys_wifi_additional_sub">Redes salvas, endereço MAC, IP e certificados</string>
+    <string name="sys_wifi_additional_kw">configuracoes adicionais wifi, redes salvas, mac, ip</string>
+
+    <string name="sys_wifi_assistant_title">Assistente de Wi-Fi</string>
+    <string name="sys_wifi_assistant_sub">Seleção automática de rede, Wi-Fi duplo e modo de tráfego</string>
+    <string name="sys_wifi_assistant_kw">assistente wifi, wifi duplo, modo trafego</string>
+
+    <string name="sys_bluetooth_title">Bluetooth</string>
+    <string name="sys_bluetooth_sub">Fones, caixas de som, Xiaomi Smart Hub e dispositivos</string>
+    <string name="sys_bluetooth_kw">bluetooth, fones, caixas de som, parear</string>
+
+    <string name="sys_mobile_title">Redes móveis e cartões SIM</string>
+    <string name="sys_mobile_sub">Dados 5G/4G, roaming, APN e configuração de chips</string>
+    <string name="sys_mobile_kw">redes moveis, cartoes sim, dados moveis, roaming, apn</string>
+
+    <string name="sys_dual_sim_title">Configurações de Dual SIM</string>
+    <string name="sys_dual_sim_sub">Chip padrão para chamadas, dados, VoLTE e eSIM</string>
+    <string name="sys_dual_sim_kw">dual sim, dois chips, esim, volte</string>
+
+    <string name="sys_hotspot_title">Roteador Wi-Fi portátil</string>
+    <string name="sys_hotspot_sub">Compartilhar internet via Wi-Fi, USB ou Bluetooth</string>
+    <string name="sys_hotspot_kw">roteador wifi, ponto de acesso, ancoragem, compartilhar internet</string>
+
+    <string name="sys_vpn_title">VPN</string>
+    <string name="sys_vpn_sub">Gerenciar perfis VPN e conexões criptografadas</string>
+    <string name="sys_vpn_kw">vpn, rede privada virtual, proxy</string>
+
+    <string name="sys_private_dns_title">DNS privado</string>
+    <string name="sys_private_dns_sub">Servidor DNS criptografado via TLS</string>
+    <string name="sys_private_dns_kw">dns privado, servidor dns</string>
+
+    <string name="sys_nfc_title">NFC</string>
+    <string name="sys_nfc_sub">Ativar NFC para etiquetas e transferência por aproximação</string>
+    <string name="sys_nfc_kw">nfc, aproximacao, etiquetas</string>
+
+    <string name="sys_nfc_payment_title">Pagamentos por aproximação</string>
+    <string name="sys_nfc_payment_sub">Escolher carteira padrão para pagamentos contactless</string>
+    <string name="sys_nfc_payment_kw">pagamentos por aproximacao, carteira, pagar com celular</string>
+
+    <string name="sys_cast_title">Transmitir / Tela sem fio</string>
+    <string name="sys_cast_sub">Espelhar tela na TV, Miracast e Interconectividade</string>
+    <string name="sys_cast_kw">transmitir, espelhar tela, tela sem fio, tv</string>
+
+    <string name="sys_android_auto_title">Android Auto</string>
+    <string name="sys_android_auto_sub">Conectar o telefone ao painel do carro</string>
+    <string name="sys_android_auto_kw">android auto, carro, veiculo</string>
+
+    <string name="sys_printing_title">Impressão</string>
+    <string name="sys_printing_sub">Gerenciar serviços de impressão e impressoras sem fio</string>
+    <string name="sys_printing_kw">impressao, imprimir, impressora</string>
+
+    <string name="sys_data_usage_title">Uso de dados</string>
+    <string name="sys_data_usage_sub">Acompanhar consumo móvel, Wi-Fi e limites de dados</string>
+    <string name="sys_data_usage_kw">uso de dados, consumo de dados, limite</string>
+
+    <string name="sys_airplane_mode_title">Modo avião</string>
+    <string name="sys_airplane_mode_sub">Desativar rede móvel, Wi-Fi e conexões sem fio</string>
+    <string name="sys_airplane_mode_kw">modo aviao, modo voo, offline</string>
+
+    <!-- Tela -->
+    <string name="sys_display_title">Tela e brilho</string>
+    <string name="sys_display_sub">Brilho, modo escuro, cores e taxa de atualização</string>
+    <string name="sys_display_kw">tela, brilho, exibicao</string>
+
+    <string name="sys_auto_brightness_title">Brilho automático</string>
+    <string name="sys_auto_brightness_sub">Brilho adaptável e modo luz solar</string>
+    <string name="sys_auto_brightness_kw">brilho automatico, brilho adaptavel, luz solar</string>
+
+    <string name="sys_dark_mode_title">Modo escuro</string>
+    <string name="sys_dark_mode_sub">Ativar tema escuro no sistema e aplicativos</string>
+    <string name="sys_dark_mode_kw">modo escuro, tema escuro, modo noturno</string>
+
+    <string name="sys_dark_mode_schedule_title">Agendar modo escuro</string>
+    <string name="sys_dark_mode_schedule_sub">Ativar automaticamente do pôr ao nascer do sol</string>
+    <string name="sys_dark_mode_schedule_kw">agendar modo escuro, programar modo escuro, horario</string>
+
+    <string name="sys_refresh_rate_title">Taxa de atualização (60Hz / 120Hz)</string>
+    <string name="sys_refresh_rate_sub">Escolher fluidez 120Hz ou economia 60Hz</string>
+    <string name="sys_refresh_rate_kw">taxa de atualizacao, taxa de quadros, fluidez</string>
+
+    <string name="sys_color_scheme_title">Esquema de cores e temperatura</string>
+    <string name="sys_color_scheme_sub">Vívido, saturado, cor original e temperatura de cor</string>
+    <string name="sys_color_scheme_kw">esquema de cores, temperatura de cor, calibracao</string>
+
+    <string name="sys_reading_mode_title">Modo leitura</string>
+    <string name="sys_reading_mode_sub">Reduzir luz azul e suavizar a tela para leitura</string>
+    <string name="sys_reading_mode_kw">modo leitura, luz azul, conforto ocular</string>
+
+    <string name="sys_aod_title">Tela sempre ativa (AOD)</string>
+    <string name="sys_aod_sub">Estilos de relógio e informações com a tela apagada</string>
+    <string name="sys_aod_kw">tela sempre ativa, relogio tela apagada</string>
+
+    <string name="sys_aod_notif_effect_title">Efeitos de notificação</string>
+    <string name="sys_aod_notif_effect_sub">Animações nas bordas e acender tela ao receber avisos</string>
+    <string name="sys_aod_notif_effect_kw">efeitos de notificacao, borda iluminada</string>
+
+    <string name="sys_text_size_title">Tamanho do texto e fonte</string>
+    <string name="sys_text_size_sub">Ajustar tamanho da fonte e escala de exibição</string>
+    <string name="sys_text_size_kw">tamanho do texto, fonte, letra</string>
+
+    <string name="sys_auto_rotate_title">Rotação automática</string>
+    <string name="sys_auto_rotate_sub">Girar a tela automaticamente entre retrato e paisagem</string>
+    <string name="sys_auto_rotate_kw">rotacao automatica, girar tela, orientacao</string>
+
+    <!-- Som -->
+    <string name="sys_sound_title">Som e vibração</string>
+    <string name="sys_sound_sub">Volumes, modo silencioso, resposta tátil e efeitos</string>
+    <string name="sys_sound_kw">som, vibracao, audio</string>
+
+    <string name="sys_volume_title">Volume</string>
+    <string name="sys_volume_sub">Ajustar volumes de mídia, toque, chamada e alarme</string>
+    <string name="sys_volume_kw">volume, midia, alarme, toque</string>
+
+    <string name="sys_dnd_silent_title">Modo Silencioso / Não perturbe</string>
+    <string name="sys_dnd_silent_sub">Silenciar chamadas e alertas ou agendar silêncio</string>
+    <string name="sys_dnd_silent_kw">silencioso, nao perturbe, mudo</string>
+
+    <string name="sys_sound_effects_title">Efeitos sonoros e Dolby Atmos</string>
+    <string name="sys_sound_effects_sub">Dolby Atmos, equalizador gráfico e perfis de fone</string>
+    <string name="sys_sound_effects_kw">efeitos sonoros, dolby atmos, equalizador, graves</string>
+
+    <string name="sys_haptics_title">Resposta tátil e vibração</string>
+    <string name="sys_haptics_sub">Intensidade háptica e vibração ao tocar</string>
+    <string name="sys_haptics_kw">resposta tatil, vibracao ao tocar, haptico</string>
+
+    <string name="sys_ringtones_title">Toques e sons de notificação</string>
+    <string name="sys_ringtones_sub">Escolher toque de chamada, alarme e notificações</string>
+    <string name="sys_ringtones_kw">toques, som de notificacao, alarme</string>
+
+    <string name="sys_sound_assistant_title">Assistente de som</string>
+    <string name="sys_sound_assistant_sub">Volume individual por aplicativo e várias fontes de áudio</string>
+    <string name="sys_sound_assistant_kw">assistente de som, volume por app</string>
+
+    <!-- Notificações -->
+    <string name="sys_notifications_title">Notificações e Centro de Controle</string>
+    <string name="sys_notifications_sub">Alertas, balões, selos e Centro de Controle</string>
+    <string name="sys_notifications_kw">notificacoes, centro de controle, selos</string>
+
+    <string name="sys_app_notifications_title">Notificações de aplicativos</string>
+    <string name="sys_app_notifications_sub">Ativar ou silenciar notificações por aplicativo</string>
+    <string name="sys_app_notifications_kw">notificacoes de aplicativos, silenciar apps</string>
+
+    <string name="sys_control_center_style_title">Estilo do Centro de Controle</string>
+    <string name="sys_control_center_style_sub">Personalizar estilo do Centro de Controle e casa inteligente</string>
+    <string name="sys_control_center_style_kw">estilo centro de controle, atalhos rapidos</string>
+
+    <string name="sys_lock_screen_notif_title">Notificações na tela de bloqueio</string>
+    <string name="sys_lock_screen_notif_sub">Exibir ou ocultar conteúdo sensível na tela bloqueada</string>
+    <string name="sys_lock_screen_notif_kw">notificacoes tela de bloqueio, ocultar conteudo</string>
+
+    <string name="sys_status_bar_title">Barra de status</string>
+    <string name="sys_status_bar_sub">Velocidade de rede, porcentagem da bateria e ocultar entalhe</string>
+    <string name="sys_status_bar_kw">barra de status, velocidade rede, porcentagem bateria, entalhe</string>
+
+    <string name="sys_notif_history_title">Histórico de notificações</string>
+    <string name="sys_notif_history_sub">Ver notificações dispensadas recentemente</string>
+    <string name="sys_notif_history_kw">historico de notificacoes, notificacoes apagadas</string>
+
+    <!-- Tela inicial -->
+    <string name="sys_home_screen_title">Tela inicial</string>
+    <string name="sys_home_screen_sub">Modo clássico ou gaveta de apps e layout da área de trabalho</string>
+    <string name="sys_home_screen_kw">tela inicial, gaveta de apps</string>
+
+    <string name="sys_home_app_vault_title">Cofre de aplicativos</string>
+    <string name="sys_home_app_vault_sub">Escolher Cofre de apps, Google Discover ou desativado</string>
+    <string name="sys_home_app_vault_kw">cofre de aplicativos, google discover, widgets</string>
+
+    <string name="sys_home_icon_size_title">Tamanho dos ícones</string>
+    <string name="sys_home_icon_size_sub">Ajustar o tamanho dos ícones na tela inicial</string>
+    <string name="sys_home_icon_size_kw">tamanho dos icones, icones</string>
+
+    <string name="sys_home_layout_grid_title">Grade da tela inicial</string>
+    <string name="sys_home_layout_grid_sub">Ajustar linhas/colunas (4x6, 5x6) e bloquear layout</string>
+    <string name="sys_home_layout_grid_kw">grade tela inicial, layout, colunas</string>
+
+    <string name="sys_system_navigation_title">Navegação do sistema</string>
+    <string name="sys_system_navigation_sub">Alternar entre gestos em tela cheia e botões</string>
+    <string name="sys_system_navigation_kw">navegacao do sistema, gestos, botoes</string>
+
+    <string name="sys_wallpaper_title">Planos de fundo e temas</string>
+    <string name="sys_wallpaper_sub">Papéis de parede da tela inicial, bloqueio e temas</string>
+    <string name="sys_wallpaper_kw">plano de fundo, papel de parede, temas</string>
+
+    <string name="sys_lock_screen_title">Tela de bloqueio</string>
+    <string name="sys_lock_screen_sub">Tempo de suspensão, toque duplo e levantar para ativar</string>
+    <string name="sys_lock_screen_kw">tela de bloqueio, toque duplo, suspensao</string>
+
+    <!-- Segurança -->
+    <string name="sys_security_title">Senhas e segurança</string>
+    <string name="sys_security_sub">Bloqueio de tela, biometria e proteção do dispositivo</string>
+    <string name="sys_security_kw">senhas e seguranca, protecao</string>
+
+    <string name="sys_screen_lock_title">Bloqueio de tela (PIN / Padrão)</string>
+    <string name="sys_screen_lock_sub">Definir ou alterar PIN, padrão ou senha</string>
+    <string name="sys_screen_lock_kw">bloqueio de tela, pin, padrao, senha</string>
+
+    <string name="sys_biometrics_title">Desbloqueio por impressão digital</string>
+    <string name="sys_biometrics_sub">Cadastrar digitais e configurar desbloqueio biométrico</string>
+    <string name="sys_biometrics_kw">impressao digital, digital, biometria</string>
+
+    <string name="sys_face_unlock_title">Desbloqueio facial</string>
+    <string name="sys_face_unlock_sub">Cadastrar rosto para desbloquear tela e aplicativos</string>
+    <string name="sys_face_unlock_kw">desbloqueio facial, reconhecimento facial, rosto</string>
+
+    <string name="sys_bluetooth_unlock_title">Desbloquear com dispositivo Bluetooth</string>
+    <string name="sys_bluetooth_unlock_sub">Manter desbloqueado próximo a pulseira ou relógio confiável</string>
+    <string name="sys_bluetooth_unlock_kw">desbloquear bluetooth, relogio, pulseira</string>
+
+    <string name="sys_privacy_title">Privacidade</string>
+    <string name="sys_privacy_sub">Painel de privacidade, câmera, microfone e anúncios</string>
+    <string name="sys_privacy_kw">privacidade, painel privacidade, anuncios</string>
+
+    <string name="sys_location_title">Localização (GPS)</string>
+    <string name="sys_location_sub">Serviços de localização, precisão e acesso de apps</string>
+    <string name="sys_location_kw">localizacao, gps, mapas</string>
+
+    <string name="sys_encryption_creds_title">Criptografia e credenciais</string>
+    <string name="sys_encryption_creds_sub">Certificados confiáveis, credenciais e criptografia</string>
+    <string name="sys_encryption_creds_kw">criptografia, credenciais, certificados</string>
+
+    <string name="sys_trust_agents_title">Agentes de confiança</string>
+    <string name="sys_trust_agents_sub">Gerenciar agentes de desbloqueio confiáveis</string>
+    <string name="sys_trust_agents_kw">agentes de confianca, smart lock</string>
+
+    <string name="sys_emergency_sos_title">Emergência SOS</string>
+    <string name="sys_emergency_sos_sub">Contatos de emergência, chamada SOS e dados médicos</string>
+    <string name="sys_emergency_sos_kw">emergencia sos, seguranca, medico</string>
+
+    <string name="sys_find_device_title">Encontrar dispositivo</string>
+    <string name="sys_find_device_sub">Localizar, bloquear ou apagar o aparelho remotamente</string>
+    <string name="sys_find_device_kw">encontrar dispositivo, localizar celular, perdido</string>
+
+    <!-- Bateria -->
+    <string name="sys_battery_title">Bateria e desempenho</string>
+    <string name="sys_battery_sub">Consumo de energia, saúde da bateria e carregamento</string>
+    <string name="sys_battery_kw">bateria, energia, desempenho</string>
+
+    <string name="sys_battery_saver_title">Economia de bateria</string>
+    <string name="sys_battery_saver_sub">Reduzir atividade em segundo plano para economizar energia</string>
+    <string name="sys_battery_saver_kw">economia de bateria, economizar energia</string>
+
+    <string name="sys_ultra_battery_saver_title">Economia de bateria extrema</string>
+    <string name="sys_ultra_battery_saver_sub">Restringir recursos para máxima duração da bateria</string>
+    <string name="sys_ultra_battery_saver_kw">economia extrema, ultra economia</string>
+
+    <string name="sys_performance_mode_title">Modos de desempenho</string>
+    <string name="sys_performance_mode_sub">Alternar entre Equilibrado, Desempenho e Economia</string>
+    <string name="sys_performance_mode_kw">modos de desempenho, equilibrado, alto desempenho</string>
+
+    <string name="sys_battery_app_usage_title">Uso de bateria por aplicativo</string>
+    <string name="sys_battery_app_usage_sub">Controlar otimização e restrições de bateria por app</string>
+    <string name="sys_battery_app_usage_kw">uso de bateria por aplicativo, sem restricoes, otimizacao</string>
+
+    <string name="sys_optimized_charging_title">Carregamento otimizado</string>
+    <string name="sys_optimized_charging_sub">Proteção da bateria, limite de 80% e recarga rápida</string>
+    <string name="sys_optimized_charging_kw">carregamento otimizado, protecao bateria, carga rapida</string>
+
+    <!-- Sistema -->
+    <string name="sys_additional_settings_title">Configurações adicionais</string>
+    <string name="sys_additional_settings_sub">Data, idiomas, região, gestos e extensão de memória</string>
+    <string name="sys_additional_settings_kw">configuracoes adicionais, mais opcoes</string>
+
+    <string name="sys_date_title">Data e hora</string>
+    <string name="sys_date_sub">Fuso horário automático, formato 24h e relógio duplo</string>
+    <string name="sys_date_kw">data e hora, fuso horario, relogio</string>
+
+    <string name="sys_language_title">Idiomas e entrada</string>
+    <string name="sys_language_sub">Idioma do sistema, idiomas por app e texto para voz</string>
+    <string name="sys_language_kw">idiomas, idioma do sistema, lingua</string>
+
+    <string name="sys_keyboard_input_title">Teclado e métodos de entrada</string>
+    <string name="sys_keyboard_input_sub">Gerenciar Gboard, teclados virtuais e preenchimento automático</string>
+    <string name="sys_keyboard_input_kw">teclado, metodos de entrada, digitacao, corretor</string>
+
+    <string name="sys_region_title">Região</string>
+    <string name="sys_region_sub">Selecionar país ou região para serviços do HyperOS</string>
+    <string name="sys_region_kw">regiao, pais</string>
+
+    <string name="sys_accessibility_title">Acessibilidade</string>
+    <string name="sys_accessibility_sub">Visão, audição, interação física e TalkBack</string>
+    <string name="sys_accessibility_kw">acessibilidade, talkback, ampliacao</string>
+
+    <string name="sys_accessibility_vision_title">Acessibilidade · Visão</string>
+    <string name="sys_accessibility_vision_sub">TalkBack, ampliação, correção de cor e alto contraste</string>
+    <string name="sys_accessibility_vision_kw">acessibilidade visao, contraste, ampliacao</string>
+
+    <string name="sys_accessibility_hearing_title">Acessibilidade · Audição</string>
+    <string name="sys_accessibility_hearing_sub">Legendas automáticas, áudio mono e balanço sonoro</string>
+    <string name="sys_accessibility_hearing_kw">acessibilidade audicao, legendas, audio mono</string>
+
+    <string name="sys_accessibility_physical_title">Acessibilidade · Físico</string>
+    <string name="sys_accessibility_physical_sub">Acesso com interruptor, atraso do toque e encerrar chamada</string>
+    <string name="sys_accessibility_physical_kw">acessibilidade fisico, interacao, atraso toque</string>
+
+    <string name="sys_one_handed_mode_title">Modo com uma mão</string>
+    <string name="sys_one_handed_mode_sub">Reduzir a área alcançável para uso com uma mão</string>
+    <string name="sys_one_handed_mode_kw">modo com uma mao, uma mao</string>
+
+    <string name="sys_quick_ball_title">Acesso rápido (Bola flutuante)</string>
+    <string name="sys_quick_ball_sub">Menu flutuante personalizável na borda da tela</string>
+    <string name="sys_quick_ball_kw">bola flutuante, botao flutuante, acesso rapido</string>
+
+    <string name="sys_floating_windows_title">Janelas flutuantes e Barra lateral</string>
+    <string name="sys_floating_windows_sub">Barra lateral, mini janelas e caixa de ferramentas de vídeo</string>
+    <string name="sys_floating_windows_kw">janelas flutuantes, barra lateral, tela dividida</string>
+
+    <string name="sys_memory_extension_title">Extensão de memória (RAM virtual)</string>
+    <string name="sys_memory_extension_sub">Usar armazenamento interno para expandir a RAM</string>
+    <string name="sys_memory_extension_kw">extensao de memoria, ram virtual, expandir ram</string>
+
+    <string name="sys_storage_title">Armazenamento</string>
+    <string name="sys_storage_sub">Espaço livre, apps, fotos e dados do sistema</string>
+    <string name="sys_storage_kw">armazenamento, espaco livre, memoria interna</string>
+
+    <string name="sys_cleaner_title">Limpador</string>
+    <string name="sys_cleaner_sub">Limpar cache, arquivos residuais e lixo do sistema</string>
+    <string name="sys_cleaner_kw">limpador, limpar cache, liberar espaco, lixo</string>
+
+    <string name="sys_backup_restore_title">Backup e restauração</string>
+    <string name="sys_backup_restore_sub">Backup local, Xiaomi Cloud e backup do Google</string>
+    <string name="sys_backup_restore_kw">backup, restauracao, copia de seguranca</string>
+
+    <string name="sys_factory_reset_title">Redefinir para padrão de fábrica</string>
+    <string name="sys_factory_reset_sub">Apagar todos os dados e restaurar configurações originais</string>
+    <string name="sys_factory_reset_kw">redefinir fabrica, formatar, apagar tudo, restaurar</string>
+
+    <string name="sys_developer_title">Opções do desenvolvedor</string>
+    <string name="sys_developer_sub">Depuração USB, animações, menor largura DPI e GPU</string>
+    <string name="sys_developer_kw">opcoes do desenvolvedor, depuracao usb, dpi</string>
+
+    <string name="sys_about_title">Sobre o telefone</string>
+    <string name="sys_about_sub">Versão do HyperOS, armazenamento, RAM e especificações</string>
+    <string name="sys_about_kw">sobre o telefone, especificacoes, modelo</string>
+
+    <string name="sys_updater_title">Atualizações do sistema</string>
+    <string name="sys_updater_sub">Verificar atualizações do HyperOS e patches de segurança</string>
+    <string name="sys_updater_kw">atualizacoes do sistema, atualizar, patch seguranca</string>
+
+    <string name="sys_security_status_title">Status de segurança e Google Play</string>
+    <string name="sys_security_status_sub">Google Play Protect e atualização do sistema Google Play</string>
+    <string name="sys_security_status_kw">status de seguranca, google play protect</string>
+
+    <string name="sys_accounts_title">Contas e sincronização</string>
+    <string name="sys_accounts_sub">Conta Xiaomi, Google, sincronização e senhas</string>
+    <string name="sys_accounts_kw">contas e sincronizacao, conta xiaomi, conta google</string>
+
+    <string name="sys_all_settings_title">Configurações gerais do sistema</string>
+    <string name="sys_all_settings_sub">Abrir a tela principal de Configurações</string>
+    <string name="sys_all_settings_kw">configuracoes gerais, ajustes, preferencias</string>
+</resources>
