@@ -106,7 +106,8 @@
     <string name="default_folder_short">Folder</string>
 
     <string name="author_name" translatable="false">Ramiro Choperena</string>
-    <string name="author_email" translatable="false">ramiro.choperena@gmail.com</string>
+    <string name="author_github_label" translatable="false">github.com/rachosol/HyperSearch</string>
+    <string name="author_github_url" translatable="false">https://github.com/rachosol/HyperSearch</string>
     <string name="sheet_about_version" translatable="false">%1$s · v%2$s</string>
     <string name="sheet_about_author">Created by %1$s</string>
 </resources>
