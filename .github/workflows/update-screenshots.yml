@@ -1,0 +1,43 @@
+name: Update README Screenshots
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/src/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-screenshots:
+    name: Record Roborazzi Screenshots
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Record screenshots with Roborazzi
+        run: |
+          chmod +x gradlew
+          ./gradlew recordRoborazziDebug --no-daemon
+
+      - name: Commit updated screenshots
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs(screenshots): update app screenshots [skip ci]"
+          file_pattern: "docs/screenshots/*.png"
+          commit_user_name: "github-actions[bot]"
+          commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"

@@ -88,8 +88,37 @@ fun SourcesAndHyperOsSheet(
         containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
+        SourcesAndHyperOsSheetContent(
+            uiState = uiState,
+            onLinkFolderClick = onLinkFolderClick,
+            onPickSingleFileClick = onPickSingleFileClick,
+            onRemoveFolder = onRemoveFolder,
+            onRequestContactsPermission = onRequestContactsPermission,
+            onOpenAppSettings = onOpenAppSettings,
+            onConfigureAssistantClick = onConfigureAssistantClick,
+            onThemeSelected = onThemeSelected,
+            onAutoFocusChanged = onAutoFocusChanged,
+            onClearHistory = onClearHistory
+        )
+    }
+}
+
+@Composable
+internal fun SourcesAndHyperOsSheetContent(
+    uiState: SpotlightUiState,
+    onLinkFolderClick: () -> Unit,
+    onPickSingleFileClick: () -> Unit,
+    onRemoveFolder: (String) -> Unit,
+    onRequestContactsPermission: () -> Unit,
+    onOpenAppSettings: () -> Unit,
+    onConfigureAssistantClick: () -> Unit,
+    onThemeSelected: (ThemePreference) -> Unit,
+    onAutoFocusChanged: (Boolean) -> Unit,
+    onClearHistory: () -> Unit,
+    modifier: Modifier = Modifier
+) {
         Column(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
@@ -513,7 +542,6 @@ fun SourcesAndHyperOsSheet(
                 }
             }
         }
-    }
 }
 
 @Composable

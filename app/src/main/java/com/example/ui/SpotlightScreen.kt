@@ -345,6 +345,7 @@ fun SpotlightScreen(
                                         Surface(
                                             shape = RoundedCornerShape(16.dp),
                                             color = frostedSurfaceColor(elevated = false),
+                                            contentColor = MaterialTheme.colorScheme.onSurface,
                                             border = frostedBorderStroke(),
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(16.dp))
@@ -369,6 +370,7 @@ fun SpotlightScreen(
                                                 Text(
                                                     text = recent,
                                                     style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurface,
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis
                                                 )
