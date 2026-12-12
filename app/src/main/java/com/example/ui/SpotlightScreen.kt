@@ -4,7 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -28,6 +30,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -61,9 +64,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -212,67 +217,11 @@ fun SpotlightScreen(
                     .imePadding()
             ) {
                 // Top Brand & Index Status Header
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 20.dp, end = 12.dp, top = 10.dp, bottom = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            style = MaterialTheme.typography.headlineSmall.copy(
-                                fontWeight = FontWeight.Bold
-                            ),
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        val subtitleText = if (!uiState.isQueryEmpty && uiState.lastSearchTimeMs != null) {
-                            stringResource(
-                                R.string.search_stats_results,
-                                uiState.totalMatches,
-                                uiState.lastSearchTimeMs
-                            )
-                        } else {
-                            stringResource(
-                                R.string.index_summary_counts,
-                                uiState.totalInstalledApps,
-                                uiState.totalContacts,
-                                uiState.totalIndexedFiles
-                            )
-                        }
-                        Text(
-                            text = subtitleText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    IconButton(
-                        onClick = onRefreshIndex,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("refresh_index_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Refresh,
-                            contentDescription = stringResource(R.string.cd_refresh_index),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                    IconButton(
-                        onClick = onDismissSpotlight,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("close_spotlight_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.cd_close_spotlight),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
+                SpotlightTopBar(
+                    uiState = uiState,
+                    onRefreshIndex = onRefreshIndex,
+                    onDismissSpotlight = onDismissSpotlight
+                )
 
                 // Floating Spotlight Search Bar
                 SpotlightSearchBar(
@@ -756,6 +705,99 @@ private fun EmptySearchState(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SpotlightTopBar(
+    uiState: SpotlightUiState,
+    onRefreshIndex: () -> Unit,
+    onDismissSpotlight: () -> Unit
+) {
+    val subtitleText = if (!uiState.isQueryEmpty && uiState.lastSearchTimeMs != null) {
+        stringResource(
+            R.string.search_stats_results,
+            uiState.totalMatches,
+            uiState.lastSearchTimeMs
+        )
+    } else {
+        stringResource(
+            R.string.index_summary_counts,
+            uiState.totalInstalledApps,
+            uiState.totalContacts,
+            uiState.totalIndexedFiles
+        )
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 12.dp, top = 10.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.hypersearch_icon_fg_1796317291518),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clip(CircleShape)
+                        .border(
+                            width = 0.75.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+                            shape = CircleShape
+                        )
+                        .testTag("brand_app_icon")
+                )
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        fontWeight = FontWeight.Bold
+                    ),
+                    color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Text(
+                text = subtitleText,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        IconButton(
+            onClick = onRefreshIndex,
+            modifier = Modifier
+                .minimumInteractiveComponentSize()
+                .testTag("refresh_index_button")
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Refresh,
+                contentDescription = stringResource(R.string.cd_refresh_index),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        IconButton(
+            onClick = onDismissSpotlight,
+            modifier = Modifier
+                .minimumInteractiveComponentSize()
+                .testTag("close_spotlight_button")
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Close,
+                contentDescription = stringResource(R.string.cd_close_spotlight),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

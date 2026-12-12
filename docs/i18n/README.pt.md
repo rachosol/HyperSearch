@@ -55,7 +55,7 @@
 ## Principais recursos
 
 - **Motor de busca em RAM (<5 ms):** Cache pré-normalizado em memória para aplicativos instalados e ajustes do sistema combinado com índice local de texto completo **Room FTS4** para contatos e arquivos.
-- **Interface translúcida limpa estilo Spotlight:** Desfoque nativo entre janelas no Android 12+ (`windowBlurBehindRadius`) com superfícies Material 3 foscas. Sem texto digitado, a área inferior permanece limpa, exibindo apenas a barra de busca, os filtros de categoria e o histórico recente opcional.
+- **Interface translúcida limpa estilo Spotlight:** Desfoque nativo entre janelas no Android 12+ (`windowBlurBehindRadius`), superfícies Material 3 foscas e ícone circular do app ao lado do título no cabeçalho superior. Sem texto digitado, a área inferior permanece limpa, exibindo apenas o cabeçalho, a barra de busca, os filtros de categoria e o histórico recente opcional.
 - **106 ajustes e submenus profundos do HyperOS e Android:** Acesse instantaneamente **Aplicativos padrão** (navegador, iniciador, telefone, SMS, galeria, música, e-mail, assistente digital, abertura de links), Apps duplos, Início automático em segundo plano, Bloqueio de apps, Permissões, Conectividade, Tela/120Hz/AOD, Som/Dolby Atmos, Centro de controle, Tela inicial, Segurança/Biometria, Bateria/Desempenho, Extensão de memória e Opções do desenvolvedor—com sinônimos multilíngues e *fallback* anti-crash.
 - **Integração nativa ao sistema:**
   - **Assistente digital padrão:** Abra pelo botão liga/desliga ou gesto de assistente (`ACTION_ASSIST` / `VoiceInteractionService`).

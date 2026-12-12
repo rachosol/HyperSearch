@@ -55,7 +55,7 @@
 ## Key Features
 
 - **Sub-5 ms RAM Search Engine:** Pre-normalized in-memory hot cache for installed apps and system settings combined with a local **Room FTS4** full-text index for contacts and indexed files.
-- **Clean Translucent Spotlight UI:** Native Android 12+ cross-window blur (`windowBlurBehindRadius`) with frosted Material 3 surfaces. When the search bar is empty, the overlay stays clean and uncluttered—showing only the search bar, category filters, and optional recent history.
+- **Clean Translucent Spotlight UI:** Native Android 12+ cross-window blur (`windowBlurBehindRadius`) with frosted Material 3 surfaces and a circular app brand icon next to the title in the top header. When the search bar is empty, the overlay stays clean and uncluttered—showing only the top header, search bar, category filters, and optional recent history.
 - **106 Deep HyperOS & Android Settings:** Instantly jump to deep sub-menus including **Default Apps** (browser, launcher, phone, SMS, gallery, music, email, digital assistant, opening links), Dual Apps, Background Autostart, App Lock, Permissions, Connectivity, Display/120Hz/AOD, Sound/Dolby Atmos, Control Center, Home Screen, Security/Biometrics, Battery/Performance, Memory Extension, and Developer Options—with multilingual synonym matching and multi-stage anti-crash Intent fallbacks.
 - **Native System Integration:**
   - **Default Digital Assistant:** Launch from the HyperOS power button or corner-swipe assistant gesture (`ACTION_ASSIST` / `VoiceInteractionService`).

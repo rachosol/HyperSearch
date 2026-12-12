@@ -55,7 +55,7 @@
 ## Fonctionnalités principales
 
 - **Moteur de recherche en RAM (<5 ms) :** Cache chaud pré-normalisé en mémoire pour les applications installées et paramètres système, combiné à un index local plein texte **Room FTS4** pour les contacts et fichiers.
-- **Interface translucide épurée style Spotlight :** Flou natif inter-fenêtres Android 12+ (`windowBlurBehindRadius`) et surfaces givrées Material 3. Lorsque le champ de recherche est vide, la partie inférieure reste dégagée avec uniquement la barre de recherche, les filtres de catégorie et l'historique récent si actif.
+- **Interface translucide épurée style Spotlight :** Flou natif inter-fenêtres Android 12+ (`windowBlurBehindRadius`), surfaces givrées Material 3 et icône circulaire de l'application à côté du titre dans l'en-tête supérieur. Lorsque le champ de recherche est vide, la partie inférieure reste dégagée avec uniquement l'en-tête, la barre de recherche, les filtres de catégorie et l'historique récent si actif.
 - **106 paramètres et sous-options HyperOS et Android :** Accédez immédiatement aux **Applications par défaut** (navigateur, lanceur, téléphone, SMS, galerie, musique, e-mail, assistant numérique, ouverture de liens), Applications doubles, Démarrage automatique, Verrouillage d'applications, Autorisations, Connectivité, Affichage/120Hz/AOD, Son/Dolby Atmos, Centre de contrôle, Écran d'accueil, Sécurité/Biométrie, Batterie/Performances, Extension de mémoire et Options pour les développeurs—avec synonymes multilingues et repli sécurisé anti-crash.
 - **Intégration système native :**
   - **Assistant numérique par défaut :** Lancez depuis le bouton d'alimentation ou le geste d'assistant (`ACTION_ASSIST` / `VoiceInteractionService`).

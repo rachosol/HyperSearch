@@ -55,7 +55,7 @@
 ## Hauptfunktionen
 
 - **RAM-Suchmaschine unter 5 ms:** Vorab normalisierter In-Memory-Hot-Cache für installierte Apps und Systemeinstellungen kombiniert mit lokalem **Room-FTS4**-Volltextindex für Kontakte und Dateien.
-- **Klare transluzente Spotlight-Oberfläche:** Nativer Android-12+-Fenster-Blur (`windowBlurBehindRadius`) mit mattierten Material-3-Flächen. Bei leerer Suchleiste bleibt der untere Bereich sauber—nur Suchleiste, Kategoriefilter und optionaler Suchverlauf sind sichtbar.
+- **Klare transluzente Spotlight-Oberfläche:** Nativer Android-12+-Fenster-Blur (`windowBlurBehindRadius`), mattierte Material-3-Flächen und ein rundes App-Symbol neben dem Titel in der oberen Kopfzeile. Bei leerer Suchleiste bleibt der untere Bereich sauber—nur Kopfzeile, Suchleiste, Kategoriefilter und optionaler Suchverlauf sind sichtbar.
 - **106 tiefe HyperOS- & Android-Einstellungen:** Direktzugriff auf **Standard-Apps** (Browser, Launcher, Telefon, SMS, Galerie, Musik, E-Mail, digitaler Assistent, Links öffnen), Dual-Apps, Hintergrund-Autostart, App-Sperre, Berechtigungen, Konnektivität, Display/120Hz/AOD, Ton/Dolby Atmos, Kontrollzentrum, Startbildschirm, Sicherheit/Biometrie, Akku/Leistung, Speichererweiterung und Entwickleroptionen—mit mehrsprachigen Synonymen und absturzsicherem Fallback-Starter.
 - **Native Systemintegration:**
   - **Standard-Digitalassistent:** Start per Ein/Aus-Taste oder Assistenten-Geste (`ACTION_ASSIST` / `VoiceInteractionService`).

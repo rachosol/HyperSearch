@@ -31,6 +31,7 @@ class ExampleRobolectricTest {
 
     @Test
     fun spotlightScreen_displaysSearchAndInstantCalculator() {
+        composeRule.onNodeWithTag("brand_app_icon").assertIsDisplayed()
         composeRule.onNodeWithTag("spotlight_search_bar").assertIsDisplayed()
         composeRule.onNodeWithTag("close_spotlight_button").assertIsDisplayed()
         composeRule.onNodeWithTag("category_chip_system").assertIsDisplayed()
